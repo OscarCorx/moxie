@@ -134,17 +134,31 @@ class UserInput {
     const event = modifiers[v];
     if (event === "/event/user_input/bind") {
       state.bind = true;
+      state.buffer = "";
       return event;
     }
     if (event === "/event/user_input/mode") {
       state.move = true;
       state.edit = false;
+      state.buffer = "";
+      state.selection = "";
       return event;
     }
     if (event === "/event/user_input/return") {
+      if (state.selection) {
+        Crud.updateComponent(m, state.selection);
+      }
+      state.buffer = "";
+      state.selection = "";
+
       return event;
     }
-    if (v.length === 1 || v === "Backspace") {
+    if (v.length === 1) {
+      state.buffer += v;
+      return "/event/user_input/keyboard_input";
+    }
+    if (v === "Backspace") {
+      state.buffer = state.buffer.slice(0, -1);
       return "/event/user_input/keyboard_input";
     }
   }

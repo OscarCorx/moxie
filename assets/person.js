@@ -47,6 +47,26 @@ ASSETS.push(
     entity: "/person/2",
     archetype: "/archetype/person",
   },
+  {
+    source: "/archetype/entity",
+    entity: "/telephone",
+    archetype: "/telecom",
+  },
+  {
+    source: "/archetype/entity",
+    entity: "/email",
+    archetype: "/telecom",
+  },
+  {
+    source: "/archetype/entity",
+    entity: "/fax",
+    archetype: "/telecom",
+  },
+  {
+    source: "/archetype/entity",
+    entity: "/snapchat",
+    archetype: "/telecom",
+  },
 );
 /* LOCATION */
 ASSETS.push(
@@ -174,9 +194,10 @@ ASSETS.push(
   {
     parent: "/contact",
     source: "/schema/field",
-    kind: "/string",
+    kind: "/entity",
     key: "kind",
-    title: "Kind"
+    title: "Kind",
+    archetype: "/telecom"
   },
   {
     parent: "/contact",

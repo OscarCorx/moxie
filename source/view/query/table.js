@@ -6,8 +6,6 @@ class TableQuery {
       }
     ];
     this.getWorkspace(model, header, contents);
-    // this.getPrimary(model, header, contents);
-    // this.getSecondary(model, header, contents);
     return contents;
   }
 
@@ -21,88 +19,6 @@ class TableQuery {
     };
   }
 
-  /* PRIMARY USER TOOLS */
-  static getPrimary(model, header, contents) {
-
-    const c = model.getComponent("/absolute/primary");
-    contents.push({
-      id: "/absolute/primary",
-      source: "/absolute",
-      parent: "/app",
-      content: "Primary",
-      handle: c.handle,
-      x: c.x,
-      y: c.y
-    });
-    if (!c.active) return;
-    const state = model.accessComponent(model.endpoint, "/navigation");
-    const archetype_entity = model.getComponent(state.entity);
-    const entity_present = model.accessComponent(archetype_entity.entity, "/present") || {};
-    const archetype_present = model.accessComponent(archetype_entity.archetype, "/present") || {};
-    const archetype_property = model.getComponent(state.property);
-    const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property")
-    const schema_present = model.accessComponent(archetype_property.property, "/present") || {};
-    const component_ids = model.accessComponentIds(archetype_entity.entity, archetype_property.property);
-    const field_ids = model.accessComponentIds(archetype_property.property, "/schema/field");
-    const user_input = model.accessComponent(model.endpoint, "/user_input");
-
-    contents.push(
-      {
-        id: "/absolute/primary",
-        source: "/absolute",
-        parent: "/app",
-        content: "Primary",
-        active: c.active,
-        handle: c.handle,
-        x: c.x,
-        y: c.y
-      },
-    );
-  }
-  /* AUGMENTS PRIMARY TOOLS */
-  static getSecondary(model, header, contents) {
-    const c = model.getComponent("/absolute/secondary");
-    contents.push({
-      id: "/absolute/secondary",
-      source: "/absolute",
-      parent: "/app",
-      content: "Secondary",
-      active: c.active,
-      handle: c.handle,
-      x: c.x,
-      y: c.y,
-    });
-    if (!c.active) return;
-    const state = model.accessComponent(model.endpoint, "/navigation");
-    const archetype_entity = model.getComponent(state.entity);
-    const entity_present = model.accessComponent(archetype_entity.entity, "/present") || {};
-    const archetype_present = model.accessComponent(archetype_entity.archetype, "/present") || {};
-    const archetype_property = model.getComponent(state.property);
-    const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property")
-    const schema_present = model.accessComponent(archetype_property.property, "/present") || {};
-    const component_ids = model.accessComponentIds(archetype_entity.entity, archetype_property.property);
-    const field_ids = model.accessComponentIds(archetype_property.property, "/schema/field");
-    const user_input = model.accessComponent(model.endpoint, "/user_input");
-    contents.push(
-      {
-        id: "/absolute/secondary/entry_1",
-        source: "/entry",
-        parent: "/absolute/secondary",
-        title: schema_present.title,
-        description: schema_present.description,
-        action: "/event/user_input/create_component",
-        action_text: "Secondary",
-      },
-      {
-        id: "/absolute/secondary/entry_2",
-        source: "/entry",
-        parent: "/absolute/secondary",
-        title: "FIELD",
-        description: "This is a deep dive into the schema",
-      },
-    );
-  }
-  /* TOOLS INDEPENDENT OF CURRENT WORK */
   static getAlternate(model) {
 
   }
@@ -151,24 +67,11 @@ class TableQuery {
         width: "20vw",
       },
       {
-        id: "/hud/header/entry_1",
-        source: "/entry",
-        parent: "/hud/gutter_group",
-        title: entity_present.title,
-        description: entity_present.description,
-        action: "/event/user_input/create_entity",
-        action_text: (user_input.bind) ? "N" : "New Entity",
-        height: "20vh",
-        width: "20vw",
-      },
-      {
         id: "/hud/header/entry_2",
         source: "/entry",
-        parent: "/hud/header",
+        parent: "/hud/gutter_group",
         title: schema_present.title,
         description: schema_present.description,
-        subtitle: "FIELD",
-        subdescription: "This is a deep dive into the schema",
         action: "/event/user_input/create_component",
         action_text: (user_input.bind) ? "Q" : "New Component",
         height: "20vh",
@@ -179,11 +82,30 @@ class TableQuery {
         source: "/entry",
         parent: "/hud/header",
         title: "FIELD DATA",
-        description: "This will be a more elaborate entry",
+        description: user_input.buffer,
         height: "20vh",
         width: "50vw",
       },
     );
+    if (field.archetype && user_input.edit) {
+      user_input.selection = "";
+      for (const archetypeEntityId of model.accessComponentIds(field.archetype, "/archetype/entity")) {
+        const archetypeEntity = model.getComponent(archetypeEntityId);
+        const option = model.accessComponent(archetypeEntity.entity, "/present")
+        if (!option.title.toLowerCase().includes(user_input.buffer)) continue;
+        if (!user_input.selection && user_input.buffer) user_input.selection = option.entity;
+        contents.push(
+          {
+            id: option.id,
+            source: "/entry",
+            parent: "/hud/header/entry_3",
+            title: option.title,
+            focus: user_input.selection === option.entity,
+          }
+        )
+      }
+      console.log("USER SELECTION", user_input.selection);
+    }
     for (const field_id of field_ids) {
       const field = model.getComponent(field_id);
       contents.push({
@@ -207,7 +129,11 @@ class TableQuery {
         const field_id = field_ids[c];
         const field = model.getComponent(field_id)
         let content = component[field.key]
+
         if (field.kind === "/entity") {
+          if (content === 194) {
+            console.log("HERE")
+          }
           const present = model.accessComponent(content, "/present") || {};
           content = present.title || content;
         }

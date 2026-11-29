@@ -87,30 +87,7 @@ COMPONENTS.push(
 );
 /* ARCHETYPE */
 COMPONENTS.push(
-  {
-    parent: "/archetype/property",
-    source: "/schema/field",
-    kind: "/entity",
-    key: "archetype",
-  },
-  {
-    parent: "/archetype/property",
-    source: "/schema/field",
-    kind: "/string",
-    key: "property",
-  },
-  {
-    parent: "/archetype/entity",
-    source: "/schema/field",
-    kind: "/entity",
-    key: "entity",
-  },
-  {
-    parent: "/archetype/entity",
-    source: "/schema/field",
-    kind: "/entity",
-    key: "archetype",
-  },
+
 );
 /* PROCEDURE SUBSCRIPTION */
 COMPONENTS.push(

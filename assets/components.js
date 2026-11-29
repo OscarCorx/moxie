@@ -8,6 +8,38 @@ ASSETS.push(
     description: "This is Joseph Average, a lovely example.",
   },
   {
+    source: "/present",
+    entity: "/telephone",
+    title: "Telephone",
+    key: "telephone",
+    icon: "T",
+    description: "This is a telephone.",
+  },
+  {
+    source: "/present",
+    entity: "/email",
+    title: "Email",
+    key: "email",
+    icon: "E",
+    description: "This is an email.",
+  },
+  {
+    source: "/present",
+    entity: "/fax",
+    title: "Fax",
+    key: "fax",
+    icon: "F",
+    description: "This is a fax.",
+  },
+  {
+    source: "/present",
+    entity: "/snapchat",
+    title: "Snapchat",
+    key: "snapchat",
+    icon: "S",
+    description: "This is a Snapchat.",
+  },
+  {
     source: "/location",
     entity: "/person/0",
     address_1: "123 Easy Street",
@@ -64,31 +96,31 @@ ASSETS.push(
   {
     source: "/contact",
     entity: "/person/0",
-    kind: "Telephone",
+    kind: "/telephone",
     value: "(123) 555-1234"
   },
   {
     source: "/contact",
     entity: "/person/0",
-    kind: "Telephone",
+    kind: "/telephone",
     value: "(456) 555-1234"
   },
   {
     source: "/contact",
     entity: "/person/0",
-    kind: "Telephone",
+    kind: "/telephone",
     value: "(789) 555-1234"
   },
   {
     source: "/contact",
     entity: "/person/0",
-    kind: "Email",
+    kind: "/email",
     value: "primary@example.com"
   },
   {
     source: "/contact",
     entity: "/person/0",
-    kind: "Email",
+    kind: "/email",
     value: "secondary@example.com"
   }
 );

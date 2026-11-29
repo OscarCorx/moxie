@@ -1,27 +1,26 @@
 class Crud {
   static input(m, h) {
+    // const state = m.accessComponent(m.endpoint, "/navigation");
+    // const component = m.getComponent(state.component);
+    // const field = m.getComponent(state.field);
+    // if (h.value === "Backspace") {
+    //   component[field.key] = component[field.key].slice(0, -1);
+    // } else {
+    //   component[field.key] += h.value;
+    // }
+  }
+
+  static updateComponent(m, v) {
     const state = m.accessComponent(m.endpoint, "/navigation");
     const component = m.getComponent(state.component);
     const field = m.getComponent(state.field);
-    if (h.value === "Backspace") {
-      component[field.key] = component[field.key].slice(0, -1);
-    } else {
-      component[field.key] += h.value;
-    }
-  }
-
-  static update(m, h) {
-    const state = m.accessComponent(m.endpoint, "/navigation");
-    const component = m.getComponent(state.component);
-    const schema_field = m.getComponent(state.schema_field);
-    component[h.field] = h.value;
+    component[field.key] = v;
   }
 
   static createComponent(m, h) {
     const state = m.accessComponent(m.endpoint, "/navigation");
     const archetype_entity = m.getComponent(state.entity);
     const archetype_property = m.getComponent(state.property);
-    const component = m.getComponent(state.component);
     const schema = m.accessComponentIds(archetype_property.property, "/schema/field");
     const c = {
       source: archetype_property.property,
@@ -35,11 +34,12 @@ class Crud {
       }
     }
     m.setComponent(c);
+    state.component = c.id;
   }
 
-  static createEntity(m, h, resultId) {
+  static createEntity(m, h, r) {
     const state = m.accessComponent(m.endpoint, "/navigation");
-    const archetype_entity = m.getComponent(state.entity);
+    let archetype_entity = m.getComponent(state.entity);
     const c = {
       source: archetype_entity.source,
       archetype: archetype_entity.archetype,
@@ -48,8 +48,8 @@ class Crud {
     m.setComponent(c);
     m.setComponent({
       source: "/message/header",
-      result: resultId,
-      event: "/event/create_entity",
+      result: r,
+      event: "/event/crud/create_entity",
       entity: c.entity,
     });
   }

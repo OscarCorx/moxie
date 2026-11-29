@@ -4,10 +4,10 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     system: "/crud",
     procedure: "/user_interface",
-    event: "/event/user_input/keyboard_input",
-    message: "/message/crud/input",
+    event: "/event/user_input/temp",
+    message: "/message/crud/update",
     routine: (m, h, r) => {
-      Crud.input(m, h);
+      Crud.update(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
@@ -19,7 +19,7 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     system: "/render",
     procedure: "/user_interface",
-    event: "/event/crud/update",
+    event: "/event/user_input/keyboard_input",
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
@@ -35,11 +35,21 @@ COMPONENTS.push(
     event: "/event/user_input/create_entity",
     message: "/message/crud/create_entity",
     routine: (m, h, r) => {
-      Crud.createEntity(m, h);
+      Crud.createEntity(m, h, r);
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    system: "/crud",
+    procedure: "/user_interface",
+    event: "/event/crud/create_entity",
+    message: "/message/navigation/select_card",
+    routine: (m, h, r) => {
+      DeckNavigation.changeCard(m, h.entity);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/event/crud/create_entity",
+        event: "/event/navigation/select_card",
       });
     },
   },
@@ -47,7 +57,7 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     system: "/render",
     procedure: "/user_interface",
-    event: "/event/crud/create_entity",
+    event: "/event/navigation/select_card",
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);

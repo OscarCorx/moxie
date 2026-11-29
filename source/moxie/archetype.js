@@ -19,18 +19,27 @@ COMPONENTS.push(
 /* SCHEMA */
 COMPONENTS.push(
   {
-    source: "/archetype/property",
-    property: "/archetype/property",
-    archetype: "/archetype",
+    parent: "/archetype/property",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "archetype",
   },
   {
-    source: "/archetype/property",
-    property: "/archetype/entity",
-    archetype: "/archetype",
+    parent: "/archetype/property",
+    source: "/schema/field",
+    kind: "/string",
+    key: "property",
   },
   {
-    source: "/archetype/property",
-    property: "/schema/field",
-    archetype: "/archetype/schema",
+    parent: "/archetype/entity",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "entity",
+  },
+  {
+    parent: "/archetype/entity",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "archetype",
   },
 );
