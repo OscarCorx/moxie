@@ -11,7 +11,7 @@ class Application {
         procedure: "/user_interface",
         run: "/initial_load",
       });
-      this.model.emit({ event: "/event/initial/load", run: "/initial_load", entity: "/person/0" });
+      this.model.emit({ event: "/event/initial/load", run: "/initial_load", entity: "/archetype/person" });
     });
     requestAnimationFrame(() => { this.animate(); });
   }

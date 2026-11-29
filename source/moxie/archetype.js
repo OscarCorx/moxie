@@ -13,6 +13,12 @@ COMPONENTS.push(
     key: "property",
   },
   {
+    parent: "/archetype/property",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "schema",
+  },
+  {
     parent: "/archetype/entity",
     source: "/schema/field",
     kind: "/entity",
@@ -31,13 +37,26 @@ COMPONENTS.push(
 COMPONENTS.push(
   {
     source: "/archetype/property",
+    property: "/present",
+    archetype: "/archetype",
+  },
+  {
+    source: "/archetype/property",
     property: "/archetype/property",
     archetype: "/archetype",
     field: "archetype",
   },
   {
     source: "/archetype/property",
-    property: "/archetype/entity",
+    property: "/archetype/entity?entity",
+    schema: "/archetype/entity",
+    archetype: "/archetype",
+    field: "archetype",
+  },
+  {
+    source: "/archetype/property",
+    property: "/archetype/entity?archetype",
+    schema: "/archetype/entity",
     archetype: "/archetype",
     field: "archetype",
   },

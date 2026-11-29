@@ -30,9 +30,9 @@ class TableQuery {
     const archetype_present = model.accessComponent(archetype_entity.archetype, "/present") || {};
     const archetype_property = model.getComponent(state.property);
     const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property")
-    const schema_present = model.accessComponent(archetype_property.property, "/present") || {};
+    const schema_present = model.accessComponent(archetype_property.schema || archetype_property.property, "/present") || {};
     const component_ids = model.accessComponentIds(archetype_entity.entity, archetype_property.property);
-    const field_ids = model.accessComponentIds(archetype_property.property, "/schema/field");
+    const field_ids = model.accessComponentIds(archetype_property.schema || archetype_property.property, "/schema/field");
     const user_input = model.accessComponent(model.endpoint, "/user_input");
     const c = model.getComponent("/absolute/workspace");
     if (!c.active) return;

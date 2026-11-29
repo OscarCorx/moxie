@@ -21,9 +21,9 @@ class Crud {
     const state = m.accessComponent(m.endpoint, "/navigation");
     const archetype_entity = m.getComponent(state.entity);
     const archetype_property = m.getComponent(state.property);
-    const schema = m.accessComponentIds(archetype_property.property, "/schema/field");
+    const schema = m.accessComponentIds(archetype_property.schema || archetype_property.property, "/schema/field");
     const c = {
-      source: archetype_property.property,
+      source: archetype_property.schema || archetype_property.property,
     };
     for (const id of schema) {
       const f = m.getComponent(id);
