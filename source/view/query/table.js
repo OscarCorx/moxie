@@ -89,7 +89,7 @@ class TableQuery {
     );
     if (field.archetype && user_input.edit) {
       user_input.selection = "";
-      for (const archetypeEntityId of model.accessComponentIds(field.archetype, "/archetype/entity")) {
+      for (const archetypeEntityId of model.accessComponentIds(field.archetype, "/archetype/entity?archetype")) {
         const archetypeEntity = model.getComponent(archetypeEntityId);
         const option = model.accessComponent(archetypeEntity.entity, "/present")
         if (!option.title.toLowerCase().includes(user_input.buffer)) continue;

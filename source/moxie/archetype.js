@@ -1,21 +1,3 @@
-/* ARCHETYPE */
-COMPONENTS.push(
-  {
-    source: "/archetype/property",
-    property: "/archetype/property",
-    archetype: "/archetype",
-  },
-  {
-    source: "/archetype/property",
-    property: "/archetype/entity",
-    archetype: "/archetype",
-  },
-  {
-    source: "/archetype/property",
-    property: "/schema/field",
-    archetype: "/archetype/schema",
-  },
-);
 /* SCHEMA */
 COMPONENTS.push(
   {
@@ -35,11 +17,33 @@ COMPONENTS.push(
     source: "/schema/field",
     kind: "/entity",
     key: "entity",
+    as: "/archetype/entity?entity"
   },
   {
     parent: "/archetype/entity",
     source: "/schema/field",
     kind: "/entity",
     key: "archetype",
+    as: "/archetype/entity?archetype"
+  },
+);
+/* ARCHETYPE */
+COMPONENTS.push(
+  {
+    source: "/archetype/property",
+    property: "/archetype/property",
+    archetype: "/archetype",
+    field: "archetype",
+  },
+  {
+    source: "/archetype/property",
+    property: "/archetype/entity",
+    archetype: "/archetype",
+    field: "archetype",
+  },
+  {
+    source: "/archetype/property",
+    property: "/schema/field",
+    archetype: "/archetype/schema",
   },
 );

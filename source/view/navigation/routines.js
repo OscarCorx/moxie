@@ -1,6 +1,6 @@
 class DeckNavigation {
   static build(m, entity) {
-    const archetype_entity = m.accessComponent(entity, "/archetype/entity");
+    const archetype_entity = m.accessComponent(entity, "/archetype/entity?entity");
     const archetype_property = m.accessComponent(archetype_entity.archetype, "/archetype/property");
     const component = m.accessComponent(entity, archetype_property.property);
     const field = m.accessComponent(archetype_property.property, "/schema/field");
@@ -22,7 +22,7 @@ class DeckNavigation {
   }
 
   static changeCard(m, entity) {
-    const archetype_entity = m.accessComponent(entity, "/archetype/entity");
+    const archetype_entity = m.accessComponent(entity, "/archetype/entity?entity");
     const state = m.accessComponent(m.endpoint, "/navigation");
     state.entity = archetype_entity.id;
     state.property = m.nextId(archetype_entity.archetype, "/archetype/property");
@@ -35,9 +35,9 @@ class DeckNavigation {
     const state = m.accessComponent(m.endpoint, "/navigation");
     let archetype_entity = m.getComponent(state.entity);
     if (reverse) {
-      state.entity = m.previousId(archetype_entity.archetype, "/archetype/entity", state.entity);
+      state.entity = m.previousId(archetype_entity.archetype, "/archetype/entity?archetype", state.entity);
     } else {
-      state.entity = m.nextId(archetype_entity.archetype, "/archetype/entity", state.entity);
+      state.entity = m.nextId(archetype_entity.archetype, "/archetype/entity?archetype", state.entity);
     }
     archetype_entity = m.getComponent(state.entity);
     state.property = m.nextId(archetype_entity.archetype, "/archetype/property");

@@ -6,7 +6,7 @@ COMPONENTS.push(
     event: "/event/initial/load",
     message: "/message/initial/build",
     routine: (m, h, r) => {
-      DeckNavigation.build(m, "/person/0");
+      DeckNavigation.build(m, h.entity);
       Render.build(m);
       Style.build(m);
       UserInput.build(m);

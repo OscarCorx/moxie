@@ -9,6 +9,11 @@ ASSETS.push(
     description: "This is an entity of a person",
   },
   {
+    source: "/archetype/entity",
+    entity: "/archetype/person",
+    archetype: "/archetype",
+  },
+  {
     source: "/archetype/property",
     property: "/present",
     archetype: "/archetype/person",

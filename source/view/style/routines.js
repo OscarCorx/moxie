@@ -17,7 +17,7 @@ class Style {
     const state = m.accessComponent(m.endpoint, "/style");
     /* COLLECT DISPLAY VALUES */
     const display = {};
-    const prototype = m.accessComponent(state.main_display, "/archetype/entity");
+    const prototype = m.accessComponent(state.main_display, "/archetype/entity?entity");
     const properties = m.accessComponentIds(prototype.archetype, "/archetype/property");
     for (const id of properties) {
       const p = m.getComponent(id);
