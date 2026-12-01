@@ -177,6 +177,22 @@ COMPONENTS.push(
       });
     },
   },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/render",
+    event: "/event/navigation/enter_deck",
+    message: "/message/slide/card",
+    routine: (m, h, r) => {
+      m.startAnimation("/slide/card", {
+        direction: h.direction,
+        run: h.run,
+        count: 0,
+        top: 0,
+        left: 150,
+      });
+    },
+  },
   // {
   //   source: "/procedure/subscription",
   //   procedure: "/user_interface",
@@ -212,6 +228,7 @@ COMPONENTS.push(
         source: "/message/header",
         result: r,
         event: "/event/navigation/enter_deck",
+        direction: "/left"
       });
     },
   },
@@ -228,16 +245,6 @@ COMPONENTS.push(
         result: r,
         event: "/event/navigation/exit_deck",
       });
-    },
-  },
-  {
-    source: "/procedure/subscription",
-    procedure: "/user_interface",
-    system: "/render",
-    event: "/event/navigation/enter_deck",
-    message: "/message/render/full",
-    routine: (m, h, r) => {
-      Render.full(m, h);
     },
   },
   {

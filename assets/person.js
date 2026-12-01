@@ -72,6 +72,11 @@ ASSETS.push(
     entity: "/snapchat",
     archetype: "/telecom",
   },
+  {
+    source: "/archetype/property",
+    property: "/present",
+    archetype: "/telecom",
+  },
 );
 /* LOCATION */
 ASSETS.push(

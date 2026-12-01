@@ -17,11 +17,11 @@ class DeckNavigation {
 
   static enterDeck(m) {
     const state = m.accessComponent(m.endpoint, "/navigation");
-    const archetypeEntity = m.getComponent(state.entity);
-    const archetypeProperty = m.getComponent(state.property);
+    let archetypeProperty = m.getComponent(state.property);
+    let archetypeEntity = m.getComponent(state.entity);
 
-    const component = m.accessComponent(archetypeEntity.entity, archetypeProperty.property);
-    const field = m.accessComponent(state.schema || archetypeProperty.property, "/schema/field");
+    let component = m.getComponent(state.component);
+    const field = m.getComponent(state.field);
     const entity = component[field.key];
 
     console.log("ENTER DECK", entity)
@@ -29,8 +29,14 @@ class DeckNavigation {
     state.entity = archetypeEntity.id;
     state.property = m.nextId(archetypeEntity.archetype, "/archetype/property");
     archetypeProperty = m.getComponent(state.property);
-    state.component = m.nextId(archetypeEntity.entity, archetypeProperty.property);
-    state.field = m.nextId(archetype_property.schema || archetypeProperty.property, "/schema/field");
+    state.component = m.nextId(archetypeEntity.entity, archetypeProperty.schema || archetypeProperty.property);
+    if (!state.component) {
+      const c = { source: archetypeProperty.schema || archetypeProperty.property };
+      m.setComponent(c);
+      state.component = c.id;
+    }
+    component = m.getComponent(state.component);
+    state.field = m.nextId(component.source, "/schema/field");
   }
 
   static exitDeck(m) {
