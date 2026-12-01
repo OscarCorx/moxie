@@ -15,10 +15,29 @@ class DeckNavigation {
     m.setReference(m.endpoint, "/navigation", c.id, true);
   }
 
-  static exit(m) {
+  static enterDeck(m) {
     const state = m.accessComponent(m.endpoint, "/navigation");
-    if (!state.exit) return false;
-    m.setReference(m.endpoint, state.source, state.exit, true);
+    const archetypeEntity = m.getComponent(state.entity);
+    const archetypeProperty = m.getComponent(state.property);
+
+    const component = m.accessComponent(archetypeEntity.entity, archetypeProperty.property);
+    const field = m.accessComponent(state.schema || archetypeProperty.property, "/schema/field");
+    const entity = component[field.key];
+
+    console.log("ENTER DECK", entity)
+    archetypeEntity = m.accessComponent(entity, "/archetype/entity?entity");
+    state.entity = archetypeEntity.id;
+    state.property = m.nextId(archetypeEntity.archetype, "/archetype/property");
+    archetypeProperty = m.getComponent(state.property);
+    state.component = m.nextId(archetypeEntity.entity, archetypeProperty.property);
+    state.field = m.nextId(archetype_property.schema || archetypeProperty.property, "/schema/field");
+  }
+
+  static exitDeck(m) {
+    console.log("EXIT DECK")
+    // const state = m.accessComponent(m.endpoint, "/navigation");
+    // if (!state.exit) return false;
+    // m.setReference(m.endpoint, state.source, state.exit, true);
   }
 
   static changeCard(m, entity) {

@@ -147,6 +147,8 @@ class UserInput {
     if (event === "/event/user_input/return") {
       if (state.selection) {
         Crud.updateComponent(m, state.selection);
+      } else if (state.buffer) {
+        Crud.updateComponent(m, state.buffer);
       }
       state.buffer = "";
       state.selection = "";

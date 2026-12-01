@@ -204,14 +204,14 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/navigation",
-    event: "/event/user_input/enter",
-    message: "/message/navigation/increment_deck",
+    event: "/event/crud/enter_deck",
+    message: "/message/navigation/enter_deck",
     routine: (m, h, r) => {
-      DeckNavigation.incrementDeck(m, false);
+      DeckNavigation.enterDeck(m);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/event/navigation/increment_deck",
+        event: "/event/navigation/enter_deck",
       });
     },
   },
@@ -220,13 +220,13 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/navigation",
     event: "/event/user_input/exit",
-    message: "/message/navigation/increment_deck",
+    message: "/message/navigation/exit_deck",
     routine: (m, h, r) => {
-      DeckNavigation.incrementDeck(m, false);
+      DeckNavigation.exitDeck(m, false);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/event/navigation/increment_deck",
+        event: "/event/navigation/exit_deck",
       });
     },
   },
@@ -234,7 +234,17 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/render",
-    event: "/event/navigation/increment_deck",
+    event: "/event/navigation/enter_deck",
+    message: "/message/render/full",
+    routine: (m, h, r) => {
+      Render.full(m, h);
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/render",
+    event: "/event/navigation/exit_deck",
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);

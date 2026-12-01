@@ -1,13 +1,16 @@
 class Crud {
-  static input(m, h) {
-    // const state = m.accessComponent(m.endpoint, "/navigation");
-    // const component = m.getComponent(state.component);
-    // const field = m.getComponent(state.field);
-    // if (h.value === "Backspace") {
-    //   component[field.key] = component[field.key].slice(0, -1);
-    // } else {
-    //   component[field.key] += h.value;
-    // }
+  static select(m, h, r) {
+    const state = m.accessComponent(m.endpoint, "/navigation");
+    const archetypeEntity = m.getComponent(state.entity);
+    const component = m.getComponent(state.component);
+    const field = m.getComponent(state.field);
+    if (archetypeEntity.entity === component[field.key]) {
+      console.log("SELECT THE SAME");
+    } else if (field.kind === "/entity") {
+      console.log("SELECT ENTITY");
+    } else {
+      console.log("SELECT FIELD");
+    }
   }
 
   static updateComponent(m, v) {

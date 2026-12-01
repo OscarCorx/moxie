@@ -77,6 +77,8 @@ class Standard {
       "flex-direction": "column",
       "border-right": "1px solid black",
     });
+    e = this.getElement("/hud/quick", "/hud/gutter");
+    e.textContent = "QUICK LINKS"
     e = this.getElement("/hud/gutter_group", "/hud/gutter");
     this.addStyle(e, {
       flex: 1,

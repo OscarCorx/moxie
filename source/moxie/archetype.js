@@ -39,6 +39,18 @@ COMPONENTS.push(
     source: "/archetype/property",
     property: "/present",
     archetype: "/archetype",
+    field: "entity",
+  },
+  {
+    source: "/archetype/entity",
+    entity: "/archetype",
+    archetype: "/archetype",
+  },
+  {
+    source: "/present",
+    entity: "/archetype",
+    title: "Archetype",
+    description: "This is the top entity"
   },
   {
     source: "/archetype/property",

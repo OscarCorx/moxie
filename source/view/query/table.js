@@ -104,7 +104,6 @@ class TableQuery {
           }
         )
       }
-      console.log("USER SELECTION", user_input.selection);
     }
     for (const field_id of field_ids) {
       const field = model.getComponent(field_id);

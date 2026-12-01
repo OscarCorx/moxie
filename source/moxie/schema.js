@@ -84,6 +84,22 @@ COMPONENTS.push(
     icon: "[L]",
     description: "This is a presentation",
   },
+  {
+    source: "/present",
+    entity: "/archetype/property",
+    title: "Archetype Property",
+    key: "archetype_property",
+    icon: "AP",
+    description: "This is a relation between archetypes and properties",
+  },
+  {
+    source: "/present",
+    entity: "/archetype/entity",
+    title: "Archetype Entity",
+    key: "archetype_entity",
+    icon: "AP",
+    description: "This is a relation between archetypes and entities",
+  },
 );
 /* ARCHETYPE */
 COMPONENTS.push(

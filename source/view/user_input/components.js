@@ -76,6 +76,20 @@ COMPONENTS.push(
   {
     source: "/user_input/binding",
     entity: "/user_input",
+    action: "/event/user_input/select",
+    mode: "/move",
+    key: "e",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/exit",
+    mode: "/move",
+    key: "q",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
     action: "/event/user_input/bind",
     mode: "/modifier",
     key: "Control",

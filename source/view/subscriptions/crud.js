@@ -4,14 +4,14 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     system: "/crud",
     procedure: "/user_interface",
-    event: "/event/user_input/temp",
-    message: "/message/crud/update",
+    event: "/event/user_input/select",
+    message: "/message/crud/select",
     routine: (m, h, r) => {
-      Crud.update(m, h);
+      Crud.select(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/event/crud/update",
+        event: "/event/crud/enter_deck",
       });
     },
   },

@@ -2,13 +2,24 @@
   - [ ] Formattiing
     - [ ] Spacing on header
     - [ ] Form and Dashboard views
-  - [ ] Application
-    - [ ] Add /present to view
-    - [ ] Entity Entry
-    - [ ] Authorization
-    - [ ] Expectations
-  - [ ] Rote
-    - [ ] Design Rote Application
+    - [ ] Add Form / Dashboard for default view
+  - [ ] Create Moxie from Moxie
+    - [ ] Develop enter / exit nagivation
+    - [ ] Create system for sending data to different processes
+    - [ ] Create seperate process
+    - [ ] Use tool to build the Moxie components
+  - [ ] Things to add
+    - [ ] Automatically add updates to the routine message
+      - [ ] Include a component to say the message is now an event
+      - [ ] Used for tests
+    - [ ] Add model defaults
+      - [ ] History
+      - [ ] Multiples
+      - [ ] Consider moving /schema/field to an entity
+  - [ ] Expand Views to be more dynamic
+  - [ ] Compile functions
+  - [ ] Build Tests
+  - [ ] Build Authorization
 
 - Tests
 - Workflows

@@ -1,9 +1,11 @@
 Role
 - User
-- Property
+- Archetype
 - Role
+  - Multiple Permissions
 
 Relation
 - User
 - Entity
 - Relation
+  - Multiple Permissions
