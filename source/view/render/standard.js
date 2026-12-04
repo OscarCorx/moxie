@@ -48,6 +48,16 @@ class Standard {
     this.addStyle(e, {
       width: "10vw"
     });
+    e.addEventListener("click", () => {
+      const features = 'width=400,height=500,left=200,top=200,resizable=yes';
+      const w = window.open('', 'PopoutWindow', features);
+
+      // Inject HTML directly into the new window (or pass a URL as the 1st argument)
+      if (popoutWindow) {
+        const e = w.document.getElementsByTagName("body")[0];
+        e.textContent = "HERE"
+      }
+    });
     e.textContent = "ICON";
     e = this.getElement("/hud/navigation", "/hud/top");
     this.addStyle(e, {

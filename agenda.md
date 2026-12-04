@@ -15,8 +15,13 @@
     - [ ] Add model defaults
       - [ ] History
       - [ ] Multiples
-      - [ ] Consider moving /schema/field to an entity
+      - [ ] Move /schema/field to an entity
+      - [ ] Create all /schema and /schema/field values
   - [ ] Expand Views to be more dynamic
+  - [ ] Create Animation Editor
+    - [ ] Integrate animations, procedures, and jobs
+    - [ ] Create integration between multiple processes
+    - [ ] Allow for editing animations in one process and viewing it in another
   - [ ] Compile functions
   - [ ] Build Tests
   - [ ] Build Authorization
