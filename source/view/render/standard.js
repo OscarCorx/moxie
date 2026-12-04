@@ -15,7 +15,7 @@ class Standard {
   }
 
   static moveAbsolute(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
       position: "absolute",
       left: `${c.x}px`,
@@ -126,7 +126,7 @@ class Standard {
   }
 
   static outlineAbsolute(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     while (e.firstChild) {
       e.firstChild.remove();
     }
@@ -138,8 +138,8 @@ class Standard {
     });
     if (!c.active) return;
     if (c.handle) {
-      e = this.getElement(`${c.id}/handle`, c.id);
-      e = this.getElement(`${c.id}/grab`, `${c.id}/handle`);
+      e = this.getElement(`${c.element}/handle`, c.element);
+      e = this.getElement(`${c.element}/grab`, `${c.element}/handle`);
       this.addStyle(e, {
         cursor: "grab",
       });
@@ -149,13 +149,13 @@ class Standard {
         const p = {
           source: "/procedure/run",
           procedure: "/user_interace",
-          run: m.ID(),
+          run: m.element(),
         };
         m.setComponent(p);
         m.emit({
           event: "/event/mouse/down",
           run: m.createRun(),
-          element: c.id,
+          element: c.element,
           x: event.clientX,
           y: event.clientY,
         });
@@ -166,38 +166,38 @@ class Standard {
   static detailAbsolute(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static outlineBoard(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailBoard(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static outlineBoardTile(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailBoardTile(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static outlineTable(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
       display: "flex",
       "flex-direction": "column",
       height: "100%"
     });
-    e = this.getElement(c.header, c.id);
+    e = this.getElement(c.header, c.element);
     this.addStyle(e, {
       display: "flex",
       "flex-direction": "row",
     });
-    e = this.getElement(c.body, c.id);
+    e = this.getElement(c.body, c.element);
     this.addStyle(e, {
       height: "100%",
     });
@@ -210,18 +210,18 @@ class Standard {
   }
 
   static detailTable(m, c) {
-    let e = this.getElement(c.id, c.parent, "table");
-    e = this.getElement(c.table_header, c.id, "tr");
+    let e = this.getElement(c.element, c.parent, "table");
+    e = this.getElement(c.table_header, c.element, "tr");
   }
 
   static outlineTableRow(m, c) {
-    let e = this.getElement(c.id, c.parent, "tr");
+    let e = this.getElement(c.element, c.parent, "tr");
   }
 
   static detailTableRow(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id);
+    let e = this.getElement(c.element);
     if (c.row % 2) {
       this.addStyle(e, style["background"]);
     } else {
@@ -230,14 +230,14 @@ class Standard {
   }
 
   static outlineTableField(m, c) {
-    let e = this.getElement(c.id, c.parent, "td");
+    let e = this.getElement(c.element, c.parent, "td");
     this.addStyle(e, { width: "100px" })
   }
 
   static detailTableField(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
     const display = style["background"];
     this.addStyle(e, display);
@@ -245,7 +245,7 @@ class Standard {
   }
 
   static outlineTableCell(m, c) {
-    let e = this.getElement(c.id, c.parent, "td");
+    let e = this.getElement(c.element, c.parent, "td");
     this.addStyle(e, { height: "20px" });
     e.addEventListener("click", (e) => {
       m.emit({
@@ -260,7 +260,7 @@ class Standard {
   static detailTableCell(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     if (c.focus) {
       this.addStyle(e, style["focus"]);
     }
@@ -268,23 +268,22 @@ class Standard {
   }
 
   static outlineEntry(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
       display: "flex",
       "flex-direction": "column",
       width: c.width,
       height: c.height,
     });
-    e = this.getElement(`${c.id}/title`, c.id);
-    e = this.getElement(`${c.id}/description`, c.id);
+    e = this.getElement(`${c.element}/title`, c.element);
+    e = this.getElement(`${c.element}/description`, c.element);
     if (c.subtitle) {
-      e = this.getElement(`${c.id}/subtitle`, c.id);
-      e = this.getElement(`${c.id}/subdescription`, c.id);
+      e = this.getElement(`${c.element}/subtitle`, c.element);
+      e = this.getElement(`${c.element}/subdescription`, c.element);
     }
     if (c.action) {
-      e = this.getElement(`${c.id}/action`, c.id);
+      e = this.getElement(`${c.element}/action`, c.element);
       e.addEventListener("click", () => {
-        console.log("ACTION", c.action);
         m.emit({
           event: c.action,
           run: m.createRun(),
@@ -298,53 +297,53 @@ class Standard {
   static detailEntry(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["field_inactive"]);
-    e = this.getElement(`${c.id}/title`, c.id);
+    e = this.getElement(`${c.element}/title`, c.element);
     e.textContent = c.title;
-    e = this.getElement(`${c.id}/description`, c.id);
+    e = this.getElement(`${c.element}/description`, c.element);
     e.textContent = c.description;
     if (c.subtitle) {
-      e = this.getElement(`${c.id}/subtitle`, c.id);
+      e = this.getElement(`${c.element}/subtitle`, c.element);
       e.textContent = c.subtitle;
-      e = this.getElement(`${c.id}/subdescription`, c.id);
+      e = this.getElement(`${c.element}/subdescription`, c.element);
       e.textContent = c.subdescription;
     }
     if (c.action) {
-      e = this.getElement(`${c.id}/action`, c.id);
+      e = this.getElement(`${c.element}/action`, c.element);
       e.textContent = c.action_text;
     }
   }
 
   static outlineChip(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailChip(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
   }
 
   static outlineText(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailText(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
   }
 
   static outlineToggle(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailToggle(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
   }
 
   static outlineButton(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailButton(m, c) {
@@ -352,34 +351,34 @@ class Standard {
   }
 
   static outlineLink(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailLink(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
   }
 
   static outlineField(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
   }
 
   static detailField(m, c) {
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
   }
 
   static outlineTab(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["space_tab"]);
   }
 
   static detailTab(m, c) {
     const state = m.accessComponent(m.endpoint, "/style");
     const style = m.getEntity(state.main_theme);
-    let e = this.getElement(c.id, c.parent);
+    let e = this.getElement(c.element, c.parent);
     if (c.active === "inactive") {
       this.addStyle(e, style["tab_inactive"]);
     } else if (c.active === "passive") {
@@ -391,7 +390,7 @@ class Standard {
       const p = {
         source: "/procedure/run",
         procedure: "/user_interace",
-        run: m.ID(),
+        run: m.element(),
       };
       m.setComponent(p);
       m.emit({

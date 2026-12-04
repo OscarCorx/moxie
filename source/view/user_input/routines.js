@@ -97,7 +97,6 @@ class UserInput {
     } else if (state.edit) {
       event = this.edit(m, h.value);
     }
-    console.log("KEY DOWN", event, state);
     if (!event) return;
     m.setComponent({
       source: "/message/header",
@@ -174,7 +173,6 @@ class UserInput {
     const state = m.accessComponent(m.endpoint, "/user_input");
     const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping");
     const event = modifiers[h.value];
-    console.log("KEY_UP", event);
     if (event === "/event/user_input/big") {
       state.big = false;
       m.setComponent({

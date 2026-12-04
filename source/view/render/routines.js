@@ -42,9 +42,18 @@ class Render {
     Object.assign(e.style, style["background"]);
   }
 
-  static full(model, header) {
+  static full(model, header, resultId) {
     const contents = TableQuery.fullRender(model, header);
     for (const c of contents) {
+      model.setComponent(c);
+      model.setReference(header.run, "/message/content", c.id);
+    }
+  }
+
+  static paint(model, header, resultId) {
+    const contentIds = model.accessComponentIds(header.run, "/message/content");
+    for (const id of contentIds) {
+      const c = model.getComponent(id);
       this.outline(model, c);
       this.detail(model, c);
     }

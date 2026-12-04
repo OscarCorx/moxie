@@ -38,6 +38,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );
@@ -81,6 +82,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );
@@ -124,6 +126,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );
@@ -211,6 +214,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );
@@ -255,6 +259,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );
@@ -330,6 +335,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
   {
@@ -340,6 +346,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      Render.paint(m, h);
     },
   },
 );

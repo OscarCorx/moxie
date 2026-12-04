@@ -24,7 +24,6 @@ class DeckNavigation {
     const field = m.getComponent(state.field);
     const entity = component[field.key];
 
-    console.log("ENTER DECK", entity)
     archetypeEntity = m.accessComponent(entity, "/archetype/entity?entity");
     state.entity = archetypeEntity.id;
     state.property = m.nextId(archetypeEntity.archetype, "/archetype/property");
@@ -40,9 +39,6 @@ class DeckNavigation {
   }
 
   static exitDeck(m) {
-    console.log("EXIT DECK")
-    // const state = m.accessComponent(m.endpoint, "/navigation");
-    // if (!state.exit) return false;
     // m.setReference(m.endpoint, state.source, state.exit, true);
   }
 

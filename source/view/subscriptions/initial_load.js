@@ -50,4 +50,19 @@ COMPONENTS.push(
       });
     },
   },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/render",
+    event: "/event/render/full",
+    message: "/message/render/paint",
+    routine: (m, h, r) => {
+      Render.paint(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/paint",
+      });
+    },
+  },
 );

@@ -28,6 +28,11 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
   {
@@ -36,8 +41,13 @@ COMPONENTS.push(
     system: "/render",
     event: "/event/user_input/unbind",
     message: "/message/render/full",
-    routine: (model, header, resultId) => {
-      Render.full(model, header);
+    routine: (m, h, r) => {
+      Render.full(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
   {
@@ -46,8 +56,13 @@ COMPONENTS.push(
     system: "/render",
     event: "/event/user_input/mode",
     message: "/message/render/full",
-    routine: (model, header, resultId) => {
-      Render.full(model, header);
+    routine: (m, h, r) => {
+      Render.full(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
 );

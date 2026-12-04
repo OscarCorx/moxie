@@ -23,6 +23,11 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
 );
@@ -61,6 +66,11 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
 );
@@ -89,6 +99,11 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
+      m.setComponent({
+        source: "/message/header",
+        result: r,
+        event: "/event/render/full",
+      });
     },
   },
 );

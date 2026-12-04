@@ -22,12 +22,8 @@ class Application {
     const resultIds = [];
     const procedureRun = this.model.accessComponent(header.run, "/procedure/run");
     const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription");
-    // console.log("EVENT", header.run, header.event, subscriptionIds.length);
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);
-      if (!procedureRun) {
-        console.log("HERE WE GO")
-      }
       if (subscription.procedure !== procedureRun.procedure) continue;
 
       const resultId = this.model.ID();

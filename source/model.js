@@ -42,11 +42,10 @@ class Model {
     this._components[c.id] = c;
     const schema = this._entities[c.source];
     if (!schema) {
-      console.log("MISSING SCHEMA", c.source);
       return;
     }
     if (c.source == "/procedure/subscription") {
-      // console.log(c.source);
+
     }
     for (const fieldId of schema["/schema/field"]) {
       const f = this.getComponent(fieldId);

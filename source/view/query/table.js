@@ -2,6 +2,7 @@ class TableQuery {
   static fullRender(model, header) {
     const contents = [
       {
+        id: model.ID(),
         source: "/hud"
       }
     ];
@@ -12,7 +13,7 @@ class TableQuery {
   static getAbsolute(model, element_id) {
     const c = model.getComponent(element_id);
     return {
-      id: c.id,
+      id: model.ID(), element: c.id,
       source: "/move/absolute",
       x: c.x,
       y: c.y,
@@ -41,13 +42,13 @@ class TableQuery {
     const field = model.getComponent(state.field);
     contents.push(
       {
-        id: "/hud",
+        id: model.ID(), element: "/hud",
         source: "/absolute",
         parent: "/app",
         content: "Workspace",
       },
       {
-        id: "/hud/table",
+        id: model.ID(), element: "/hud/table",
         source: "/table",
         parent: "/hud/card",
         header: "/hud/header",
@@ -56,7 +57,7 @@ class TableQuery {
         fields: "/hud/table/fields",
       },
       {
-        id: "/hud/header/entry_0",
+        id: model.ID(), element: "/hud/header/entry_0",
         source: "/entry",
         parent: "/hud/gutter_group",
         title: archetype_present.title,
@@ -67,7 +68,7 @@ class TableQuery {
         width: "20vw",
       },
       {
-        id: "/hud/header/entry_2",
+        id: model.ID(), element: "/hud/header/entry_2",
         source: "/entry",
         parent: "/hud/gutter_group",
         title: schema_present.title,
@@ -78,7 +79,7 @@ class TableQuery {
         width: "20vw",
       },
       {
-        id: "/hud/header/entry_3",
+        id: model.ID(), element: "/hud/header/entry_3",
         source: "/entry",
         parent: "/hud/header",
         title: "FIELD DATA",
@@ -96,7 +97,7 @@ class TableQuery {
         if (!user_input.selection && user_input.buffer) user_input.selection = option.entity;
         contents.push(
           {
-            id: option.id,
+            id: model.ID(), element: option.id,
             source: "/entry",
             parent: "/hud/header/entry_3",
             title: option.title,
@@ -108,7 +109,7 @@ class TableQuery {
     for (const field_id of field_ids) {
       const field = model.getComponent(field_id);
       contents.push({
-        id: `/hud/table/field/${field_id}`,
+        id: model.ID(), element: `/hud/table/field/${field_id}`,
         source: "/table/field",
         parent: "/hud/table/fields",
         content: field.title || field.key,
@@ -118,7 +119,7 @@ class TableQuery {
       const component_id = component_ids[r];
       const component = model.getComponent(component_id);
       contents.push({
-        id: `/hud/table/row/${r}`,
+        id: model.ID(), element: `/hud/table/row/${r}`,
         source: "/table/row",
         parent: "/hud/table_body",
         row: r,
@@ -130,14 +131,11 @@ class TableQuery {
         let content = component[field.key]
 
         if (field.kind === "/entity") {
-          if (content === 194) {
-            console.log("HERE")
-          }
           const present = model.accessComponent(content, "/present") || {};
           content = present.title || content;
         }
         contents.push({
-          id: `/hud/table/row/${r}/${c}`,
+          id: model.ID(), element: `/hud/table/row/${r}/${c}`,
           source: "/table/cell",
           parent: `/hud/table/row/${r}`,
           content: content,
