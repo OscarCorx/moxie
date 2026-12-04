@@ -39,14 +39,14 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/initial/compile",
-    message: "/message/render/full",
+    message: "/query/render/full",
     routine: (m, h, r) => {
       Render.background(m, h);
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/event/render/full",
+        event: "/command/render/full",
       });
     },
   },
@@ -54,8 +54,8 @@ COMPONENTS.push(
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/render",
-    event: "/event/render/full",
-    message: "/message/render/paint",
+    event: "/command/render/full",
+    message: "/command/render/full",
     routine: (m, h, r) => {
       Render.paint(m, h);
       m.setComponent({
