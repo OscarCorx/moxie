@@ -20,8 +20,8 @@ class Application {
   /* REFACTOR PROCESS / ANIMATE / SCHEDULE to all run the same logic */
   process(header) {
     const resultIds = [];
-    const procedureRun = this.model.accessComponent(header.run, "/procedure/run");
-    const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription");
+    const procedureRun = this.model.accessComponent(header.run, "/procedure/run#run");
+    const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription#event");
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);
       if (subscription.procedure !== procedureRun.procedure) continue;
@@ -29,7 +29,7 @@ class Application {
       const resultId = this.model.ID();
       console.log(subscription.message);
       subscription.routine(this.model, header, resultId);
-      const headerIds = this.model.accessComponentIds(resultId, "/message/header");
+      const headerIds = this.model.accessComponentIds(resultId, "/message/header#result");
       for (const headerId of headerIds) {
         const h = this.model.getComponent(headerId);
         if (!h) continue;
@@ -82,3 +82,5 @@ ASSETS.forEach((i) => {
   APPLICATION.model.setComponent(i);
 });
 APPLICATION.start("/current");
+
+console.log("DONE")

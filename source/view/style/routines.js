@@ -17,8 +17,8 @@ class Style {
     const state = m.accessComponent(m.endpoint, "/style");
     /* COLLECT DISPLAY VALUES */
     const display = {};
-    const prototype = m.accessComponent(state.main_display, "/archetype/entity?entity");
-    const properties = m.accessComponentIds(prototype.archetype, "/archetype/property");
+    const prototype = m.accessComponent(state.main_display, "/archetype/entity#entity");
+    const properties = m.accessComponentIds(prototype.archetype, "/archetype/property#archetype");
     for (const id of properties) {
       const p = m.getComponent(id);
       Object.assign(display, m.accessComponent(state.main_display, p.property));
@@ -26,7 +26,7 @@ class Style {
     for (const styleId of [state.main_theme, state.main_space]) {
       const style = m.getEntity(styleId);
       /* COMPILE  */
-      const definitionIds = m.accessComponentIds(styleId, "/style/definition");
+      const definitionIds = m.accessComponentIds(styleId, "/style/definition#style");
       for (const definitionId of definitionIds) {
         const definition = m.getComponent(definitionId);
         const s = {};

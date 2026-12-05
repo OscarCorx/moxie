@@ -27,13 +27,13 @@ class TableQuery {
   static getWorkspace(model, header, contents) {
     const state = model.accessComponent(model.endpoint, "/navigation");
     const archetype_entity = model.getComponent(state.entity);
-    const entity_present = model.accessComponent(archetype_entity.entity, "/present") || {};
-    const archetype_present = model.accessComponent(archetype_entity.archetype, "/present") || {};
+    const entity_present = model.accessComponent(archetype_entity.entity, "/present#entity") || {};
+    const archetype_present = model.accessComponent(archetype_entity.archetype, "/present#entity") || {};
     const archetype_property = model.getComponent(state.property);
-    const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property")
-    const schema_present = model.accessComponent(archetype_property.schema || archetype_property.property, "/present") || {};
+    const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property#archetype")
+    const schema_present = model.accessComponent(archetype_property.schema, "/present#entity") || {};
     const component_ids = model.accessComponentIds(archetype_entity.entity, archetype_property.property);
-    const field_ids = model.accessComponentIds(archetype_property.schema || archetype_property.property, "/schema/field");
+    const field_ids = model.accessComponentIds(archetype_property.schema, "/schema/field#parent");
     const user_input = model.accessComponent(model.endpoint, "/user_input");
     const c = model.getComponent("/absolute/workspace");
     if (!c.active) return;
@@ -90,7 +90,7 @@ class TableQuery {
     );
     if (field.archetype && user_input.edit) {
       user_input.selection = "";
-      for (const archetypeEntityId of model.accessComponentIds(field.archetype, "/archetype/entity?archetype")) {
+      for (const archetypeEntityId of model.accessComponentIds(field.archetype, "/archetype/entity#archetype")) {
         const archetypeEntity = model.getComponent(archetypeEntityId);
         const option = model.accessComponent(archetypeEntity.entity, "/present")
         if (!option.title.toLowerCase().includes(user_input.buffer)) continue;
@@ -131,7 +131,7 @@ class TableQuery {
         let content = component[field.key]
 
         if (field.kind === "/entity") {
-          const present = model.accessComponent(content, "/present") || {};
+          const present = model.accessComponent(content, "/present#entity") || {};
           content = present.title || content;
         }
         contents.push({

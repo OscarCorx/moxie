@@ -51,7 +51,7 @@ class Render {
   }
 
   static paint(model, header, resultId) {
-    const contentIds = model.accessComponentIds(header.run, "/message/content");
+    const contentIds = model.accessComponentIds(header.run, "/message/content#message");
     for (const id of contentIds) {
       const c = model.getComponent(id);
       this.outline(model, c);

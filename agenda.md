@@ -3,6 +3,11 @@ THIS
   - [ ] Add tweens
 - [ ] Convert messages to query / action / command
 - [ ] Rebuild archetype / schema and move to schema / field entities
+- [ ] Update query to be automatic
+  - [ ] Create model method for adding content to a message
+  - [ ] Update message within query
+- [ ] Move "as" field from schema to archetype property
+  - [ ] Will require adjusting order of archetypes and schemas
 TODO
 - [ ] Formattiing
   - [ ] Spacing on header

@@ -5,6 +5,26 @@ const E = {
   ARCHETYPE_SCHEMA: "/archtype/schema",
   ARCHETYPE_FIELD: "/archetype/field",
   ARCHETYPE_PROCEDURE: "/archetype/procedure",
+  ARCHETYPE_MESSAGE: "/archetype/message",
+};
+const S = {
+  PRESENT: "/present",
+  PRESENT_ENTITY: "/present#entity",
+  SCHEMA_FIELD: "/schema/field",
+  SCHEMA_FIELD_PARENT: "/schema/field#parent",
+  ARCHETYPE_ENTITY: "/archetype/entity",
+  ARCHETYPE_PROPERTY: "/archetype/property"
+};
+const F = {
+  PARENT: "/parent",
+  KIND: "/kind",
+  KEY: "/key",
+  ENTITY: "/entity",
+  LABEL: "/label",
+  NAME: "/name",
+  DESCRIPTION: "/description",
+  ICON: "/icon",
+
 }
 
 class Model {
@@ -50,19 +70,23 @@ class Model {
     if (!c.id) c.id = this.ID();
     this._components[c.id] = c;
     const schema = this._entities[c.source];
+
     if (!schema) {
+      console.log("MISSING", c.source)
       return;
     }
-    if (c.source == "/procedure/subscription") {
-
+    if (!schema[S.SCHEMA_FIELD_PARENT]) {
+      console.log("MISSING", c.source)
+      return;
     }
-    for (const fieldId of schema["/schema/field"]) {
+    this.setReference(c.source, "/schema/component", c.id);
+    for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
       const f = this.getComponent(fieldId);
       if (!c[f.key]) continue;
       switch (f.kind) {
         case "/entity":
-          const key = f.as || c.source;
-          this.setReference(c[f.key], key, c.id);
+          const property = `${c.source}#${f.key}`;
+          this.setReference(c[f.key], property, c.id);
           break;
         default:
           break;
@@ -73,7 +97,7 @@ class Model {
 
   deleteComponent(c) {
     const schema = this._entities[c.source];
-    for (const id of schema["/schema/field"]) {
+    for (const id of schema[S.SCHEMA_FIELD_PARENT]) {
       const f = this._components[id];
       if (!c[f.key]) return;
       switch (f.kind) {
@@ -158,18 +182,17 @@ class Model {
     this._currentId = 0;
     /* CREATE _components and _entities */
     this._entities = {
-      "/schema/field": {
-        "/schema/field": ["/origin"],
+      [S.SCHEMA_FIELD]: {
+        [S.SCHEMA_FIELD_PARENT]: ["/origin"],
       },
     };
     this._components = {
       "/origin": {
         id: this.ID(),
-        parent: "/schema/field",
-        source: "/schema/field",
+        parent: S.SCHEMA_FIELD,
+        source: S.SCHEMA_FIELD,
         kind: "/entity",
         key: "parent",
-        access: "/collection",
       },
     };
   }
