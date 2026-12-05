@@ -35,14 +35,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/user_interface",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
 );
@@ -83,14 +79,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/increment_secondary",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
 );
@@ -131,14 +123,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/increment_face",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
 );
@@ -208,6 +196,27 @@ COMPONENTS.push(
       });
     },
   },
+  // {
+  //   source: "/procedure/subscription",
+  //   procedure: "/user_interface",
+  //   system: "/render",
+  //   event: "/event/render/card_slide",
+  //   message: "/message/render/full",
+  //   routine: (m, h, r) => {
+  //     Render.full(m, h);
+  //   },
+  // },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/render",
+    event: "/event/render/card_slide_complete",
+    message: "/message/render/full",
+    routine: (m, h, r) => {
+      Render.full(m, h);
+      Render.paint(m, h);
+    },
+  },
 );
 /* DECK */
 COMPONENTS.push(
@@ -247,14 +256,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/exit_deck",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
 );
@@ -327,14 +332,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/select_primary",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
   {
@@ -342,14 +343,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/navigation/select_face",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/command/render/full",
-      });
+      Render.paint(m, h);
     },
   },
 );

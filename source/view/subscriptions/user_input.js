@@ -25,13 +25,13 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/user_input/bind",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },
@@ -40,13 +40,13 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/user_input/unbind",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },
@@ -55,13 +55,13 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/render",
     event: "/event/user_input/mode",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },

@@ -20,13 +20,13 @@ COMPONENTS.push(
     system: "/render",
     procedure: "/user_interface",
     event: "/event/user_input/keyboard_input",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },
@@ -63,13 +63,13 @@ COMPONENTS.push(
     system: "/render",
     procedure: "/user_interface",
     event: "/event/navigation/select_card",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },
@@ -96,13 +96,13 @@ COMPONENTS.push(
     system: "/render",
     procedure: "/user_interface",
     event: "/event/crud/create_component",
-    message: "/query/render/full",
+    message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h);
       m.setComponent({
         source: "/message/header",
         result: r,
-        event: "/command/render/full",
+        event: "/event/render/full",
       });
     },
   },
