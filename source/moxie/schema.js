@@ -1,5 +1,3 @@
-const ASSETS = [];
-const COMPONENTS = [];
 /* SCHEMA */
 COMPONENTS.push(
   {

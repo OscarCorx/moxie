@@ -1,78 +1,53 @@
-- Today
-  - [ ] Formattiing
-    - [ ] Spacing on header
-    - [ ] Form and Dashboard views
-    - [ ] Add Form / Dashboard for default view
-  - [ ] Create Moxie from Moxie
-    - [ ] Develop enter / exit nagivation
-    - [ ] Create system for sending data to different processes
-    - [ ] Create seperate process
-    - [ ] Use tool to build the Moxie components
-  - [ ] Things to add
-    - [ ] Automatically add updates to the routine message
-      - [ ] Include a component to say the message is now an event
-      - [ ] Used for tests
-    - [ ] Add model defaults
-      - [ ] History
-      - [ ] Multiples
-      - [ ] Move /schema/field to an entity
-      - [ ] Create all /schema and /schema/field values
-  - [ ] Expand Views to be more dynamic
-  - [ ] Create Animation Editor
-    - [ ] Integrate animations, procedures, and jobs
-    - [ ] Create integration between multiple processes
-    - [ ] Allow for editing animations in one process and viewing it in another
-  - [ ] Compile functions
-  - [ ] Build Tests
-  - [ ] Build Authorization
-
-- Tests
-- Workflows
-  - Schema Editor
-  - Style Editor
-  - REST Client
-  - Revisions
-  - Data Mapping
-  - History
-  - Form /Workflow Editor
-  - TODO List
-  - Layout prototyping
-  - Habit recorder
-  - Machine learning
-  - Chat
-  - Language
-
-Style
-- Display
-  - CSS Primitives
-- Style
-  - Collections of display values
-- Dimensions
-  - Layout
-    - Fixed by the blueprint
-  - Spacing
-    - Configured per user
-    - Requires outline
-  - Theme
-    - Configured per user
-    - Requires detail
-- Language
-  - 3 shapes
-    - Sharp corners
-      - Information
-    - Smooth corners
-      - User Action
-    - Round corners
-      - Data
-  - 2 Color States
-    - Neutral: Passive
-    - Colorful: Attention
-      - In particular, focus
-
-Workflow Concepts
-- Start Human, then automate
-  - A procedure is a set of routines
-    - Each routine is triggered by a message
-    - Each routine sends an event
-    - Subscriptions convert events to messages
-  -
+THIS
+- [ ] Animation
+  - [ ] Add tweens
+- [ ] Convert messages to query / action / command
+- [ ] Rebuild archetype / schema and move to schema / field entities
+TODO
+- [ ] Formattiing
+  - [ ] Spacing on header
+  - [ ] Form and Dashboard views
+  - [ ] Add Form / Dashboard for default view
+- [ ] Organize
+  - [ ] Group into entity files
+    - [ ] Archetype
+    - [ ] Field
+    - [ ] Query
+    - [ ] Action
+    - [ ] Command
+    - [ ] Event
+      - [ ] This should be processMessage
+    - [ ] Permission
+      - [ ] Role
+      - [ ] Relation
+    - [ ] Expectation
+      - [ ] Proposition
+      - [ ] Statement
+      - [ ] Assumption - Given
+      - [ ] Prescription - Mock
+      - [ ] Proposal - When
+      - [ ] Assertion - Then
+- [ ] Add index feature to archetype
+- [ ] Create Moxie from Moxie
+  - [ ] Develop enter / exit nagivation
+  - [ ] Create system for sending data to different processes
+  - [ ] Create seperate process
+  - [ ] Use tool to build the Moxie components
+- [ ] Things to add
+  - [ ] Automatically add updates to the routine message
+    - [ ] Include a component to say the message is now an event
+    - [ ] Used for tests
+  - [ ] Add model defaults
+    - [ ] History
+    - [ ] Multiples
+    - [ ] Move /schema/field to an entity
+    - [ ] Create all /schema and /schema/field values
+- [ ] Expand Views to be more dynamic
+- [ ] Create Animation Editor
+  - [ ] Integrate animations, procedures, and jobs
+  - [ ] Create integration between multiple processes
+  - [ ] Allow for editing animations in one process and viewing it in another
+- [ ] Compile functions
+- [ ] Build Tests
+- [ ] Build Authorization
+DONE

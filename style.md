@@ -1,0 +1,27 @@
+
+Style
+- Display
+  - CSS Primitives
+- Style
+  - Collections of display values
+- Dimensions
+  - Layout
+    - Fixed by the blueprint
+  - Spacing
+    - Configured per user
+    - Requires outline
+  - Theme
+    - Configured per user
+    - Requires detail
+- Language
+  - 3 shapes
+    - Sharp corners
+      - Information
+    - Smooth corners
+      - User Action
+    - Round corners
+      - Data
+  - 2 Color States
+    - Neutral: Passive
+    - Colorful: Attention
+      - In particular, focus

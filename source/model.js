@@ -1,3 +1,12 @@
+const ASSETS = [];
+const COMPONENTS = [];
+const E = {
+  ARCHETYPE: "/archetype",
+  ARCHETYPE_SCHEMA: "/archtype/schema",
+  ARCHETYPE_FIELD: "/archetype/field",
+  ARCHETYPE_PROCEDURE: "/archetype/procedure",
+}
+
 class Model {
   ID() {
     return this._currentId++;
