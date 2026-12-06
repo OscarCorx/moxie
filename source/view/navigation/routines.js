@@ -28,14 +28,14 @@ class DeckNavigation {
     state.entity = archetypeEntity.id;
     state.property = m.nextId(archetypeEntity.archetype, "/archetype/property#archetype");
     archetypeProperty = m.getComponent(state.property);
-    state.component = m.nextId(archetypeEntity.entity, archetypeProperty.schema);
+    state.component = m.nextId(archetypeEntity.entity, archetypeProperty.property);
     if (!state.component) {
       const c = { source: archetypeProperty.schema };
       m.setComponent(c);
       state.component = c.id;
     }
     component = m.getComponent(state.component);
-    state.field = m.nextId(component.source, "/schema/field");
+    state.field = m.nextId(component.source, "/schema/field#parent");
   }
 
   static exitDeck(m) {
@@ -56,12 +56,12 @@ class DeckNavigation {
     const state = m.accessComponent(m.endpoint, "/navigation");
     let archetype_entity = m.getComponent(state.entity);
     if (reverse) {
-      state.entity = m.previousId(archetype_entity.archetype, "/archetype/entity?archetype", state.entity);
+      state.entity = m.previousId(archetype_entity.archetype, "/archetype/entity#archetype", state.entity);
     } else {
-      state.entity = m.nextId(archetype_entity.archetype, "/archetype/entity?archetype", state.entity);
+      state.entity = m.nextId(archetype_entity.archetype, "/archetype/entity#archetype", state.entity);
     }
     archetype_entity = m.getComponent(state.entity);
-    state.property = m.nextId(archetype_entity.archetype, "/archetype/property");
+    state.property = m.nextId(archetype_entity.archetype, "/archetype/property#archetype");
     const archetype_property = m.getComponent(state.property);
     state.component = m.nextId(archetype_entity.entity, archetype_property.property);
     state.field = m.nextId(archetype_property.schema,  "/schema/field#parent");
@@ -72,9 +72,9 @@ class DeckNavigation {
     const archetype_entity = m.getComponent(state.entity);
     let archetype_property = m.getComponent(state.property);
     if (reverse) {
-      state.property = m.previousId(archetype_property.archetype, "/archetype/property", state.property);
+      state.property = m.previousId(archetype_property.archetype, "/archetype/property#archetype", state.property);
     } else {
-      state.property = m.nextId(archetype_property.archetype, "/archetype/property", state.property);
+      state.property = m.nextId(archetype_property.archetype, "/archetype/property#archetype", state.property);
     }
     archetype_property = m.getComponent(state.property);
     state.component = m.nextId(archetype_entity.entity, archetype_property.property);

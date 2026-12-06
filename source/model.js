@@ -46,7 +46,8 @@ class Model {
   }
   /* MODEL */
   accessComponent(entity, source, index) {
-    const componentIds = (this._entities[entity] || {})[source] || [];
+    const e = this._entities[entity] || {};
+    const componentIds = e[source] || [];
     return this._components[componentIds[index || 0]];
   }
 
@@ -79,7 +80,7 @@ class Model {
       console.log("MISSING", c.source)
       return;
     }
-    this.setReference(c.source, "/schema/component", c.id);
+    this.setReference(c.source, "/schema/component#schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
       const f = this.getComponent(fieldId);
       if (!c[f.key]) continue;
@@ -102,7 +103,8 @@ class Model {
       if (!c[f.key]) return;
       switch (f.kind) {
         case "/entity":
-          this.removeReference(c[f.key], c.source, c.id);
+          const property = `${c.source}#${f.key}`;
+          this.removeReference(c[f.key], property, c.id);
           break;
         default:
           break;

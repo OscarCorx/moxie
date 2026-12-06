@@ -289,7 +289,7 @@ COMPONENTS.push(
     archetype: E.ARCHETYPE_SCHEMA,
     schema: S.SCHEMA_FIELD,
     key: "parent",
-    property: "/archetype/property#parent",
+    property: "/schema/field#parent",
   },
   {
     source: S.ARCHETYPE_PROPERTY,
@@ -405,3 +405,26 @@ COMPONENTS.push(
 //   }
 // })
 // console.log("DONE", model);
+/* ARCHETYPE SCHEMA - SCHEMA */
+COMPONENTS.push(
+  {
+    source: S.ARCHETYPE_ENTITY,
+    entity: S.SCHEMA_FIELD,
+    archetype: E.ARCHETYPE_SCHEMA,
+  },
+  {
+    source: S.ARCHETYPE_ENTITY,
+    entity: S.PRESENT,
+    archetype: E.ARCHETYPE_SCHEMA,
+  },
+  {
+    source: S.ARCHETYPE_ENTITY,
+    entity: S.ARCHETYPE_ENTITY,
+    archetype: E.ARCHETYPE_SCHEMA,
+  },
+  {
+    source: S.ARCHETYPE_ENTITY,
+    entity: S.ARCHETYPE_PROPERTY,
+    archetype: E.ARCHETYPE_SCHEMA,
+  },
+);

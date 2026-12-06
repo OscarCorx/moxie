@@ -45,9 +45,9 @@ class Application {
     const events = {};
 
     const timestamp = Date.now();
-    for (const id of this.model.accessComponentIds("/animate", "/animation")) {
+    for (const id of this.model.accessComponentIds("/animate", "/animation#entity")) {
       const c = this.model.getComponent(id);
-      const a = this.model.accessComponent(c.procedure, "/procedure/animation");
+      const a = this.model.accessComponent(c.procedure, "/procedure/animation#procedure");
       if (!a.routine) return;
       const event = a.routine(this.model, c, timestamp);
       if (event) events[event] = c.run;

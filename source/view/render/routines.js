@@ -46,7 +46,7 @@ class Render {
     const contents = TableQuery.fullRender(model, header);
     for (const c of contents) {
       model.setComponent(c);
-      model.setReference(header.run, "/message/content", c.id);
+      model.setReference(header.run, "/message/content#message", c.id);
     }
   }
 

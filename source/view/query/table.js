@@ -71,7 +71,7 @@ class TableQuery {
         id: model.ID(), element: "/hud/header/entry_2",
         source: "/entry",
         parent: "/hud/gutter_group",
-        title: schema_present.title,
+        title: `${schema_present.name} - ${archetype_property.schema}`,
         description: schema_present.description,
         action: "/event/user_input/create_component",
         action_text: (user_input.bind) ? "Q" : "New Component",

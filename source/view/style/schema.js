@@ -65,42 +65,42 @@ COMPONENTS.push(
 COMPONENTS.push(
   {
     source: "/archetype/property",
-    property: "/display/space",
+    property: "/display/space#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/glyph",
+    property: "/display/glyph#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/layout",
+    property: "/display/layout#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/grid",
+    property: "/display/grid#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/color/neutral",
+    property: "/display/color/neutral#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/color/primary",
+    property: "/display/color/primary#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/color/secondary",
+    property: "/display/color/secondary#display",
     archetype: "/archetype/display",
   },
   {
     source: "/archetype/property",
-    property: "/display/color/general",
+    property: "/display/color/general#display",
     archetype: "/archetype/display",
   },
 );

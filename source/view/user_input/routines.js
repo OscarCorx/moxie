@@ -64,7 +64,7 @@ class UserInput {
       source: "/modifier_mapping",
     }
 
-    const bindingIds = m.accessComponentIds("/user_input", "/user_input/binding");
+    const bindingIds = m.accessComponentIds("/user_input", "/user_input/binding#entity");
     for (const bindingId of bindingIds) {
       const binding = m.getComponent(bindingId);
       a[binding.action] = binding.key;

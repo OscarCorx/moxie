@@ -4,7 +4,7 @@ COMPONENTS.push(
     procedure: "/slide/card",
     speed: 90,
     routine: (m, c, t) => {
-      const a = m.accessComponent(c.procedure, "/procedure/animation#procedue");
+      const a = m.accessComponent(c.procedure, "/procedure/animation#procedure");
       c.count++;
       const e = document.getElementById("/hud/card");
       switch (c.direction) {
