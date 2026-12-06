@@ -1,14 +1,28 @@
-THIS
+TODAY
 - [ ] Animation
   - [ ] Add tweens
-- [ ] Convert messages to query / action / command
-- [ ] Rebuild archetype / schema and move to schema / field entities
-- [ ] Update query to be automatic
-  - [ ] Create model method for adding content to a message
-  - [ ] Update message within query
-- [ ] Move "as" field from schema to archetype property
-  - [ ] Will require adjusting order of archetypes and schemas
+- [x] Update query to be automatic
+  - [x] Create model method for adding content to a message
+  - [x] Update message within query
+- [ ] Create "Add Component" Logic
+  - [ ] Create components
+  - [ ] Create entities from archetypes
+
+20261206
+- [x] Rebuild archetype / schema and move to schema / field entities
+- [x] Move "as" field from schema to archetype property
+  - [x] Will require adjusting order of archetypes and schemas
 TODO
+- [ ] Convert messages to query / action / command
+- [ ] Create existing schema using tool
+  - [ ] Develop enter / exit nagivation
+  - [ ] Create system for sending data to different processes
+  - [ ] Create seperate process
+  - [ ] Use tool to build the Moxie components
+- [ ] Build Tests
+- [ ] Build Designs
+  - [ ] Should be independent of code
+  - [ ] So should be possible with just /present
 - [ ] Formattiing
   - [ ] Spacing on header
   - [ ] Form and Dashboard views
@@ -33,11 +47,6 @@ TODO
       - [ ] Proposal - When
       - [ ] Assertion - Then
 - [ ] Add index feature to archetype
-- [ ] Create Moxie from Moxie
-  - [ ] Develop enter / exit nagivation
-  - [ ] Create system for sending data to different processes
-  - [ ] Create seperate process
-  - [ ] Use tool to build the Moxie components
 - [ ] Things to add
   - [ ] Automatically add updates to the routine message
     - [ ] Include a component to say the message is now an event
@@ -53,6 +62,6 @@ TODO
   - [ ] Create integration between multiple processes
   - [ ] Allow for editing animations in one process and viewing it in another
 - [ ] Compile functions
-- [ ] Build Tests
+
 - [ ] Build Authorization
 DONE

@@ -37,8 +37,7 @@ COMPONENTS.push(
     event: "/event/navigation/user_interface",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
 );
@@ -81,8 +80,8 @@ COMPONENTS.push(
     event: "/event/navigation/increment_secondary",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
+
     },
   },
 );
@@ -125,8 +124,7 @@ COMPONENTS.push(
     event: "/event/navigation/increment_face",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
 );
@@ -213,8 +211,7 @@ COMPONENTS.push(
     event: "/event/render/card_slide_complete",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
 );
@@ -258,8 +255,7 @@ COMPONENTS.push(
     event: "/event/navigation/exit_deck",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
 );
@@ -334,8 +330,7 @@ COMPONENTS.push(
     event: "/event/navigation/select_primary",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
   {
@@ -345,8 +340,7 @@ COMPONENTS.push(
     event: "/event/navigation/select_face",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
-      Render.paint(m, h);
+      Render.full(m, h, r);
     },
   },
 );

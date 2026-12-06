@@ -36,13 +36,21 @@ class Model {
     document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header }));
   }
 
-  setMessage(resultId, action, contents) {
-    this.setComponent({
+  setMessage(result, routine, run) {
+    const c = {
+      message: this.ID(),
       source: "/message/header",
-      action: action,
-      result: resultId,
-    });
-    /* SET CONTENTS TO RESULT*/
+      result,
+      routine,
+      run,
+    };
+    this.setComponent(c);
+    return c.message;
+  }
+
+  setContent(messageId, c) {
+    this.setComponent(c);
+    this.setReference(messageId, "/message/content#message", c.id);
   }
   /* MODEL */
   accessComponent(entity, source, index) {

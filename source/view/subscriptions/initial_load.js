@@ -41,13 +41,8 @@ COMPONENTS.push(
     event: "/event/initial/compile",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.background(m, h);
-      Render.full(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      Render.background(m, h, r);
+      Render.full(m, h, r);
     },
   },
   {

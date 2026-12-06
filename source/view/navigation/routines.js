@@ -3,7 +3,7 @@ class DeckNavigation {
     const archetype_entity = m.accessComponent(entity, "/archetype/entity#entity");
     const archetype_property = m.accessComponent(archetype_entity.archetype, "/archetype/property#archetype");
     const component = m.accessComponent(entity, archetype_property.property);
-    const field = m.accessComponent(archetype_property.schema, "/schema/field#parent");
+    const field = m.accessComponent(archetype_property.schema, "/schema/field#parent") || m.accessComponent(component.source, "/schema/field#parent");
     const c = {
       source: "/navigation/state",
       entity: archetype_entity.id,
@@ -49,7 +49,8 @@ class DeckNavigation {
     state.property = m.nextId(archetype_entity.archetype, "/archetype/property#archetype");
     const archetype_property = m.getComponent(state.property);
     state.component = m.nextId(archetype_entity.entity, archetype_property.property);
-    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent");
+    const component = m.getComponent(state.component);
+    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent") || m.nextId(component.source,  "/schema/field#parent");
   }
 
   static incrementCard(m, reverse) {
@@ -64,7 +65,8 @@ class DeckNavigation {
     state.property = m.nextId(archetype_entity.archetype, "/archetype/property#archetype");
     const archetype_property = m.getComponent(state.property);
     state.component = m.nextId(archetype_entity.entity, archetype_property.property);
-    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent");
+    const component = m.getComponent(state.component);
+    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent") || m.nextId(component.source,  "/schema/field#parent");
   }
 
   static incrementFace(m, reverse) {
@@ -96,10 +98,11 @@ class DeckNavigation {
   static incrementPrimary(m, reverse) {
     const state = m.accessComponent(m.endpoint, "/navigation");
     const archetype_property = m.getComponent(state.property);
+    const component =  m.getComponent(state.component);
     if (reverse) {
-      state.field = m.previousId(archetype_property.schema,  "/schema/field#parent", state.field);
+      state.field = m.previousId(archetype_property.schema,  "/schema/field#parent", state.field) || m.previousId(component.source,  "/schema/field#parent", state.field);
     } else {
-      state.field = m.nextId(archetype_property.schema,  "/schema/field#parent", state.field);
+      state.field = m.nextId(archetype_property.schema,  "/schema/field#parent", state.field) || m.nextId(component.source,  "/schema/field#parent", state.field);
     }
   }
 

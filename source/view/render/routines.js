@@ -35,27 +35,29 @@ class Render {
     state.active = !state.active;
   }
 
-  static background(model, header) {
-    const state = model.accessComponent(model.endpoint, "/style");
-    const style = model.getEntity(state.main_theme);
+  static background(m, h) {
+    const state = m.accessComponent(m.endpoint, "/style");
+    const style = m.getEntity(state.main_theme);
     let e = document.getElementsByTagName("body")[0];
     Object.assign(e.style, style["background"]);
   }
 
-  static full(model, header, resultId) {
-    const contents = TableQuery.fullRender(model, header);
-    for (const c of contents) {
-      model.setComponent(c);
-      model.setReference(header.run, "/message/content#message", c.id);
-    }
+  static full(m, h, r) {
+    const id = TableQuery.fullRender(m, h);
+    m.setComponent({
+      source: "/message/header",
+      event: "/event/render/full",
+      result: r,
+      message: id,
+    });
   }
 
-  static paint(model, header, resultId) {
-    const contentIds = model.accessComponentIds(header.run, "/message/content#message");
+  static paint(m, h, resultId) {
+    const contentIds = m.accessComponentIds(h.message, "/message/content#message");
     for (const id of contentIds) {
-      const c = model.getComponent(id);
-      this.outline(model, c);
-      this.detail(model, c);
+      const c = m.getComponent(id);
+      this.outline(m, c);
+      this.detail(m, c);
     }
   }
 
