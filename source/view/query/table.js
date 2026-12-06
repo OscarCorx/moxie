@@ -32,14 +32,17 @@ class TableQuery {
     const archetype_property = model.getComponent(state.property);
     const property_ids = model.accessComponentIds(archetype_property.archetype, "/archetype/property#archetype")
     const schema_present = model.accessComponent(archetype_property.schema, "/present#entity") || {};
+    const component = model.getComponent(state.component);
+    const field = model.getComponent(state.field);
+    const field_present = model.accessComponent(field.field, "/present#entity") || {};
     const component_ids = model.accessComponentIds(archetype_entity.entity, archetype_property.property);
-    const field_ids = model.accessComponentIds(archetype_property.schema, "/schema/field#parent");
+    let field_ids = model.accessComponentIds(archetype_property.schema, "/schema/field#parent");
+    if (field_ids.length === 0) field_ids = model.accessComponentIds(component.source, "/schema/field#parent");
     const user_input = model.accessComponent(model.endpoint, "/user_input");
     const c = model.getComponent("/absolute/workspace");
     if (!c.active) return;
 
-    const component = model.getComponent(state.component);
-    const field = model.getComponent(state.field);
+
     contents.push(
       {
         id: model.ID(), element: "/hud",
@@ -60,10 +63,10 @@ class TableQuery {
         id: model.ID(), element: "/hud/header/entry_0",
         source: "/entry",
         parent: "/hud/gutter_group",
-        title: archetype_present.title,
+        label: archetype_present.label,
+        name: archetype_present.name,
+        icon: archetype_present.icon,
         description: archetype_present.description,
-        action: "/event/user_input/create_entity",
-        action_text: (user_input.bind) ? "N" : "New Entity",
         height: "20vh",
         width: "20vw",
       },
@@ -71,9 +74,12 @@ class TableQuery {
         id: model.ID(), element: "/hud/header/entry_2",
         source: "/entry",
         parent: "/hud/gutter_group",
-        title: `${schema_present.name} - ${archetype_property.schema}`,
+        label: schema_present.label,
+        name: schema_present.name,
+        icon: schema_present.icon,
         description: schema_present.description,
         action: "/event/user_input/create_component",
+        action_state: "active",
         action_text: (user_input.bind) ? "Q" : "New Component",
         height: "20vh",
         width: "20vw",
@@ -82,8 +88,10 @@ class TableQuery {
         id: model.ID(), element: "/hud/header/entry_3",
         source: "/entry",
         parent: "/hud/header",
-        title: "FIELD DATA",
-        description: user_input.buffer,
+        label: field_present.label,
+        name: field_present.name,
+        icon: field_present.icon,
+        description: field_present.description,
         height: "20vh",
         width: "50vw",
       },
@@ -107,12 +115,13 @@ class TableQuery {
       }
     }
     for (const field_id of field_ids) {
-      const field = model.getComponent(field_id);
+      const schema_field = model.getComponent(field_id);
+      const field = model.accessComponent(schema_field.field, "/present#entity") || {};
       contents.push({
         id: model.ID(), element: `/hud/table/field/${field_id}`,
         source: "/table/field",
         parent: "/hud/table/fields",
-        content: field.title || field.key,
+        content: field.name || schema_field.key,
       });
     }
     for (const r in component_ids) {
@@ -132,7 +141,7 @@ class TableQuery {
 
         if (field.kind === "/entity") {
           const present = model.accessComponent(content, "/present#entity") || {};
-          content = present.title || content;
+          content = present.name || content;
         }
         contents.push({
           id: model.ID(), element: `/hud/table/row/${r}/${c}`,

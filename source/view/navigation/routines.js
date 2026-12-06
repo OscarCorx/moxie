@@ -78,7 +78,8 @@ class DeckNavigation {
     }
     archetype_property = m.getComponent(state.property);
     state.component = m.nextId(archetype_entity.entity, archetype_property.property);
-    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent");
+    const component =  m.getComponent(state.component);
+    state.field = m.nextId(archetype_property.schema,  "/schema/field#parent") || m.nextId(component.source,  "/schema/field#parent");
   }
 
   static incrementSecondary(m, reverse) {

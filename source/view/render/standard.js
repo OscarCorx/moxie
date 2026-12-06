@@ -275,12 +275,10 @@ class Standard {
       width: c.width,
       height: c.height,
     });
-    e = this.getElement(`${c.element}/title`, c.element);
+    e = this.getElement(`${c.element}/label`, c.element);
+    e = this.getElement(`${c.element}/name`, c.element);
+    e = this.getElement(`${c.element}/icon`, c.element);
     e = this.getElement(`${c.element}/description`, c.element);
-    if (c.subtitle) {
-      e = this.getElement(`${c.element}/subtitle`, c.element);
-      e = this.getElement(`${c.element}/subdescription`, c.element);
-    }
     if (c.action) {
       e = this.getElement(`${c.element}/action`, c.element);
       e.addEventListener("click", () => {
@@ -299,16 +297,14 @@ class Standard {
     const style = m.getEntity(state.main_theme);
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["field_inactive"]);
-    e = this.getElement(`${c.element}/title`, c.element);
-    e.textContent = c.title;
+    e = this.getElement(`${c.element}/label`, c.element);
+    e.textContent = c.label;
+    e = this.getElement(`${c.element}/name`, c.element);
+    e.textContent = c.name;
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e.textContent = c.icon;
     e = this.getElement(`${c.element}/description`, c.element);
     e.textContent = c.description;
-    if (c.subtitle) {
-      e = this.getElement(`${c.element}/subtitle`, c.element);
-      e.textContent = c.subtitle;
-      e = this.getElement(`${c.element}/subdescription`, c.element);
-      e.textContent = c.subdescription;
-    }
     if (c.action) {
       e = this.getElement(`${c.element}/action`, c.element);
       e.textContent = c.action_text;
