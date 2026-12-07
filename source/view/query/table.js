@@ -24,6 +24,8 @@ class TableQuery {
     const ID = m.ID();
     m.setContent(ID, {
       source: "/hud",
+      component_count: Object.keys(m._components).length,
+      entity_count: Object.keys(m._entities).length,
     });
     m.setContent(ID, {
       element: "/hud",

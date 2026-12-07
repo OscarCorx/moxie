@@ -1,8 +1,13 @@
 class Application {
   start(thread) {
-    document.addEventListener(this.endpoint, (event) => {
+    document.addEventListener(this.model.endpoint, (event) => {
       setTimeout(() => {
         this.process(event.detail);
+      }, event.detail.timeout || 0);
+    });
+    document.addEventListener(this.model.channel, (event) => {
+      setTimeout(() => {
+        this.model.listen(event.detail);
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
@@ -67,20 +72,20 @@ class Application {
   schedule() { }
 
   /* USE ENDPOINT AS A TENNANT TO ALLOW FOR ONE MODEL PER PROCESS */
-  constructor(endpoint) {
-    this.model = new Model(endpoint);
-    this.endpoint = endpoint;
+  constructor(endpoint, channel) {
+    this.model = new Model(endpoint, channel);
   }
 }
 
-const APPLICATION = new Application("/target");
+const MISENPLACE = new Application("/application/misenplace", "/channel/broadcast");
+const MOXIE = new Application("/application/moxie", "/channel/broadcast");
 
 COMPONENTS.forEach((i) => {
-  APPLICATION.model.setComponent(i);
+  MISENPLACE.model.setComponent(i);
 });
 ASSETS.forEach((i) => {
-  APPLICATION.model.setComponent(i);
+  MISENPLACE.model.setComponent(i);
 });
-APPLICATION.start("/current");
+MISENPLACE.start("/current");
 
 console.log("DONE")

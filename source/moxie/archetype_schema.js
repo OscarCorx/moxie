@@ -406,7 +406,7 @@ COMPONENTS.push(
     entity: "/animation",
     name: "Animation",
     label: "animation",
-    description: "Dunno.",
+    description: "An animation connected to the process' /animate node.",
     icon: "[Ani]",
   },
   {
@@ -420,7 +420,7 @@ COMPONENTS.push(
     entity: "/procedure/animation",
     name: "Procedure Animation",
     label: "procedure_animation",
-    description: "Dunno.",
+    description: "Configuration for an animation instance.  Connects to the procedural definition of an animation.",
     icon: "[PA]",
   },
 

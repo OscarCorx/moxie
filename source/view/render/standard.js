@@ -63,7 +63,7 @@ class Standard {
     this.addStyle(e, {
       width: "40vw"
     });
-    e.textContent = "NAVIGATION";
+    e.textContent = `ENTITY / COMPONENT COUNT: ${c.entity_count} / ${c.component_count}`;
     e = this.getElement("/hud/search", "/hud/top");
     this.addStyle(e, {
       flex: 1

@@ -35,6 +35,24 @@ class Model {
     document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header }));
   }
 
+  broadcast(run, action, message, result) {
+    this.setComponent({
+      event: `${this.channel}/broadcast`,
+      run,
+      message,
+      result,
+    });
+    document.dispatchEvent(new CustomEvent(this.channel, { detail: header }));
+  }
+
+  listen(h) {
+    this.setComponent({
+      event: h.action,
+      message: h.message,
+      run: h.run,
+    });
+  }
+
   setMessage(result, routine, run) {
     const c = {
       message: this.ID(),
@@ -183,9 +201,10 @@ class Model {
     this.setComponent(a);
   }
 
-  constructor(endpoint) {
+  constructor(endpoint, channel) {
     /* Set Endpoint For Emit */
     this.endpoint = endpoint;
+    this.channel = channel;
     /* COMPUTE CURRENT WITH TIMESTAMP */
     this._currentId = 0;
     /* CREATE _components and _entities */
