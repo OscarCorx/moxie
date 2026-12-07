@@ -42,7 +42,7 @@ COMPONENTS.push(
     event: "/event/user_input/unbind",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
+      Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,
@@ -57,7 +57,7 @@ COMPONENTS.push(
     event: "/event/user_input/mode",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
+      Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,

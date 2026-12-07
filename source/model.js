@@ -24,7 +24,6 @@ const F = {
   NAME: "/name",
   DESCRIPTION: "/description",
   ICON: "/icon",
-
 }
 
 class Model {
@@ -170,13 +169,12 @@ class Model {
   }
 
   startAnimation(procedure, options) {
-    this.setComponent(
-      Object.assign({
-        source: "/animation",
-        entity: "/animate",
-        procedure: procedure,
-      }, options));
-
+    this.setComponent({
+      ...options,
+      source: "/animation",
+      entity: "/animate",
+      procedure: procedure,
+    });
   }
 
   stopAnimation(a) {

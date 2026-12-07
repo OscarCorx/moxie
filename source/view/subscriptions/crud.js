@@ -22,7 +22,7 @@ COMPONENTS.push(
     event: "/event/user_input/keyboard_input",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
+      Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,
@@ -65,7 +65,7 @@ COMPONENTS.push(
     event: "/event/navigation/select_card",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
+      Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,
@@ -98,7 +98,7 @@ COMPONENTS.push(
     event: "/event/crud/create_component",
     message: "/message/render/full",
     routine: (m, h, r) => {
-      Render.full(m, h);
+      Render.full(m, h, r);
       m.setComponent({
         source: "/message/header",
         result: r,

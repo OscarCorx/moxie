@@ -138,6 +138,7 @@ COMPONENTS.push(
     kind: "/entity",
     key: "entity",
     field: "/archetype/entity#entity",
+    archetype: E.ARCHETYPE,
   },
   {
     source: S.PRESENT,
@@ -299,6 +300,33 @@ COMPONENTS.push(
     property: "/schema/component#schema",
   },
 );
+COMPONENTS.push(
+  {
+    source: S.ARCHETYPE_ENTITY,
+    archetype: E.ARCHETYPE,
+    entity: "/archetype/field",
+  },
+  {
+    source: S.ARCHETYPE_ENTITY,
+    archetype: "/archetype/field",
+    entity: F.ENTITY,
+  },
+  {
+    source: S.ARCHETYPE_PROPERTY,
+    archetype: "/archetype/field",
+    schema: S.ARCHETYPE_ENTITY,
+    key: "entity",
+    property: "/archetype/entity#entity",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/archetype/field",
+    name: "Archetype Field",
+    label: "archetype_field",
+    description: "The archetype for a field in a schema.",
+    icon: "[PS]",
+  },
+);
 /* PROCEDURE */
 COMPONENTS.push(
   {
@@ -395,17 +423,8 @@ COMPONENTS.push(
     description: "Dunno.",
     icon: "[PA]",
   },
+
 );
-// const model = new Model();
-// COMPONENTS.forEach((i) => model.setComponent(i));
-// Object.keys(model._entities).forEach((i) => {
-//   const e = model._entities[i];
-//   if (!e[S.PRESENT_ENTITY]) {
-//     console.log(e);
-//   }
-// })
-// console.log("DONE", model);
-/* ARCHETYPE SCHEMA - SCHEMA */
 COMPONENTS.push(
   {
     source: S.ARCHETYPE_ENTITY,

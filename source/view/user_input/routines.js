@@ -129,6 +129,9 @@ class UserInput {
 
   static edit(m, v) {
     const state = m.accessComponent(m.endpoint, "/user_input");
+    const navigation = m.accessComponent(m.endpoint, "/navigation");
+    const field = m.getComponent(navigation.field);
+
     const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping");
     const event = modifiers[v];
     if (event === "/event/user_input/bind") {
@@ -146,6 +149,8 @@ class UserInput {
     if (event === "/event/user_input/return") {
       if (state.selection) {
         Crud.updateComponent(m, state.selection);
+      } else if (state.buffer && field.archetype) {
+        Crud.createEntity(m, state.buffer);
       } else if (state.buffer) {
         Crud.updateComponent(m, state.buffer);
       }

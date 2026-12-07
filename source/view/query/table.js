@@ -79,16 +79,23 @@ class TableQuery {
 
     if (field.archetype && user_input.edit) {
       user_input.selection = "";
+      m.setContent(ID, {
+        element: "/buffer",
+        source: "/entry",
+        parent: "/hud/h",
+        label: "BUFFER",
+        name: user_input.buffer,
+      });
       for (const archetypeEntityId of m.accessComponentIds(field.archetype, "/archetype/entity#archetype")) {
         const archetypeEntity = m.getComponent(archetypeEntityId);
-        const option = m.accessComponent(archetypeEntity.entity, "/present")
-        if (!option.title.toLowerCase().includes(user_input.buffer)) continue;
-        if (!user_input.selection && user_input.buffer) user_input.selection = option.entity;
+        const option = m.accessComponent(archetypeEntity.entity, "/present#entity")
+        if (!option.label.includes(user_input.buffer)) continue;
+        if (!user_input.selection && user_input.buffer === option.label) user_input.selection = option.entity;
         m.setContent(ID, {
           element: option.id,
           source: "/entry",
-          parent: "/hud/h/entry_3",
-          title: option.title,
+          parent: "/buffer",
+          name: option.name,
           focus: user_input.selection === option.entity,
         });
       }

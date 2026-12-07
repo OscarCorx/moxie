@@ -30,7 +30,7 @@ class Crud {
     };
     for (const id of schema) {
       const f = m.getComponent(id);
-      if (archetype_property.field === f.key) {
+      if (archetype_property.key === f.key) {
         c[f.key] = archetype_entity.entity;
       } else {
         c[f.key] = "";
@@ -42,18 +42,27 @@ class Crud {
 
   static createEntity(m, h, r) {
     const state = m.accessComponent(m.endpoint, "/navigation");
-    let archetype_entity = m.getComponent(state.entity);
-    const c = {
-      source: archetype_entity.source,
-      archetype: archetype_entity.archetype,
-      entity: m.ID(),
-    };
-    m.setComponent(c);
+    const field = m.getComponent(state.field);
+    if (!field.archetype) return;
+    const id = m.ID();
+    m.setComponent({
+      source: "/archetype/entity",
+      archetype: field.archetype,
+      entity: id,
+    })
+    const propertyIds = m.accessComponentIds(field.archetype, "/archetype/property#archetype");
+    for (const propertyId of propertyIds) {
+      const property = m.getComponent(propertyId);
+      m.setComponent({
+        [property.key]: id,
+        source: property.schema,
+      });
+    }
     m.setComponent({
       source: "/message/header",
       result: r,
       event: "/event/crud/create_entity",
-      entity: c.entity,
+      entity: id,
     });
   }
 }
