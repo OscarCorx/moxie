@@ -8,11 +8,7 @@ COMPONENTS.push(
     message: "/message/crud/select",
     routine: (m, h, r) => {
       Crud.select(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/crud/enter_deck",
-      });
+      return "/event/crud/enter_deck";
     },
   },
   {
@@ -23,11 +19,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full";
     },
   },
 );
@@ -41,6 +33,7 @@ COMPONENTS.push(
     message: "/message/crud/create_entity",
     routine: (m, h, r) => {
       Crud.createEntity(m, h, r);
+      return "/event/crud/create_entity";
     },
   },
   {
@@ -51,11 +44,7 @@ COMPONENTS.push(
     message: "/message/navigation/select_card",
     routine: (m, h, r) => {
       DeckNavigation.changeCard(m, h.entity);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/select_card",
-      });
+      return "/event/navigation/select_card";
     },
   },
   {
@@ -66,11 +55,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full";
     },
   },
 );
@@ -84,11 +69,7 @@ COMPONENTS.push(
     message: "/message/crud/create_component",
     routine: (m, h, r) => {
       Crud.createComponent(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/crud/create_component",
-      });
+      return "/event/crud/create_component";
     },
   },
   {
@@ -99,11 +80,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full";
     },
   },
 );

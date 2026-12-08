@@ -1,8 +1,9 @@
 class DeckNavigation {
-  static build(m, entity) {
-    const archetype_entity = m.accessComponent(entity, "/archetype/entity#entity");
+  static build(m, h) {
+    const run = m.accessComponent(h.run, "/procedure/run#run");
+    const archetype_entity = m.accessComponent(run.entity, "/archetype/entity#entity");
     const archetype_property = m.accessComponent(archetype_entity.archetype, "/archetype/property#archetype");
-    const component = m.accessComponent(entity, archetype_property.property);
+    const component = m.accessComponent(run.entity, archetype_property.property);
     const field = m.accessComponent(archetype_property.schema, "/schema/field#parent") || m.accessComponent(component.source, "/schema/field#parent");
     const c = {
       source: "/navigation/state",

@@ -35,9 +35,12 @@ class Style {
           if (!display[v]) continue;
           s[k] = display[v];
         }
+        console.log(definition.key);
         style[definition.key] = s;
       }
     }
+    const token = m.getEntity(state.main_theme);
+    console.log(token);
   }
 
   static stablize(m) {

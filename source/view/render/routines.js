@@ -43,17 +43,11 @@ class Render {
   }
 
   static full(m, h, r) {
-    const id = TableQuery.fullRender(m, h);
-    m.setComponent({
-      source: "/message/header",
-      event: "/event/render/full",
-      result: r,
-      message: id,
-    });
+    TableQuery.fullRender(m, h, r);
   }
 
-  static paint(m, h, resultId) {
-    const contentIds = m.accessComponentIds(h.message, "/message/content#message");
+  static paint(m, h, r) {
+    const contentIds = m.accessComponentIds(h.result, "/message/content#message");
     for (const id of contentIds) {
       const c = m.getComponent(id);
       this.outline(m, c);

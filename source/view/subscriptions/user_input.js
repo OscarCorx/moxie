@@ -7,7 +7,7 @@ COMPONENTS.push(
     event: "/event/keyboard/down",
     message: "/message/user_input/key_down",
     routine: (m, h, r) => {
-      UserInput.keyDown(m, h, r);
+      return UserInput.keyDown(m, h, r);
     },
   },
   {
@@ -17,7 +17,7 @@ COMPONENTS.push(
     event: "/event/keyboard/up",
     message: "/message/user_input/key_up",
     routine: (m, h, r) => {
-      UserInput.keyUp(m, h, r);
+      return UserInput.keyUp(m, h, r);
     },
   },
   {
@@ -28,11 +28,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full";
     },
   },
   {
@@ -43,11 +39,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full";
     },
   },
   {
@@ -58,11 +50,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/full",
-      });
+      return "/event/render/full"
     },
   },
 );

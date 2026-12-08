@@ -58,11 +58,5 @@ class Crud {
         source: property.schema,
       });
     }
-    m.setComponent({
-      source: "/message/header",
-      result: r,
-      event: "/event/crud/create_entity",
-      entity: id,
-    });
   }
 }

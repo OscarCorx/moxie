@@ -1,9 +1,9 @@
 class TableQuery {
   static fullRender(m, h, r) {
-    return this.getWorkspace(m, h);
+    return this.getWorkspace(m, h, r);
   }
 
-  static getWorkspace(m, h) {
+  static getWorkspace(m, h, result) {
     const state = m.accessComponent(m.endpoint, "/navigation");
     const archetype_entity = m.getComponent(state.entity);
     const entity_present = m.accessComponent(archetype_entity.entity, "/present#entity") || {};
@@ -21,19 +21,18 @@ class TableQuery {
     const c = m.getComponent("/absolute/workspace");
     if (!c.active) return;
 
-    const ID = m.ID();
-    m.setContent(ID, {
+    m.setContent(result, {
       source: "/hud",
       component_count: Object.keys(m._components).length,
       entity_count: Object.keys(m._entities).length,
     });
-    m.setContent(ID, {
+    m.setContent(result, {
       element: "/hud",
       source: "/absolute",
       parent: "/app",
       content: "Workspace",
     });
-    m.setContent(ID, {
+    m.setContent(result, {
       element: "/hud/table",
       source: "/table",
       parent: "/hud/card",
@@ -42,7 +41,7 @@ class TableQuery {
       table: "/hud/table_body",
       fields: "/hud/table/fields",
     });
-    m.setContent(ID, {
+    m.setContent(result, {
       element: "/hud/h/entry_0",
       source: "/entry",
       parent: "/hud/gutter_group",
@@ -53,7 +52,7 @@ class TableQuery {
       height: "20vh",
       width: "20vw",
     });
-    m.setContent(ID, {
+    m.setContent(result, {
       element: "/hud/h/entry_2",
       source: "/entry",
       parent: "/hud/gutter_group",
@@ -67,7 +66,7 @@ class TableQuery {
       height: "20vh",
       width: "20vw",
     });
-    m.setContent(ID, {
+    m.setContent(result, {
       element: "/hud/h/entry_3",
       source: "/entry",
       parent: "/hud/h",
@@ -81,7 +80,7 @@ class TableQuery {
 
     if (field.archetype && user_input.edit) {
       user_input.selection = "";
-      m.setContent(ID, {
+      m.setContent(result, {
         element: "/buffer",
         source: "/entry",
         parent: "/hud/h",
@@ -93,7 +92,7 @@ class TableQuery {
         const option = m.accessComponent(archetypeEntity.entity, "/present#entity")
         if (!option.label.includes(user_input.buffer)) continue;
         if (!user_input.selection && user_input.buffer === option.label) user_input.selection = option.entity;
-        m.setContent(ID, {
+        m.setContent(result, {
           element: option.id,
           source: "/entry",
           parent: "/buffer",
@@ -105,7 +104,7 @@ class TableQuery {
     for (const field_id of field_ids) {
       const schema_field = m.getComponent(field_id);
       const field = m.accessComponent(schema_field.field, "/present#entity") || {};
-      m.setContent(ID, {
+      m.setContent(result, {
         element: `/hud/table/field/${field_id}`,
         source: "/table/field",
         parent: "/hud/table/fields",
@@ -115,7 +114,7 @@ class TableQuery {
     for (const r in component_ids) {
       const component_id = component_ids[r];
       const component = m.getComponent(component_id);
-      m.setContent(ID, {
+      m.setContent(result, {
         element: `/hud/table/row/${r}`,
         source: "/table/row",
         parent: "/hud/table_body",
@@ -130,7 +129,7 @@ class TableQuery {
           const present = m.accessComponent(content, "/present#entity") || {};
           content = present.name || content;
         }
-        m.setContent(ID, {
+        m.setContent(result, {
           element: `/hud/table/row/${r}/${c}`,
           source: "/table/cell",
           parent: `/hud/table/row/${r}`,
@@ -141,6 +140,5 @@ class TableQuery {
         });
       }
     }
-    return ID;
   }
 }

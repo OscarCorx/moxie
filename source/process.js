@@ -1,5 +1,5 @@
 class Application {
-  start(thread) {
+  start() {
     document.addEventListener(this.model.endpoint, (event) => {
       setTimeout(() => {
         this.process(event.detail);
@@ -11,44 +11,50 @@ class Application {
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
+      const run = "/initial_load";
       this.model.setComponent({
         source: "/procedure/run",
         procedure: "/user_interface",
-        run: "/initial_load",
+        entity: "/archetype",
+        run,
       });
-      this.model.emit({ event: "/event/initial/load", run: "/initial_load", entity: "/archetype" });
+      this.model.emit({
+        id: this.model.ID(),
+        timestamp: Date.now(),
+        source: "/message/header",
+        event:"/event/initial/load",
+        run,
+      });
     });
     requestAnimationFrame(() => { this.animate(); });
   }
 
-  /* PROCESS ROUTINE */
-  /* REFACTOR PROCESS / ANIMATE / SCHEDULE to all run the same logic */
   process(header) {
-    const resultIds = [];
     const procedureRun = this.model.accessComponent(header.run, "/procedure/run#run");
     const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription#event");
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);
       if (subscription.procedure !== procedureRun.procedure) continue;
 
-      const resultId = this.model.ID();
-      console.log(subscription.message);
-      subscription.routine(this.model, header, resultId);
-      const headerIds = this.model.accessComponentIds(resultId, "/message/header#result");
-      for (const headerId of headerIds) {
-        const h = this.model.getComponent(headerId);
-        if (!h) continue;
-        h.run = h.run || header.run;
-        h.result = resultId;
-        h.timestamp = Date.now();
-        this.model.emit(h);
-      }
+      const result = this.model.ID();
+      console.log("MESSAGE", subscription.message);
+      const event = subscription.routine(this.model, header, result);
+      if (!event) continue;
+      console.log("EVENT", event);
+      const h = {
+        id: this.model.ID(),
+        timestamp: Date.now(),
+        source: "/message/header",
+        run: subscription.run || header.run,
+        event,
+        result,
+      };
+      this.model.emit(h);
     }
   }
 
   animate() {
     const events = {};
-
     const timestamp = Date.now();
     for (const id of this.model.accessComponentIds("/animate", "/animation#entity")) {
       const c = this.model.getComponent(id);
@@ -68,10 +74,7 @@ class Application {
     }
     requestAnimationFrame(() => { this.animate(); });
   }
-  /* ACTUALLY PROCESSING SCHEDULED MESSAGES.  SHOULD BE RESOLVED WHEN ALL THREE ARE HARMONIZED */
-  schedule() { }
 
-  /* USE ENDPOINT AS A TENNANT TO ALLOW FOR ONE MODEL PER PROCESS */
   constructor(endpoint, channel) {
     this.model = new Model(endpoint, channel);
   }
@@ -86,6 +89,4 @@ COMPONENTS.forEach((i) => {
 ASSETS.forEach((i) => {
   MISENPLACE.model.setComponent(i);
 });
-MISENPLACE.start("/current");
-
-console.log("DONE")
+MISENPLACE.start();

@@ -6,16 +6,12 @@ COMPONENTS.push(
     event: "/event/initial/load",
     message: "/message/initial/build",
     routine: (m, h, r) => {
-      DeckNavigation.build(m, h.entity);
+      DeckNavigation.build(m, h);
       Render.build(m);
       Style.build(m);
       UserInput.build(m);
       UserInput.addEventListeners(m);
-      m.setComponent({
-        source: "/message/header",
-        event: "/event/initial/build",
-        result: r,
-      });
+      return "/event/initial/build";
     },
   },
   {
@@ -27,11 +23,7 @@ COMPONENTS.push(
     routine: (m, h, r) => {
       UserInput.compile(m);
       Style.compile(m);
-      m.setComponent({
-        source: "/message/header",
-        event: "/event/initial/compile",
-        result: r,
-      });
+      return "/event/initial/compile";
     },
   },
   {
@@ -43,6 +35,7 @@ COMPONENTS.push(
     routine: (m, h, r) => {
       Render.background(m, h, r);
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
   {
@@ -53,11 +46,7 @@ COMPONENTS.push(
     message: "/message/render/paint",
     routine: (m, h, r) => {
       Render.paint(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/render/paint",
-      });
+      return "/event/render/paint";
     },
   },
 );

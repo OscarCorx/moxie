@@ -5,14 +5,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/navigation",
     event: "/event/user_input/next",
-    message: "/message/navigation/user_interface",
+    message: "/message/navigation/increment_primary",
     routine: (m, h, r) => {
       DeckNavigation.incrementPrimary(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/user_interface",
-      });
+      return "/event/navigation/increment_primary";
     },
   },
   {
@@ -20,24 +16,21 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/navigation",
     event: "/event/user_input/previous",
-    message: "/message/navigation/user_interface",
+    message: "/message/navigation/increment_primary",
     routine: (m, h, r) => {
       DeckNavigation.incrementPrimary(m, h, true);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/user_interface",
-      });
+      return "/event/navigation/increment_primary";
     },
   },
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/render",
-    event: "/event/navigation/user_interface",
+    event: "/event/navigation/increment_primary",
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
 );
@@ -51,11 +44,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_secondary",
     routine: (m, h, r) => {
       DeckNavigation.incrementSecondary(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_secondary",
-      });
+      return "/event/navigation/increment_secondary";
     },
   },
   {
@@ -66,11 +55,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_secondary",
     routine: (m, h, r) => {
       DeckNavigation.incrementSecondary(m, true);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_secondary",
-      });
+      return "/event/navigation/increment_secondary";
     },
   },
   {
@@ -81,7 +66,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
-
+      return "/event/render/full";
     },
   },
 );
@@ -95,11 +80,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_face",
     routine: (m, h, r) => {
       DeckNavigation.incrementFace(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_face",
-      });
+      return "/event/navigation/increment_face";
     },
   },
   {
@@ -110,11 +91,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_face",
     routine: (m, h, r) => {
       DeckNavigation.incrementFace(m, true);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_face",
-      });
+      return "/event/navigation/increment_face";
     },
   },
   {
@@ -125,6 +102,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
 );
@@ -138,12 +116,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_card",
     routine: (m, h, r) => {
       DeckNavigation.incrementCard(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_card",
-        direction: "/down",
-      });
+      return "/event/navigation/increment_card";
     },
   },
   {
@@ -154,12 +127,7 @@ COMPONENTS.push(
     message: "/message/navigation/increment_card",
     routine: (m, h, r) => {
       DeckNavigation.incrementCard(m, true);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/increment_card",
-        direction: "/up",
-      });
+      return "/event/navigation/increment_card";
     },
   },
   {
@@ -170,7 +138,7 @@ COMPONENTS.push(
     message: "/message/slide/card",
     routine: (m, h, r) => {
       m.startAnimation("/slide/card", {
-        direction: h.direction,
+        direction: "/up",
         run: h.run,
         count: 0,
         top: 0,
@@ -186,7 +154,7 @@ COMPONENTS.push(
     message: "/message/slide/card",
     routine: (m, h, r) => {
       m.startAnimation("/slide/card", {
-        direction: h.direction,
+        direction: "/left",
         run: h.run,
         count: 0,
         top: 0,
@@ -194,16 +162,6 @@ COMPONENTS.push(
       });
     },
   },
-  // {
-  //   source: "/procedure/subscription",
-  //   procedure: "/user_interface",
-  //   system: "/render",
-  //   event: "/event/render/card_slide",
-  //   message: "/message/render/full",
-  //   routine: (m, h, r) => {
-  //     Render.full(m, h);
-  //   },
-  // },
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
@@ -212,6 +170,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
 );
@@ -225,12 +184,7 @@ COMPONENTS.push(
     message: "/message/navigation/enter_deck",
     routine: (m, h, r) => {
       DeckNavigation.enterDeck(m);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/enter_deck",
-        direction: "/left"
-      });
+      return "/event/navigation/enter_deck";
     },
   },
   {
@@ -241,11 +195,7 @@ COMPONENTS.push(
     message: "/message/navigation/exit_deck",
     routine: (m, h, r) => {
       DeckNavigation.exitDeck(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/exit_deck",
-      });
+      return "/event/navigation/exit_deck";
     },
   },
   {
@@ -256,6 +206,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
 );
@@ -266,14 +217,10 @@ COMPONENTS.push(
     procedure: "/user_interface",
     system: "/navigation",
     event: "/event/user_input/return",
-    message: "/message/navigation/user_interface",
+    message: "/message/navigation/increment_primary",
     routine: (m, h, r) => {
       DeckNavigation.incrementPrimary(m, false);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/user_interface",
-      });
+      return "/event/navigation/increment_primary";
     },
   },
   {
@@ -284,13 +231,7 @@ COMPONENTS.push(
     message: "/message/user_input/click_entry",
     routine: (m, h, r) => {
       UserInput.clickEntry(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/user_input/click_entry",
-        component: h.component,
-        field: h.field,
-      });
+      return "/event/user_input/click_entry";
     },
   },
   {
@@ -301,11 +242,7 @@ COMPONENTS.push(
     message: "/message/navigation/select_primary",
     routine: (m, h, r) => {
       DeckNavigation.selectPrimary(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/select_primary",
-      });
+      return "/event/navigation/select_primary";
     },
   },
   {
@@ -316,11 +253,7 @@ COMPONENTS.push(
     message: "/message/navigation/select_face",
     routine: (m, h, r) => {
       DeckNavigation.selectFace(m, h);
-      m.setComponent({
-        source: "/message/header",
-        result: r,
-        event: "/event/navigation/select_primary",
-      });
+      return "/event/navigation/select_face";
     },
   },
   {
@@ -331,6 +264,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
   {
@@ -341,6 +275,7 @@ COMPONENTS.push(
     message: "/message/render/full",
     routine: (m, h, r) => {
       Render.full(m, h, r);
+      return "/event/render/full";
     },
   },
 );

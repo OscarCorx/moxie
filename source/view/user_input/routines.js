@@ -97,13 +97,13 @@ class UserInput {
     } else if (state.edit) {
       event = this.edit(m, h.value);
     }
-    if (!event) return;
     m.setComponent({
-      source: "/message/header",
-      event: event,
-      value: h.value,
+      source: "/message/content",
       result: r,
+      value: h.value,
     });
+    return event;
+
   }
 
   static move(m, v) {
@@ -180,18 +180,10 @@ class UserInput {
     const event = modifiers[h.value];
     if (event === "/event/user_input/big") {
       state.big = false;
-      m.setComponent({
-        source: "/message/header",
-        event: "/event/user_input/unbig",
-        result: r,
-      });
+      return "/event/user_input/unbig";
     } else if (event === "/event/user_input/bind") {
       state.bind = false;
-      m.setComponent({
-        source: "/message/header",
-        event: "/event/user_input/unbind",
-        result: r,
-      });
+      return "/event/user_input/unbind";
     }
   }
 
