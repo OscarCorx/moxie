@@ -112,8 +112,8 @@ class TableQuery {
       });
     }
     for (const r in componentIds) {
-      const componentId = componentIds[r];
-      const component = m.getComponent(componentId);
+      const _componentId = componentIds[r];
+      const _component = m.getComponent(_componentId);
       m.setContent(result, {
         element: `/hud/table/row/${r}`,
         source: "/table/row",
@@ -121,9 +121,9 @@ class TableQuery {
         row: r,
       });
       for (const c in fieldIds) {
-        const fieldId = fieldIds[c];
-        const field = m.getComponent(fieldId)
-        let content = component[field.key]
+        const _fieldId = fieldIds[c];
+        const _field = m.getComponent(_fieldId)
+        let content = _component[field.key]
 
         if (field.kind === "/entity") {
           const present = m.accessComponent(content, "/present", "entity") || {};
@@ -134,9 +134,9 @@ class TableQuery {
           source: "/table/cell",
           parent: `/hud/table/row/${r}`,
           content: content,
-          component: component.id,
-          field: fieldId,
-          focus: componentId == component.id && fieldId === field.id,
+          component: _component.id,
+          field: _fieldId,
+          focus: _componentId == component.id && _fieldId === field.id,
         });
       }
     }

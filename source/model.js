@@ -1,5 +1,9 @@
 const ASSETS = [];
 const COMPONENTS = [];
+const A = {
+  MOXIE: "/application/moxie",
+  MISENPLACE: "/application/misenplace",
+};
 const E = {
   ARCHETYPE: "/archetype",
   ARCHETYPE_SCHEMA: "/archtype/schema",
@@ -24,7 +28,7 @@ const F = {
   NAME: "/name",
   DESCRIPTION: "/description",
   ICON: "/icon",
-}
+};
 
 class Model {
   ID() {
@@ -33,24 +37,6 @@ class Model {
 
   emit(header) {
     document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header }));
-  }
-
-  broadcast(run, action, message, result) {
-    this.setComponent({
-      event: `${this.channel}/broadcast`,
-      run,
-      message,
-      result,
-    });
-    document.dispatchEvent(new CustomEvent(this.channel, { detail: header }));
-  }
-
-  listen(h) {
-    this.setComponent({
-      event: h.action,
-      message: h.message,
-      run: h.run,
-    });
   }
 
   setContent(result, c) {
@@ -207,10 +193,9 @@ class Model {
     this.setComponent(a);
   }
 
-  constructor(endpoint, channel) {
+  constructor(endpoint) {
     /* Set Endpoint For Emit */
     this.endpoint = endpoint;
-    this.channel = channel;
     /* COMPUTE CURRENT WITH TIMESTAMP */
     this._currentId = 0;
     /* CREATE _components and _entities */

@@ -5,11 +5,6 @@ class Application {
         this.process(event.detail);
       }, event.detail.timeout || 0);
     });
-    document.addEventListener(this.model.channel, (event) => {
-      setTimeout(() => {
-        this.model.listen(event.detail);
-      }, event.detail.timeout || 0);
-    });
     window.addEventListener("load", () => {
       const run = "/initial_load";
       this.model.setComponent({
@@ -79,14 +74,9 @@ class Application {
     this.model = new Model(endpoint, channel);
   }
 }
+const MISENPLACE = new Application(A.MISENPLACE);
+const MOXIE = new Application(A.MOXIE);
 
-const MISENPLACE = new Application("/application/misenplace", "/channel/broadcast");
-const MOXIE = new Application("/application/moxie", "/channel/broadcast");
-
-COMPONENTS.forEach((i) => {
-  MISENPLACE.model.setComponent(i);
-});
-ASSETS.forEach((i) => {
-  MISENPLACE.model.setComponent(i);
-});
+COMPONENTS.forEach((i) => { MISENPLACE.model.setComponent(i); });
+ASSETS.forEach((i) => { MISENPLACE.model.setComponent(i); });
 MISENPLACE.start();

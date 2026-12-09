@@ -13,8 +13,7 @@ class StyleQuery {
   static compile(m, h) {
     const state = m.accessComponent(m.endpoint, "/style", "endpoint");
     const display = {};
-    const prototype = m.accessComponent(state.display, "/archetype/entity", "entity");
-    const properties = m.accessComponentIds(prototype.archetype, "/archetype/property", "archetype");
+    const properties = m.accessComponentIds(state.display, "/entity/property", "entity");
     for (const id of properties) {
       const p = m.getComponent(id);
       Object.assign(display, m.accessComponent(state.display, p.schema, "display"));

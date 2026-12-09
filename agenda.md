@@ -1,6 +1,8 @@
 20261208
 - [ ] Animation
   - [ ] Add tweens
+- [ ] Create /person, /publication, /grant entities
+  - [ ] Discover what it takes to map such a thing
 - [ ] Create existing schema using tool
 - [ ] Use tool to design the Moxie components
   - [ ] Design /navigation state graph with regards to query
