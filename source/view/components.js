@@ -1,5 +1,236 @@
-/* ARCHETYPE */
 COMPONENTS.push(
+  {
+    parent: "/user_input/binding",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "entity",
+  },
+  {
+    parent: "/user_input/binding",
+    source: "/schema/field",
+    kind: "/string",
+    key: "action",
+  },
+  {
+    parent: "/user_input/binding",
+    source: "/schema/field",
+    kind: "/string",
+    key: "key",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/forward",
+    mode: "/move",
+    key: "f",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/back",
+    mode: "/move",
+    key: "t",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/next",
+    mode: "/move",
+    key: "j",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/previous",
+    mode: "/move",
+    key: "u",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/flip",
+    mode: "/move",
+    key: "k",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/reverse",
+    mode: "/move",
+    key: "i",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/draw",
+    mode: "/move",
+    key: "d",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/replace",
+    mode: "/move",
+    key: "r",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/select",
+    mode: "/move",
+    key: "e",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/exit",
+    mode: "/move",
+    key: "q",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/bind",
+    mode: "/modifier",
+    key: "Control",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/big",
+    mode: "/modifier",
+    key: "Shift",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/mode",
+    mode: "/modifier",
+    key: "Meta",
+  },
+  {
+    source: "/user_input/binding",
+    entity: "/user_input",
+    action: "/event/user_input/return",
+    mode: "/modifier",
+    key: "Enter",
+  },
+  {
+    parent: "/style/definition",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "style",
+  },
+  {
+    parent: "/display/space",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/cursor",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/glyph",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/layout",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/grid",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/color/neutral",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/color/primary",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/color/secondary",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    parent: "/display/color/general",
+    source: "/schema/field",
+    kind: "/entity",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/space#display",
+    archetype: "/archetype/display",
+    schema: "/display/space",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/glyph#display",
+    archetype: "/archetype/display",
+    schema: "/display/glyph",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/layout#display",
+    archetype: "/archetype/display",
+    schema: "/display/layout",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/grid#display",
+    archetype: "/archetype/display",
+    schema: "/display/grid",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/color/neutral#display",
+    archetype: "/archetype/display",
+    schema: "/display/color/neutral",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/color/primary#display",
+    archetype: "/archetype/display",
+    schema: "/display/color/primary",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/color/secondary#display",
+    archetype: "/archetype/display",
+    schema: "/display/color/secondary",
+    key: "display",
+  },
+  {
+    source: "/archetype/property",
+    property: "/display/color/general#display",
+    archetype: "/archetype/display",
+    schema: "/display/general",
+    key: "display",
+  },
   {
     source: "/archetype/entity",
     entity: "/display/0",
@@ -9,10 +240,7 @@ COMPONENTS.push(
     source: "/archetype/entity",
     entity: "/display/1",
     archetype: "/archetype/display",
-  }
-);
-/* DARK MODE */
-COMPONENTS.push(
+  },
   {
     style: "/theme/dark_mode",
     source: "/style/definition",
@@ -131,9 +359,6 @@ COMPONENTS.push(
     key: "chip_focus",
     "background-color": "neutral",
   },
-);
-/* LIGHT MODE */
-COMPONENTS.push(
   {
     style: "/theme/light_mode",
     source: "/style/definition",
@@ -229,9 +454,6 @@ COMPONENTS.push(
     source: "/style/definition",
     key: "chip_focus",
   },
-);
-/* DISPLAY */
-COMPONENTS.push(
   {
     display: "/display/0",
     source: "/display/cursor",

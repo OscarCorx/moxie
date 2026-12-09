@@ -1,14 +1,19 @@
-TODAY
+20261208
+- [ ] Animation
+  - [ ] Add tweens
 - [ ] Create existing schema using tool
-  - [ ] Convert routines to only return a single event
+- [ ] Use tool to design the Moxie components
+  - [ ] Design /navigation state graph with regards to query
   - [ ] Automatically create /entity/property for QoL
   - [ ] Create "function" kind and point subscriptions to functions
     - [ ] Compile the subscriptions on load
-  - [ ] Develop enter / exit nagivation
-  - [ ] Create system for sending data to different processes
-  - [ ] Create seperate process
-    - [ ] Start loading with procedures
-  - [ ] Use tool to build the Moxie components
+  - [ ] Start loading with procedures
+20261207
+- [ ] Create existing schema using tool
+  - [x] Convert routines to only return a single event
+  - [x] Develop enter / exit nagivation
+  - [x] Create system for sending data to different processes
+  - [x] Create seperate process
 
 20261206
 - [x] Update query to be automatic
@@ -23,8 +28,6 @@ TODAY
 - [x] Move "as" field from schema to archetype property
   - [x] Will require adjusting order of archetypes and schemas
 TODO
-- [ ] Animation
-  - [ ] Add tweens
 - [ ] Convert messages to query / action / command
 - [ ] Create existing schema using tool
   - [ ] Develop enter / exit nagivation

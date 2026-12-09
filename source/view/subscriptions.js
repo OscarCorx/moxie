@@ -1,0 +1,131 @@
+COMPONENTS.push(
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/initial/load",
+    message: "/message/initial/build",
+    routine: (m, h, r) => {
+      NavigationQuery.build(m, h);
+      StyleQuery.build(m);
+      UserInputQuery.build(m);
+      UserInputQuery.addEventListeners(m);
+      RenderCommand.build(m);
+      StyleQuery.compile(m);
+      UserInputQuery.compile(m);
+      RenderCommand.background(m, h, r);
+      TableQuery.getWorkspace(m, h, r);
+      RenderCommand.paint(m, h, r);
+      return "/event/render/paint";
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/keyboard/down",
+    message: "/message/user_input/key_down",
+    routine: (m, h, r) => {
+      const event = UserInput.keyDown(m, h, r);
+      switch (event) {
+        case "/event/user_input/next":
+          NavigationQuery.incrementPrimary(m, true);
+          break;
+        case "/event/user_input/previous":
+          NavigationQuery.incrementPrimary(m, false);
+          break;
+        case "/event/user_input/forward":
+          NavigationQuery.incrementSecondary(m, true);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/back":
+          NavigationQuery.incrementSecondary(m, false);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/flip":
+          NavigationQuery.incrementFace(m, true);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/reverse":
+          NavigationQuery.incrementFace(m, false);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/draw":
+          NavigationQuery.IncrementCard(m, true);
+          NavigationQuery.setFace(m);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/replace":
+          NavigationQuery.IncrementCard(m, false);
+          NavigationQuery.setFace(m);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/crud/enter_deck":
+          NavigationQuery.enterDeck(m);
+          NavigationQuery.setCard(m);
+          NavigationQuery.setFace(m);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/exit":
+          NavigationQuery.exitDeck(m);
+          NavigationQuery.setCard(m);
+          NavigationQuery.setFace(m);
+          NavigationQuery.setSecondary(m);
+          NavigationQuery.setPrimary(m);
+          break;
+        case "/event/user_input/return":
+          NavigationQuery.incrementPrimary(m, true);
+          break;
+        case "/event/user_input/select":
+          CrudQuery.select(m, h, r);
+
+          break;
+        case "/event/user_input/create_entity":
+          CrudQuery.createEntity(m, h, r);
+          NavigationQuery.changeCard(m, h);
+          break;
+        case "/event/crud/create_component":
+          Crud.createComponent(m, h, r);
+          break;
+      }
+      RenderCommand.full(m, h, r);
+      RenderCommand.paint(m, h);
+      return "/event/render/paint";
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/navigation",
+    event: "/event/view/entry_select",
+    message: "/message/user_input/click_entry",
+    routine: (m, h, r) => {
+      UserInput.clickEntry(m, h);
+      NavigationQuery.selectPrimary(m, h);
+      RenderCommand.full(m, h, r);
+      RenderCommand.paint(m, h);
+      return "/event/render/paint";
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/keyboard/up",
+    message: "/message/user_input/key_up",
+    routine: (m, h, r) => {
+      const event = UserInput.keyUp(m, h, r);
+      switch (event) {
+        case "/event/user_input/unbind":
+          RenderCommand.full(m, h, r);
+          RenderCommand.paint(m, h);
+          return "/event/render/paint";
+      }
+    },
+  },
+);

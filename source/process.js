@@ -30,8 +30,8 @@ class Application {
   }
 
   process(header) {
-    const procedureRun = this.model.accessComponent(header.run, "/procedure/run#run");
-    const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription#event");
+    const procedureRun = this.model.accessComponent(header.run, "/procedure/run", "run");
+    const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription", "event");
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);
       if (subscription.procedure !== procedureRun.procedure) continue;
@@ -56,9 +56,9 @@ class Application {
   animate() {
     const events = {};
     const timestamp = Date.now();
-    for (const id of this.model.accessComponentIds("/animate", "/animation#entity")) {
+    for (const id of this.model.accessComponentIds("/animate", "/animation", "entity")) {
       const c = this.model.getComponent(id);
-      const a = this.model.accessComponent(c.procedure, "/procedure/animation#procedure");
+      const a = this.model.accessComponent(c.procedure, "/procedure/animation", "procedure");
       if (!a.routine) return;
       const event = a.routine(this.model, c, timestamp);
       if (event) events[event] = c.run;

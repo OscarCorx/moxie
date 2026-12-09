@@ -1,4 +1,4 @@
-class Standard {
+class RenderCommand {
   static getElement(id, parentId, tagName) {
     let element = document.getElementById(id);
     if (!element) {
@@ -14,6 +14,168 @@ class Standard {
     Object.assign(element.style, style);
   }
 
+  static build(m, h) {
+    m.setComponent({
+      id: "/absolute/workspace",
+      source: "/view/absolute",
+      handle: false,
+      active: true,
+      x: 2,
+      y: 2,
+      height: 99,
+      width: 99,
+    });
+    m.setComponent({
+      id: "/absolute/primary",
+      source: "/view/absolute",
+      handle: true,
+      active: false,
+      x: 100,
+      y: 100,
+    });
+    m.setComponent({
+      id: "/absolute/secondary",
+      source: "/view/absolute",
+      handle: true,
+      active: false,
+      x: 400,
+      y: 100,
+    });
+  }
+
+  static toggleState(model, header) {
+    let state = model.getComponent("/absolute/primary");
+    state.active = !state.active;
+    state = model.getComponent("/absolute/secondary");
+    state.active = !state.active;
+  }
+
+  static background(m, h) {
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
+    let e = document.getElementsByTagName("body")[0];
+    Object.assign(e.style, style["background"]);
+  }
+
+  static full(m, h, r) {
+    TableQuery.fullRender(m, h, r);
+  }
+
+  static paint(m, h, r) {
+    const contentIds = m.accessComponentIds(r, "/message/content", "message");
+    for (const id of contentIds) {
+      const c = m.getComponent(id);
+      this.outline(m, c);
+      this.detail(m, c);
+    }
+  }
+
+  static outline(model, c) {
+    switch (c.source) {
+      case "/hud":
+        this.outlineHud(model, c);
+        break;
+      case "/absolute":
+        this.outlineAbsolute(model, c);
+        break;
+      case "/move/absolute":
+        this.moveAbsolute(model, c);
+        break;
+      case "/board":
+        this.outlineBoard(model, c);
+        break;
+      case "/board/tile":
+        this.outlineAbsolute(model, c);
+        break;
+      case "/table":
+        this.outlineTable(model, c);
+        break;
+      case "/table/field":
+        this.outlineTableField(model, c);
+        break;
+      case "/table/row":
+        this.outlineTableRow(model, c);
+        break;
+      case "/table/cell":
+        this.outlineTableCell(model, c);
+        break;
+      case "/entry":
+        this.outlineEntry(model, c);
+        break;
+      case "/chip":
+        this.outlineChip(model, c);
+        break;
+      case "/toggle":
+        this.outlineToggle(model, c);
+        break;
+      case "/text":
+        this.outlineText(model, c);
+        break;
+      case "/button":
+        this.outlineButton(model, c);
+        break;
+      case "/link":
+        this.outlineLink(model, c);
+        break;
+      case "/field":
+        this.outlineField(model, c);
+        break;
+      case "/tab":
+        this.outlineTab(model, c);
+        break;
+    }
+  }
+
+  static detail(model, c) {
+    switch (c.source) {
+      case "/absolute":
+        this.detailAbsolute(model, c);
+        break;
+      case "/board":
+        this.detailBoard(model, c);
+        break;
+      case "/board/tile":
+        this.detailBoardTile(model, c);
+        break;
+      case "/table":
+        this.detailTable(model, c);
+        break;
+      case "/table/field":
+        this.detailTableField(model, c);
+        break;
+      case "/table/row":
+        this.detailTableRow(model, c);
+        break;
+      case "/table/cell":
+        this.detailTableCell(model, c);
+        break;
+      case "/entry":
+        this.detailEntry(model, c);
+        break;
+      case "/chip":
+        this.detailChip(model, c);
+        break;
+      case "/toggle":
+        this.detailToggle(model, c);
+        break;
+      case "/text":
+        this.detailText(model, c);
+        break;
+      case "/button":
+        this.detailButton(model, c);
+        break;
+      case "/link":
+        this.detailLink(model, c);
+        break;
+      case "/field":
+        this.detailField(model, c);
+        break;
+      case "/tab":
+        this.detailTab(model, c);
+        break;
+    }
+  }
+
   static moveAbsolute(m, c) {
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
@@ -24,8 +186,8 @@ class Standard {
   }
 
   static outlineHud(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
 
     let e = this.getElement("/hud/container", "/app");
     while (e.firstChild) {
@@ -164,8 +326,8 @@ class Standard {
   }
 
   static detailAbsolute(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
   }
 
@@ -219,8 +381,8 @@ class Standard {
   }
 
   static detailTableRow(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element);
     if (c.row % 2) {
       this.addStyle(e, style["background"]);
@@ -235,8 +397,8 @@ class Standard {
   }
 
   static detailTableField(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
     const display = style["background"];
@@ -258,8 +420,8 @@ class Standard {
   }
 
   static detailTableCell(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     if (c.focus) {
       this.addStyle(e, style["focus"]);
@@ -293,8 +455,8 @@ class Standard {
   }
 
   static detailEntry(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["field_inactive"]);
     e = this.getElement(`${c.element}/label`, c.element);
@@ -365,15 +527,15 @@ class Standard {
   }
 
   static outlineTab(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["space_tab"]);
   }
 
   static detailTab(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style");
-    const style = m.getEntity(state.main_theme);
+    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     if (c.active === "inactive") {
       this.addStyle(e, style["tab_inactive"]);

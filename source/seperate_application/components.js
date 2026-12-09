@@ -1,3 +1,0 @@
-const NEW_COMPONENTS = [
-
-];
