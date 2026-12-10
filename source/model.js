@@ -31,13 +31,9 @@ const F = {
 };
 
 class Model {
-  ID() {
-    return this._currentId++;
-  }
+  ID() { return this._currentId++; }
 
-  emit(header) {
-    document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header }));
-  }
+  emit(header) { document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header })); }
 
   setContent(result, c) {
     this.setComponent(c);
@@ -74,7 +70,7 @@ class Model {
     const schema = this._entities[c.source];
 
     if (!schema) {
-      console.log("MISSING", c.source)
+      // console.log("MISSING", c.source)
       return;
     }
     if (!schema[S.SCHEMA_FIELD_PARENT]) {
@@ -139,6 +135,16 @@ class Model {
     }
     if (this._entities[entity][property].indexOf(id) !== -1) return;
     this._entities[entity][property].push(id);
+  }
+
+  resetReference(entity, schema, key) {
+    if (!this._entities[entity]) {
+      this._entities[entity] = {
+        "/entity/property#entity": [],
+      };
+    }
+    const property = `${schema}#${key}`;
+    this._entities[entity][property] = [];
   }
 
   removeReference(entity, schema, key, id) {

@@ -20,6 +20,7 @@ class NavigationQuery {
 
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const cardIds = m.accessComponentIds(archetypeEntity.archetype, "/archetype/entity", "archetype");
+    m.resetReference(state.current, "/card/list", "current");
     for (const cardId of cardIds) {
       m.setReference(state.current, "/card/list", "current", cardId);
     }
@@ -30,6 +31,7 @@ class NavigationQuery {
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const card = m.accessComponent(state.current, "/card", "current");
     const faceIds = m.accessComponentIds(card.entity, "/entity/property", "entity");
+    m.resetReference(state.current, "/face/list", "current");
     for (const faceId of faceIds) {
       m.setReference(state.current, "/face/list", "current", faceId);
     }
@@ -44,7 +46,8 @@ class NavigationQuery {
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const card = m.accessComponent(state.current, "/card", "current");
     const face = m.accessComponent(state.current, "/face", "current");
-    const secondaryIds = m.accessComponentIds(card.entity, face.schema, "entity");
+    const secondaryIds = m.accessComponentIds(card.entity, face.schema, face.key);
+    m.resetReference(state.current, "/secondary/list", "current");
     for (const secondaryId of secondaryIds) {
       m.setReference(state.current, "/secondary/list", "current", secondaryId);
     }
@@ -59,6 +62,7 @@ class NavigationQuery {
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const face = m.accessComponent(state.current, "/face", "current");
     const primaryIds = m.accessComponentIds(face.schema, "/schema/field", "parent");
+    m.resetReference(state.current, "/primary/list", "current");
     for (const primaryId of primaryIds) {
       m.setReference(state.current, "/primary/list", "current", primaryId);
     }
@@ -103,7 +107,7 @@ class NavigationQuery {
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     let id = m.accessComponent(state.current, "/secondary", "current").id;
     if (forward) {
-      id = m.nextId(state.current, "/secondary/list", id);
+      id = m.nextId(state.current, "/secondary/list", "current", id);
     } else {
       id = m.previousId(state.current, "/secondary/list", "current", id);
     }
@@ -121,7 +125,9 @@ class NavigationQuery {
     m.setReference(state.current, "/primary", "current", id, true);
   }
 
-  static selectPrimary(m, id) {
-    m.setReference(state.current, "/primary", "current", id);
+  static selectPrimary(m, h) {
+    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    m.setReference(state.current, "/secondary", "current", h.component, true);
+    m.setReference(state.current, "/primary", "current", h.field, true);
   }
 }

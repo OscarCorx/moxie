@@ -26,7 +26,7 @@ COMPONENTS.push(
     event: "/event/keyboard/down",
     message: "/message/user_input/key_down",
     routine: (m, h, r) => {
-      const event = UserInput.keyDown(m, h, r);
+      const event = UserInputQuery.keyDown(m, h, r);
       switch (event) {
         case "/event/user_input/next":
           NavigationQuery.incrementPrimary(m, true);
@@ -53,14 +53,14 @@ COMPONENTS.push(
           NavigationQuery.setPrimary(m);
           break;
         case "/event/user_input/draw":
-          NavigationQuery.IncrementCard(m, true);
-          NavigationQuery.setFace(m);
+          NavigationQuery.incrementCard(m, true);
+          NavigationQuery.setFaces(m);
           NavigationQuery.setSecondary(m);
           NavigationQuery.setPrimary(m);
           break;
         case "/event/user_input/replace":
-          NavigationQuery.IncrementCard(m, false);
-          NavigationQuery.setFace(m);
+          NavigationQuery.incrementCard(m, false);
+          NavigationQuery.setFaces(m);
           NavigationQuery.setSecondary(m);
           NavigationQuery.setPrimary(m);
           break;
@@ -93,8 +93,8 @@ COMPONENTS.push(
           Crud.createComponent(m, h, r);
           break;
       }
-      RenderCommand.full(m, h, r);
-      RenderCommand.paint(m, h);
+      TableQuery.getWorkspace(m, h, r);
+      RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -105,10 +105,10 @@ COMPONENTS.push(
     event: "/event/view/entry_select",
     message: "/message/user_input/click_entry",
     routine: (m, h, r) => {
-      UserInput.clickEntry(m, h);
+      UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
-      RenderCommand.full(m, h, r);
-      RenderCommand.paint(m, h);
+      TableQuery.getWorkspace(m, h, r);
+      RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -119,11 +119,11 @@ COMPONENTS.push(
     event: "/event/keyboard/up",
     message: "/message/user_input/key_up",
     routine: (m, h, r) => {
-      const event = UserInput.keyUp(m, h, r);
+      const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
-          RenderCommand.full(m, h, r);
-          RenderCommand.paint(m, h);
+        TableQuery.getWorkspace(m, h, r);
+          RenderCommand.paint(m, h, r);
           return "/event/render/paint";
       }
     },

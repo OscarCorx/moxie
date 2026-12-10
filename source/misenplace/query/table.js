@@ -123,9 +123,9 @@ class TableQuery {
       for (const c in fieldIds) {
         const _fieldId = fieldIds[c];
         const _field = m.getComponent(_fieldId)
-        let content = _component[field.key]
+        let content = _component[_field.key]
 
-        if (field.kind === "/entity") {
+        if (_field.kind === "/entity") {
           const present = m.accessComponent(content, "/present", "entity") || {};
           content = present.name || content;
         }

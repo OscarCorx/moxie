@@ -1,15 +1,25 @@
-20261208
+20261210
 - [ ] Animation
   - [ ] Add tweens
+- [ ] Create components and entities
+  - [ ] Clean up buffer design
+  - [ ] Design entity creation workflow
 - [ ] Create /person, /publication, /grant entities
   - [ ] Discover what it takes to map such a thing
-- [ ] Create existing schema using tool
+- [ ] Break down render query into more precise queries
+  - [ ] Learn how to break those down
+  - [ ] Seperate /outline and /detail
 - [ ] Use tool to design the Moxie components
-  - [ ] Design /navigation state graph with regards to query
-  - [ ] Automatically create /entity/property for QoL
   - [ ] Create "function" kind and point subscriptions to functions
     - [ ] Compile the subscriptions on load
   - [ ] Start loading with procedures
+
+20261209
+- [x] Design /navigation state graph with regards to quer
+
+20261208
+  - [x] Automatically create /entity/property for QoL
+
 20261207
 - [ ] Create existing schema using tool
   - [x] Convert routines to only return a single event
