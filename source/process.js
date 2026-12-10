@@ -10,14 +10,19 @@ class Application {
       this.model.setComponent({
         source: "/procedure/run",
         procedure: "/user_interface",
-        entity: "/archetype",
         run,
+      });
+      const result = this.model.ID();
+      this.model.setContent(result, {
+        source: "/user_input/data",
+        value:"/archetype",
       });
       this.model.emit({
         id: this.model.ID(),
         timestamp: Date.now(),
         source: "/message/header",
-        event:"/event/initial/load",
+        event: "/event/initial/load",
+        result,
         run,
       });
     });
@@ -26,6 +31,7 @@ class Application {
 
   process(header) {
     const procedureRun = this.model.accessComponent(header.run, "/procedure/run", "run");
+    // procedureRun.state should hold the current state of the run
     const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription", "event");
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);

@@ -6,13 +6,13 @@ COMPONENTS.push(
     event: "/event/initial/load",
     message: "/message/initial/build",
     routine: (m, h, r) => {
-      NavigationQuery.build(m, h);
-      StyleQuery.build(m);
-      UserInputQuery.build(m);
-      UserInputQuery.addEventListeners(m);
-      RenderCommand.build(m);
-      StyleQuery.compile(m);
-      UserInputQuery.compile(m);
+      NavigationQuery.build(m, h, r);
+      StyleQuery.build(m, h, r);
+      UserInputQuery.build(m, h, r);
+      UserInputQuery.addEventListeners(m, h, r);
+      RenderCommand.build(m, h, r);
+      StyleQuery.compile(m, h, r);
+      UserInputQuery.compile(m, h, r);
       RenderCommand.background(m, h, r);
       TableQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);
@@ -36,61 +36,68 @@ COMPONENTS.push(
           break;
         case "/event/user_input/forward":
           NavigationQuery.incrementSecondary(m, true);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/back":
           NavigationQuery.incrementSecondary(m, false);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/flip":
           NavigationQuery.incrementFace(m, true);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/reverse":
           NavigationQuery.incrementFace(m, false);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/draw":
           NavigationQuery.incrementCard(m, true);
-          NavigationQuery.setFaces(m);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setFaces(m, h, r);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/replace":
           NavigationQuery.incrementCard(m, false);
-          NavigationQuery.setFaces(m);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.setFaces(m, h, r);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
-        case "/event/crud/enter_deck":
-          NavigationQuery.enterDeck(m);
-          NavigationQuery.setCard(m);
-          NavigationQuery.setFace(m);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+        case "/event/user_input/enter":
+          NavigationQuery.enterDeck(m, h, r);
+          NavigationQuery.setCards(m, h, r);
+          NavigationQuery.setFaces(m, h, r);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/exit":
-          NavigationQuery.exitDeck(m);
-          NavigationQuery.setCard(m);
-          NavigationQuery.setFace(m);
-          NavigationQuery.setSecondary(m);
-          NavigationQuery.setPrimary(m);
+          NavigationQuery.exitDeck(m, h, r);
+          NavigationQuery.setCards(m, h, r);
+          NavigationQuery.setFaces(m, h, r);
+          NavigationQuery.setSecondary(m, h, r);
+          NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/return":
           NavigationQuery.incrementPrimary(m, true);
           break;
         case "/event/user_input/select":
           CrudQuery.select(m, h, r);
-
+          break;
+        case "/event/user_input/flush_buffer":
+          CrudQuery.updateComponent(m, h, r);
+          NavigationQuery.incrementPrimary(m, true);
+          break;
+        case "/event/user_input/select_entity":
+          CrudQuery.updateComponent(m, h, r);
+          NavigationQuery.incrementPrimary(m, h, r);
           break;
         case "/event/user_input/create_entity":
           CrudQuery.createEntity(m, h, r);
-          NavigationQuery.changeCard(m, h);
-          break;
-        case "/event/crud/create_component":
-          Crud.createComponent(m, h, r);
+          NavigationQuery.incrementPrimary(m, h, r);
+        case "/event/user_input/enter_value":
+          CrudQuery.updateComponent(m, h, r);
+          NavigationQuery.incrementPrimary(m, h, r);
           break;
       }
       TableQuery.getWorkspace(m, h, r);
@@ -122,10 +129,24 @@ COMPONENTS.push(
       const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
-        TableQuery.getWorkspace(m, h, r);
+          TableQuery.getWorkspace(m, h, r);
           RenderCommand.paint(m, h, r);
           return "/event/render/paint";
       }
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/user_input/create_component",
+    message: "/message/user_input/key_up",
+    routine: (m, h, r) => {
+      CrudQuery.createComponent(m, h, r);
+      NavigationQuery.setSecondary(m, h, r);
+      TableQuery.getWorkspace(m, h, r);
+      RenderCommand.paint(m, h, r);
+      return "/event/render/paint";
     },
   },
 );

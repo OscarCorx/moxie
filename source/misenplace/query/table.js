@@ -78,8 +78,8 @@ class TableQuery {
       width: "50vw",
     });
 
-    if (field.archetype && schemaPresent.edit) {
-      schemaPresent.selection = "";
+    if (userInput.edit) {
+      userInput.selection = "";
       m.setContent(result, {
         element: "/buffer",
         source: "/entry",

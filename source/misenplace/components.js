@@ -76,7 +76,7 @@ COMPONENTS.push(
   {
     source: "/user_input/binding",
     entity: "/user_input",
-    action: "/event/user_input/select",
+    action: "/event/user_input/enter",
     mode: "/move",
     key: "e",
   },

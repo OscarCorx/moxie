@@ -1,22 +1,22 @@
 class NavigationQuery {
-  static build(m, h) {
+  static build(m, h, r) {
     const c = {
       source: "/navigation",
       endpoint: m.endpoint,
-      current: "/current",
+      current: m.ID(),
     };
     m.setComponent(c);
-    m.setReference(m.endpoint, "/navigation", "endpoint", c.id);
+    m.setReference(m.endpoint, "/navigation", "endpoint", c.id, true);
 
-    this.setCards(m, h);
-    this.setFaces(m);
-    this.setSecondary(m);
-    this.setPrimary(m);
+    this.setCards(m, h, r);
+    this.setFaces(m, h, r);
+    this.setSecondary(m, h, r);
+    this.setPrimary(m, h, r);
   }
 
-  static setCards(m, h) {
-    const run = m.accessComponent(h.run, "/procedure/run", "run");
-    const archetypeEntity = m.accessComponent(run.entity, "/archetype/entity", "entity");
+  static setCards(m, h, r) {
+    const data = m.accessComponent(h.result, "/message/content", "message") || {};
+    const archetypeEntity = m.accessComponent(data.value, "/archetype/entity", "entity");
 
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const cardIds = m.accessComponentIds(archetypeEntity.archetype, "/archetype/entity", "archetype");
@@ -27,7 +27,9 @@ class NavigationQuery {
     m.setReference(state.current, "/card", "current", archetypeEntity.id, true);
   }
 
-  static setFaces(m, id) {
+  static setFaces(m, h, r) {
+    const data = m.accessComponent(r, "/message/content", "message") || {};
+
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const card = m.accessComponent(state.current, "/card", "current");
     const faceIds = m.accessComponentIds(card.entity, "/entity/property", "entity");
@@ -35,14 +37,16 @@ class NavigationQuery {
     for (const faceId of faceIds) {
       m.setReference(state.current, "/face/list", "current", faceId);
     }
-    if (id && m.accessComponent(id)) {
-      m.setReference(state.current, "/face", "current", id);
+    if (data.value && m.getComponent(data.value)) {
+      m.setReference(state.current, "/face", "current", data.value);
     } else {
       m.setReference(state.current, "/face", "current", faceIds[0], true);
     }
   }
 
-  static setSecondary(m, id) {
+  static setSecondary(m, h, r) {
+    const data = m.accessComponent(r, "/message/content", "message") || {};
+
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const card = m.accessComponent(state.current, "/card", "current");
     const face = m.accessComponent(state.current, "/face", "current");
@@ -51,14 +55,16 @@ class NavigationQuery {
     for (const secondaryId of secondaryIds) {
       m.setReference(state.current, "/secondary/list", "current", secondaryId);
     }
-    if (id && m.accessComponent(id)) {
-      m.setReference(state.current, "/secondary", "current", id);
+    if (data.value && m.getComponent(data.value)) {
+      m.setReference(state.current, "/secondary", "current", data.value, true);
     } else {
       m.setReference(state.current, "/secondary", "current", secondaryIds[0], true);
     }
   }
 
-  static setPrimary(m, id) {
+  static setPrimary(m, h, r) {
+    const data = m.accessComponent(r, "/message/content", "message") || {};
+
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
     const face = m.accessComponent(state.current, "/face", "current");
     const primaryIds = m.accessComponentIds(face.schema, "/schema/field", "parent");
@@ -66,19 +72,41 @@ class NavigationQuery {
     for (const primaryId of primaryIds) {
       m.setReference(state.current, "/primary/list", "current", primaryId);
     }
-    if (id && m.accessComponent(id)) {
-      m.setReference(state.current, "/primary", "current", id);
+    if (data.value && m.getComponent(data.value)) {
+      m.setReference(state.current, "/primary", "current", data.value);
     } else {
       m.setReference(state.current, "/primary", "current", primaryIds[0], true);
     }
   }
 
-  static enterDeck(m, h) {
+  static enterDeck(m, h, r) {
+    const data = m.accessComponent(h.result, "/message/content", "message") || {};
 
+    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const archetypeEntity = m.accessComponent(state.current, "/card", "current");
+    const component = m.accessComponent(state.current, "/secondary", "current");
+    const field = m.accessComponent(state.current, "/primary", "current");
+    if (field.kind !== "/entity") {
+      data.value = archetypeEntity.entity;
+      return;
+    }
+    state.exit = state.current;
+    state.current = m.ID();
+    data.value = component[field.key];
   }
 
-  static exitDeck(m, h) {
+  static exitDeck(m, h, r) {
+    const data = m.accessComponent(h.result, "/message/content", "message") || {};
 
+    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    if (!state.exit) {
+      const archetypeEntity = m.accessComponent(state.current, "/card", "current");
+      data.value = archetypeEntity.entity;
+      return;
+    }
+    const archetypeEntity = m.accessComponent(state.exit, "/card", "current");
+    state.current = state.exit;
+    data.value = archetypeEntity.entity;
   }
 
   static incrementCard(m, forward) {

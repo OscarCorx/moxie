@@ -2,4 +2,50 @@ class CrudQuery {
   static build(m) {
 
   }
+
+  static updateComponent(m, h, r) {
+    const data = m.accessComponent(r, "/message/content", "message");
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const component = m.accessComponent(navigation.current, "/secondary", "current");
+    const field = m.accessComponent(navigation.current, "/primary", "current");
+    component[field.key] = data.value;
+  }
+
+  static createComponent(m, h, r) {
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const card = m.accessComponent(navigation.current, "/card", "current");
+    const face = m.accessComponent(navigation.current, "/face", "current");
+    const field = m.accessComponent(navigation.current, "/primary", "current");
+    const c = {
+      source: face.schema,
+      [field.key]: card.entity,
+    }
+    m.setComponent(c);
+    m.setContent(r, {
+      source: "/user_input/data",
+      value: c.id,
+    });
+  }
+
+  static createEntity(m, h, r) {
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const archetypeEntity = m.accessComponent(navigation.current, "/card", "current");
+    const component = m.accessComponent(navigation.current, "/secondary", "current");
+    const field = m.accessComponent(navigation.current, "/primary", "current");
+    const entity = m.ID();
+
+    const data = m.accessComponent(h.result, "/message/content", "message");
+    m.setComponent({
+      source: "/present",
+      label: `/${data.value}_${entity}`,
+      name: `NEW: ${data.value}_${entity}`,
+      entity,
+    });
+    m.setComponent({
+      source: "/archetype/entity",
+      entity,
+      archetype: archetypeEntity.archetype,
+    });
+    component[field.key] = entity;
+  }
 }

@@ -39,6 +39,7 @@ class Model {
     this.setComponent(c);
     this.setReference(result, "/message/content", "message", c.id);
   }
+
   /* MODEL */
   accessComponent(entity, schema, key, index) {
     const e = this._entities[entity] || {};
@@ -165,7 +166,7 @@ class Model {
     return components[i];
   }
 
-  previousId(entity, source, id) {
+  previousId(entity, schema, id) {
     const property = `${schema}#${key}`;
     const components = this._entities[entity][property] || [];
     let i = components.indexOf(id);

@@ -1,10 +1,15 @@
 class UserInputQuery {
   static addEventListeners(m, h, r) {
     window.addEventListener("keydown", (e) => {
+      const result = m.ID();
+      m.setContent(result, {
+        source: "/user_input/data",
+        value: e.key,
+      });
       m.emit({
         event: "/event/keyboard/down",
         run: m.createRun(),
-        value: e.key,
+        result,
       });
     });
     window.addEventListener("keyup", (e) => {
@@ -91,11 +96,11 @@ class UserInputQuery {
 
     const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
     if (state.bind) {
-      event = this.bind(m, h.value);
+      event = this.bind(m, h, r);
     } else if (state.move) {
-      event = this.move(m, h.value);
+      event = this.move(m, h, r);
     } else if (state.edit) {
-      event = this.edit(m, h.value);
+      event = this.edit(m, h, r);
     }
     m.setComponent({
       source: "/message/content",
@@ -106,10 +111,12 @@ class UserInputQuery {
 
   }
 
-  static move(m, v) {
+  static move(m, h, r) {
     const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+    const data = m.accessComponent(h.result, "/message/content", "message");
+
     const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping", "endpoint");
-    const modifier = modifiers[v];
+    const modifier = modifiers[data.value];
     switch (modifier) {
       case "/event/user_input/bind":
         state.bind = true;
@@ -123,17 +130,18 @@ class UserInputQuery {
         state.big = true;
         return modifier;
     }
-    const event = m.accessComponent(m.endpoint, "/move_mapping", "endpoint")[v];
+    const event = m.accessComponent(m.endpoint, "/move_mapping", "endpoint")[data.value];
     return event;
   }
 
-  static edit(m, v) {
+  static edit(m, h, r) {
     const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
     const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
-    const field = m.getComponent(navigation.field);
+    const field = m.accessComponent(navigation.current, "/primary", "current");
+    const data = m.accessComponent(h.result, "/message/content", "message");
 
     const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping", "endpoint");
-    const event = modifiers[v];
+    let event = modifiers[data.value];
     if (event === "/event/user_input/bind") {
       state.bind = true;
       state.buffer = "";
@@ -148,22 +156,30 @@ class UserInputQuery {
     }
     if (event === "/event/user_input/return") {
       if (state.selection) {
-        Crud.updateComponent(m, state.selection);
+        event = "/event/user_input/select_entity";
+        // CrudQuery.updateComponent(m, state.selection);
       } else if (state.buffer && field.archetype) {
-        Crud.createEntity(m, state.buffer);
+        event = "/event/user_input/create_entity";
+        // Create model method for setting a value to a result
+        // Crud.createEntity(m, state.buffer);
       } else if (state.buffer) {
-        Crud.updateComponent(m, state.buffer);
+        event = "/event/user_input/enter_value";
+        m.setContent(r, {
+          source: "/user_input/data",
+          value: state.buffer,
+        })
+        // CrudQuery.updateComponent(m, state.buffer);
       }
       state.buffer = "";
       state.selection = "";
 
       return event;
     }
-    if (v.length === 1) {
-      state.buffer += v;
+    if (data.value.length === 1) {
+      state.buffer += data.value;
       return "/event/user_input/keyboard_input";
     }
-    if (v === "Backspace") {
+    if (data.value === "Backspace") {
       state.buffer = state.buffer.slice(0, -1);
       return "/event/user_input/keyboard_input";
     }

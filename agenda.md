@@ -54,25 +54,6 @@ TODO
   - [ ] Spacing on header
   - [ ] Form and Dashboard views
   - [ ] Add Form / Dashboard for default view
-- [ ] Organize
-  - [ ] Group into entity files
-    - [ ] Archetype
-    - [ ] Field
-    - [ ] Query
-    - [ ] Action
-    - [ ] Command
-    - [ ] Event
-      - [ ] This should be processMessage
-    - [ ] Permission
-      - [ ] Role
-      - [ ] Relation
-    - [ ] Expectation
-      - [ ] Proposition
-      - [ ] Statement
-      - [ ] Assumption - Given
-      - [ ] Prescription - Mock
-      - [ ] Proposal - When
-      - [ ] Assertion - Then
 - [ ] Add index feature to archetype
 - [ ] Things to add
   - [ ] Automatically add updates to the routine message
@@ -83,12 +64,19 @@ TODO
     - [ ] Multiples
     - [ ] Move /schema/field to an entity
     - [ ] Create all /schema and /schema/field values
+  - [ ] Add /state to procedure for readability
+    - [ ] Each routine is a sync execution of actions (query/command)
 - [ ] Expand Views to be more dynamic
 - [ ] Create Animation Editor
   - [ ] Integrate animations, procedures, and jobs
   - [ ] Create integration between multiple processes
   - [ ] Allow for editing animations in one process and viewing it in another
 - [ ] Compile functions
+- [ ] Sort out namespaces
+  - [ ] For "source" values
+  - [ ] For "procedure" values
+  - [ ] For "state" values
+  - [ ] For "message" values
 
 - [ ] Build Authorization
 DONE
