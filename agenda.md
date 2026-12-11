@@ -1,9 +1,9 @@
-20261210
+20261211
 - [ ] Animation
   - [ ] Add tweens
 - [ ] Create components and entities
-  - [ ] Clean up buffer design
   - [ ] Design entity creation workflow
+    - [ ] workout /entity/property to create new component options
 - [ ] Create /person, /publication, /grant entities
   - [ ] Discover what it takes to map such a thing
 - [ ] Break down render query into more precise queries
@@ -13,6 +13,10 @@
   - [ ] Create "function" kind and point subscriptions to functions
     - [ ] Compile the subscriptions on load
   - [ ] Start loading with procedures
+20261210
+- [ ] Create components and entities
+  - [x] Clean up buffer design
+  - [x] Clean up enter / exit logic
 
 20261209
 - [x] Design /navigation state graph with regards to quer

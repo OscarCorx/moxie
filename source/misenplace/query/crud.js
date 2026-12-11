@@ -18,7 +18,7 @@ class CrudQuery {
     const field = m.accessComponent(navigation.current, "/primary", "current");
     const c = {
       source: face.schema,
-      [field.key]: card.entity,
+      [face.key]: card.entity,
     }
     m.setComponent(c);
     m.setContent(r, {
@@ -34,7 +34,7 @@ class CrudQuery {
     const field = m.accessComponent(navigation.current, "/primary", "current");
     const entity = m.ID();
 
-    const data = m.accessComponent(h.result, "/message/content", "message");
+    const data = m.accessComponent(r, "/message/content", "message");
     m.setComponent({
       source: "/present",
       label: `/${data.value}_${entity}`,

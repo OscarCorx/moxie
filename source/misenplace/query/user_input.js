@@ -102,11 +102,6 @@ class UserInputQuery {
     } else if (state.edit) {
       event = this.edit(m, h, r);
     }
-    m.setComponent({
-      source: "/message/content",
-      result: r,
-      value: h.value,
-    });
     return event;
 
   }
@@ -160,14 +155,17 @@ class UserInputQuery {
         // CrudQuery.updateComponent(m, state.selection);
       } else if (state.buffer && field.archetype) {
         event = "/event/user_input/create_entity";
-        // Create model method for setting a value to a result
+        m.setContent(r, {
+          source: "/user_input/data",
+          value: state.buffer,
+        });
         // Crud.createEntity(m, state.buffer);
       } else if (state.buffer) {
         event = "/event/user_input/enter_value";
         m.setContent(r, {
           source: "/user_input/data",
           value: state.buffer,
-        })
+        });
         // CrudQuery.updateComponent(m, state.buffer);
       }
       state.buffer = "";

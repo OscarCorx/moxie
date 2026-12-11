@@ -73,10 +73,10 @@ COMPONENTS.push(
           break;
         case "/event/user_input/exit":
           NavigationQuery.exitDeck(m, h, r);
-          NavigationQuery.setCards(m, h, r);
-          NavigationQuery.setFaces(m, h, r);
-          NavigationQuery.setSecondary(m, h, r);
-          NavigationQuery.setPrimary(m, h, r);
+          // NavigationQuery.setCards(m, h, r);
+          // NavigationQuery.setFaces(m, h, r);
+          // NavigationQuery.setSecondary(m, h, r);
+          // NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/return":
           NavigationQuery.incrementPrimary(m, true);

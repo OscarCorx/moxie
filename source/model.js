@@ -41,11 +41,12 @@ class Model {
   }
 
   /* MODEL */
-  accessComponent(entity, schema, key, index) {
+  accessComponent(entity, schema, key, end) {
     const e = this._entities[entity] || {};
     const property = `${schema}#${key}`;
     const componentIds = e[property] || [];
-    return this._components[componentIds[index || 0]];
+    const index = (end) ? componentIds.length - 1 : 0;
+    return this._components[componentIds[index]];
   }
 
   accessComponentIds(entity, schema, key) {
@@ -78,7 +79,7 @@ class Model {
       console.log("MISSING", c.source)
       return;
     }
-    this.setReference(c.source, "/schema/component", "schema", c.id);
+    this.setReference(c.source, c.source, "schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
       const f = this.getComponent(fieldId);
       if (!c[f.key]) continue;
@@ -166,7 +167,7 @@ class Model {
     return components[i];
   }
 
-  previousId(entity, schema, id) {
+  previousId(entity, schema, key, id) {
     const property = `${schema}#${key}`;
     const components = this._entities[entity][property] || [];
     let i = components.indexOf(id);
@@ -219,6 +220,7 @@ class Model {
         source: S.SCHEMA_FIELD,
         kind: "/entity",
         key: "parent",
+        field: "/field_parent"
       },
     };
   }

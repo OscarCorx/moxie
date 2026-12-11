@@ -11,18 +11,21 @@ COMPONENTS.push(
     parent: S.SCHEMA_FIELD,
     kind: "/string",
     key: "kind",
+    field: "/field_kind",
   },
   {
     source: S.SCHEMA_FIELD,
     parent: S.SCHEMA_FIELD,
     kind: "/string",
     key: "key",
+    field: "/field_key",
   },
   {
     source: S.SCHEMA_FIELD,
     parent: S.SCHEMA_FIELD,
     kind: "/entity",
     key: "field",
+    field: "/field_field",
   },
 );
 /* PRESENT */
@@ -65,6 +68,38 @@ COMPONENTS.push(
 );
 /* COMLPETE PRESENT */
 COMPONENTS.push(
+  {
+    source: S.PRESENT,
+    entity: "/field_parent",
+    name: "Parent 0",
+    label: "field_parent",
+    description: "The description for the presentation.",
+    icon: "[FP]",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/field_key",
+    name: "Key 1",
+    label: "field_key",
+    description: "The description for the presentation.",
+    icon: "[FK]",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/field_kind",
+    name: "Kind 2",
+    label: "field_kind",
+    description: "The description for the presentation.",
+    icon: "[FK]",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/field_field",
+    name: "Field 3",
+    label: "field_field",
+    description: "The description for the presentation.",
+    icon: "[FF]",
+  },
   {
     source: S.PRESENT,
     entity: S.SCHEMA_FIELD,
@@ -292,13 +327,13 @@ COMPONENTS.push(
     key: "parent",
     property: "/schema/field#parent",
   },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE_SCHEMA,
-    schema: "/schema/component",
-    key: "schema",
-    property: "/schema/component#schema",
-  },
+  // {
+  //   source: S.ARCHETYPE_PROPERTY,
+  //   archetype: E.ARCHETYPE_SCHEMA,
+  //   schema: "/schema/component",
+  //   key: "schema",
+  //   property: "/schema/component#schema",
+  // },
 );
 COMPONENTS.push(
   {

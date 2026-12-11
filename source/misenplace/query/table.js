@@ -4,7 +4,8 @@ class TableQuery {
   }
 
   static getWorkspace(m, h, result) {
-    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
+
     const archetypeEntity = m.accessComponent(state.current, "/card", "current");
     const entityPresent = m.accessComponent(archetypeEntity.entity, "/present", "entity") || {};
     const archetypePresent = m.accessComponent(archetypeEntity.archetype, "/present" ,"entity") || {};
