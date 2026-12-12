@@ -16,6 +16,7 @@ const S = {
   PRESENT_ENTITY: "/present#entity",
   SCHEMA_FIELD: "/schema/field",
   SCHEMA_FIELD_PARENT: "/schema/field#parent",
+  SCHEMA_FIELD_SCHEMA: "/schema/field#schema",
   ARCHETYPE_ENTITY: "/archetype/entity",
   ARCHETYPE_PROPERTY: "/archetype/property"
 };
@@ -55,6 +56,16 @@ class Model {
     return this._entities[entity][property] || [];
   }
 
+  accessComponentIdWindow(entity, schema, key, id, size) {
+    if (!this._entities[entity]) return [];
+    const property = `${schema}#${key}`;
+    const ids = this._entities[entity][property] || [];
+    const index = ids.indexOf(id);
+    if (index === -1) return ids.slice(0, size);
+    const page = Math.floor(index / size);
+    return ids.slice(page * size, size + page * size);
+  }
+
   getComponent(id) {
     return this._components[id];
   }
@@ -70,7 +81,6 @@ class Model {
     if (!c.id) c.id = this.ID();
     this._components[c.id] = c;
     const schema = this._entities[c.source];
-
     if (!schema) {
       // console.log("MISSING", c.source)
       return;
@@ -210,12 +220,13 @@ class Model {
     this._entities = {
       [S.SCHEMA_FIELD]: {
         [S.SCHEMA_FIELD_PARENT]: ["/origin"],
+        // [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
         "/entity/property#entity": [],
       },
     };
     this._components = {
       "/origin": {
-        id: this.ID(),
+        id: "/origin",
         parent: S.SCHEMA_FIELD,
         source: S.SCHEMA_FIELD,
         kind: "/entity",

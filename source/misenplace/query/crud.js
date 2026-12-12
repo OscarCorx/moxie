@@ -5,7 +5,7 @@ class CrudQuery {
 
   static updateComponent(m, h, r) {
     const data = m.accessComponent(r, "/message/content", "message");
-    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
     const component = m.accessComponent(navigation.current, "/secondary", "current");
     const field = m.accessComponent(navigation.current, "/primary", "current");
     component[field.key] = data.value;

@@ -15,7 +15,7 @@ class Application {
       const result = this.model.ID();
       this.model.setContent(result, {
         source: "/user_input/data",
-        value:"/archetype",
+        value:"/schema/field",
       });
       this.model.emit({
         id: this.model.ID(),
@@ -32,6 +32,23 @@ class Application {
   process(header) {
     const procedureRun = this.model.accessComponent(header.run, "/procedure/run", "run");
     // procedureRun.state should hold the current state of the run
+    // Each event should trigger a query
+    // Query should be a sequence of queries that build of the result to enhance the ECGraph
+    // Upon completion, the result should be dumped to the actial model and the result released / audited
+    // The end should be a singular event: if you want to cast multiple events, then come up with a name for them
+    // In this way, results become transactions
+    // Figure out how to do nested transactions / if we can avoid nesting
+    //  Also, compare to manual and auto-manual procedures
+    //
+    // A result should have the transactional data
+    // Data to update the data model with
+    // And data to be broadcast
+    // There should be a dump step with the event that dumps according to appropriate namespace
+    //  Make this coordinate with REST endpoint design
+    // A routine is composed of queries
+    //     routines are executed async
+    //     queries are executed synchronously
+    //
     const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription", "event");
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);

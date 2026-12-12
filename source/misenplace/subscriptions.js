@@ -143,6 +143,7 @@ COMPONENTS.push(
     message: "/message/user_input/key_up",
     routine: (m, h, r) => {
       CrudQuery.createComponent(m, h, r);
+      NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
       TableQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);

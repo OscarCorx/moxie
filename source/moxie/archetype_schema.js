@@ -10,15 +10,15 @@ COMPONENTS.push(
     source: S.SCHEMA_FIELD,
     parent: S.SCHEMA_FIELD,
     kind: "/string",
-    key: "kind",
-    field: "/field_kind",
+    key: "key",
+    field: "/field_key",
   },
   {
     source: S.SCHEMA_FIELD,
     parent: S.SCHEMA_FIELD,
     kind: "/string",
-    key: "key",
-    field: "/field_key",
+    key: "kind",
+    field: "/field_kind",
   },
   {
     source: S.SCHEMA_FIELD,
@@ -157,211 +157,6 @@ COMPONENTS.push(
     icon: "[PD]",
   },
 );
-/* ARCHETYPE - INITIAL */
-COMPONENTS.push(
-  {
-    source: S.PRESENT,
-    entity: E.ARCHETYPE,
-    name: "Initial Archetype",
-    label: "initial_archetype",
-    description: "The prime archetype.",
-    icon: "[A]",
-  },
-  {
-    source: S.SCHEMA_FIELD,
-    parent: S.ARCHETYPE_ENTITY,
-    kind: "/entity",
-    key: "entity",
-    field: "/archetype/entity#entity",
-    archetype: E.ARCHETYPE,
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/entity#entity",
-    name: "Archetype Entity: Entity",
-    label: "archetype_entity_entity",
-    description: "The entity of the association.",
-    icon: "[AE]"
-  },
-  {
-    source: S.SCHEMA_FIELD,
-    parent: S.ARCHETYPE_ENTITY,
-    kind: "/entity",
-    key: "archetype",
-    field: "/archetype/entity#archetype",
-  },
-  {
-    source: S.PRESENT,
-    entity: S.ARCHETYPE_ENTITY,
-    name: "Archetype Entity",
-    label: "archetype_entity",
-    description: "The component for the constituent entities of an archetype.",
-    icon: "[AE]",
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/entity#archetype",
-    name: "Archetype Entity: Archetype",
-    label: "archetype_entity_archetype",
-    description: "The archetype of the association.",
-    icon: "[AE]",
-  },
-  {
-    source: S.SCHEMA_FIELD,
-    parent: S.ARCHETYPE_PROPERTY,
-    kind: "/entity",
-    key: "archetype",
-    field: "/archetype/property#archetype",
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/property#archetype",
-    name: "Archetype Property: Archetype",
-    label: "archetype_property_archetype",
-    description: "The archetype of the association.",
-    icon: "[AP]",
-  },
-  {
-    source: S.SCHEMA_FIELD,
-    parent: S.ARCHETYPE_PROPERTY,
-    kind: "/entity",
-    key: "schema",
-    field: "/archetype/property#schema",
-  },
-  {
-    source: S.PRESENT,
-    entity: S.ARCHETYPE_PROPERTY,
-    name: "Archetype Property",
-    label: "archetype_property",
-    description: "The component for the constituent properties of an archetype.",
-    icon: "[AP]",
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/property#schema",
-    name: "Archetype Property: Schema",
-    label: "archetype_property_schema",
-    description: "The schema of the association.",
-    icon: "[AP]",
-  },
-  {
-    source: S.SCHEMA_FIELD,
-    parent: S.ARCHETYPE_PROPERTY,
-    kind: "/string",
-    key: "key",
-    field: "/archetype/property#key",
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/property#key",
-    name: "Archetype Property: Key",
-    label: "archetype_property_key",
-    description: "The key of the association.",
-    icon: "[AP]",
-  },
-  {
-    source: S.ARCHETYPE_ENTITY,
-    archetype: E.ARCHETYPE,
-    entity: E.ARCHETYPE,
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE,
-    schema: S.PRESENT,
-    key: "entity",
-    property: "/present#entity",
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE,
-    schema: S.ARCHETYPE_PROPERTY,
-    key: "archetype",
-    property: "/archetype/property#archetype",
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE,
-    schema: S.ARCHETYPE_ENTITY,
-    key: "archetype",
-    property: "/archetype/entity#archetype",
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE,
-    schema: S.ARCHETYPE_ENTITY,
-    key: "entity",
-    property: "/archetype/entity#entity",
-  },
-);
-/* ARCHETYPE - SCHEMA */
-COMPONENTS.push(
-  {
-    source: S.PRESENT,
-    entity: E.ARCHETYPE_SCHEMA,
-    name: "Archetype Schema",
-    label: "archetype_schema",
-    description: "The archetype for a schema entity.",
-    icon: "[AS]",
-  },
-  {
-    source: S.ARCHETYPE_ENTITY,
-    archetype: E.ARCHETYPE,
-    entity: E.ARCHETYPE_SCHEMA,
-  },
-  // {
-  //   source: S.ARCHETYPE_ENTITY,
-  //   archetype: E.ARCHETYPE,
-  //   entity: E.ARCHETYPE_SCHEMA,
-  // },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE_SCHEMA,
-    schema: S.PRESENT,
-    key: "entity",
-    property: "/present#entity",
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE_SCHEMA,
-    schema: S.SCHEMA_FIELD,
-    key: "parent",
-    property: "/schema/field#parent",
-  },
-  // {
-  //   source: S.ARCHETYPE_PROPERTY,
-  //   archetype: E.ARCHETYPE_SCHEMA,
-  //   schema: "/schema/component",
-  //   key: "schema",
-  //   property: "/schema/component#schema",
-  // },
-);
-COMPONENTS.push(
-  {
-    source: S.ARCHETYPE_ENTITY,
-    archetype: E.ARCHETYPE,
-    entity: "/archetype/field",
-  },
-  {
-    source: S.ARCHETYPE_ENTITY,
-    archetype: "/archetype/field",
-    entity: F.ENTITY,
-  },
-  {
-    source: S.ARCHETYPE_PROPERTY,
-    archetype: "/archetype/field",
-    schema: S.ARCHETYPE_ENTITY,
-    key: "entity",
-    property: "/archetype/entity#entity",
-  },
-  {
-    source: S.PRESENT,
-    entity: "/archetype/field",
-    name: "Archetype Field",
-    label: "archetype_field",
-    description: "The archetype for a field in a schema.",
-    icon: "[PS]",
-  },
-);
 /* PROCEDURE */
 COMPONENTS.push(
   {
@@ -458,27 +253,56 @@ COMPONENTS.push(
     description: "Configuration for an animation instance.  Connects to the procedural definition of an animation.",
     icon: "[PA]",
   },
-
-);
-COMPONENTS.push(
   {
-    source: S.ARCHETYPE_ENTITY,
+    source: S.SCHEMA_FIELD,
+    parent: "/entity/property",
+    kind: "/entity",
+    key: "entity",
+    field: "/entity/property/entity",
+  },
+  {
+    source: S.SCHEMA_FIELD,
+    parent: "/entity/property",
+    kind: "/string",
+    key: "property",
+    field: "/entity/property/property",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/entity/property/entity",
+    name: "Entity",
+    label: "entity_property",
+    description: "The entity linked to a property.",
+    icon: "[EP]",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/entity/property",
+    name: "Entity - Property",
+    label: "entity_property",
+    description: "The link between an entity and the properties.",
+    icon: "[EP]",
+  },
+  {
+    source: S.PRESENT,
+    entity: "/entity/property/property",
+    name: "Property",
+    label: "entity_property_property",
+    description: "The property linked to the entity.",
+    icon: "[EP]",
+  },
+  {
+    source: "/entity/property",
     entity: S.SCHEMA_FIELD,
-    archetype: E.ARCHETYPE_SCHEMA,
+    property: "/schema/field#parent",
+    schema: "/schema/field",
+    key: "parent"
   },
   {
-    source: S.ARCHETYPE_ENTITY,
-    entity: S.PRESENT,
-    archetype: E.ARCHETYPE_SCHEMA,
-  },
-  {
-    source: S.ARCHETYPE_ENTITY,
-    entity: S.ARCHETYPE_ENTITY,
-    archetype: E.ARCHETYPE_SCHEMA,
-  },
-  {
-    source: S.ARCHETYPE_ENTITY,
-    entity: S.ARCHETYPE_PROPERTY,
-    archetype: E.ARCHETYPE_SCHEMA,
+    source: "/entity/property",
+    entity: S.SCHEMA_FIELD,
+    property: "/entity/property#entity",
+    schema: "/entity/property",
+    key: "entity"
   },
 );

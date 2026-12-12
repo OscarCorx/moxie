@@ -16,15 +16,13 @@ class NavigationQuery {
 
   static setCards(m, h, r) {
     const data = m.accessComponent(h.result, "/message/content", "message") || {};
-    const archetypeEntity = m.accessComponent(data.value, "/archetype/entity", "entity");
-
+    const c = {
+      source: "/temp/card",
+      entity: data.value,
+    };
+    m.setComponent(c);
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
-    const cardIds = m.accessComponentIds(archetypeEntity.archetype, "/archetype/entity", "archetype");
-    m.resetReference(state.current, "/card/list", "current");
-    for (const cardId of cardIds) {
-      m.setReference(state.current, "/card/list", "current", cardId);
-    }
-    m.setReference(state.current, "/card", "current", archetypeEntity.id, true);
+    m.setReference(state.current, "/card", "current", c.id, true);
   }
 
   static setFaces(m, h, r) {
@@ -83,11 +81,11 @@ class NavigationQuery {
     const data = m.accessComponent(h.result, "/message/content", "message") || {};
 
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
-    const archetypeEntity = m.accessComponent(state.current, "/card", "current");
+    const card = m.accessComponent(state.current, "/card", "current");
     const component = m.accessComponent(state.current, "/secondary", "current");
     const field = m.accessComponent(state.current, "/primary", "current");
     if (field.kind !== "/entity") {
-      data.value = archetypeEntity.entity;
+      data.value = card.entity;
       return;
     }
     const c = {
@@ -106,14 +104,14 @@ class NavigationQuery {
     const stateIds = m.accessComponentIds(m.endpoint, "/navigation", "endpoint");
     let state = m.getComponent(stateIds[stateIds.length - 1]);
     if (stateIds < 2) {
-      const archetypeEntity = m.accessComponent(state.current, "/card", "current");
-      data.value = archetypeEntity.entity;
+      const card = m.accessComponent(state.current, "/card", "current");
+      data.value = card.entity;
       return;
     }
     m.removeReference(m.endpoint, "/navigation", "endpoint", state.id);
     state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
-    const archetypeEntity = m.accessComponent(state.current, "/card", "current");
-    data.value = archetypeEntity.entity;
+    const card = m.accessComponent(state.current, "/card", "current");
+    data.value = card.entity;
   }
 
   static incrementCard(m, forward) {

@@ -4,6 +4,8 @@
 - [ ] Create components and entities
   - [ ] Design entity creation workflow
     - [ ] workout /entity/property to create new component options
+    - [ ] Add scroll feature to table query
+    - [ ] Start loading with procedures remotely
 - [ ] Create /person, /publication, /grant entities
   - [ ] Discover what it takes to map such a thing
 - [ ] Break down render query into more precise queries
@@ -12,7 +14,6 @@
 - [ ] Use tool to design the Moxie components
   - [ ] Create "function" kind and point subscriptions to functions
     - [ ] Compile the subscriptions on load
-  - [ ] Start loading with procedures
 20261210
 - [ ] Create components and entities
   - [x] Clean up buffer design

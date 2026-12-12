@@ -15,7 +15,7 @@ class TableQuery {
     const component = m.accessComponent(state.current, "/secondary", "current");
     const field = m.accessComponent(state.current, "/primary", "current");
     const fieldPresent = m.accessComponent(field.field, "/present", "entity") || {};
-    const componentIds = m.accessComponentIds(archetypeEntity.entity, entityProperty.schema, entityProperty.key);
+    const componentIds = m.accessComponentIdWindow(archetypeEntity.entity, entityProperty.schema, entityProperty.key, component.id, 20);
     let fieldIds = m.accessComponentIds(entityProperty.schema, "/schema/field", "parent");
     if (fieldIds.length === 0) fieldIds = m.accessComponentIds(component.source, "/schema/field", "parent");
     const userInput = m.accessComponent(m.endpoint, "/user_input", "endpoint");
