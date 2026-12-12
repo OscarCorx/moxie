@@ -1,10 +1,9 @@
-20261211
+20261212
 - [ ] Animation
   - [ ] Add tweens
 - [ ] Create components and entities
   - [ ] Design entity creation workflow
     - [ ] workout /entity/property to create new component options
-    - [ ] Add scroll feature to table query
     - [ ] Start loading with procedures remotely
 - [ ] Create /person, /publication, /grant entities
   - [ ] Discover what it takes to map such a thing
@@ -14,6 +13,12 @@
 - [ ] Use tool to design the Moxie components
   - [ ] Create "function" kind and point subscriptions to functions
     - [ ] Compile the subscriptions on load
+- [ ] Create a query to compute missing /present
+  - [ ] Create a workflow to allow for quick processing
+  - [ ] Use modules to segregate /message from Moxie based entities
+20261211
+- [ ] Create components and entities
+  - [x] Add scroll feature to table query
 20261210
 - [ ] Create components and entities
   - [x] Clean up buffer design

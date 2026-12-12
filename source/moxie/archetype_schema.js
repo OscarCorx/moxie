@@ -71,7 +71,7 @@ COMPONENTS.push(
   {
     source: S.PRESENT,
     entity: "/field_parent",
-    name: "Parent 0",
+    name: "Parent",
     label: "field_parent",
     description: "The description for the presentation.",
     icon: "[FP]",
@@ -79,7 +79,7 @@ COMPONENTS.push(
   {
     source: S.PRESENT,
     entity: "/field_key",
-    name: "Key 1",
+    name: "Key",
     label: "field_key",
     description: "The description for the presentation.",
     icon: "[FK]",
@@ -87,7 +87,7 @@ COMPONENTS.push(
   {
     source: S.PRESENT,
     entity: "/field_kind",
-    name: "Kind 2",
+    name: "Kind",
     label: "field_kind",
     description: "The description for the presentation.",
     icon: "[FK]",
@@ -95,7 +95,7 @@ COMPONENTS.push(
   {
     source: S.PRESENT,
     entity: "/field_field",
-    name: "Field 3",
+    name: "Field",
     label: "field_field",
     description: "The description for the presentation.",
     icon: "[FF]",
@@ -301,8 +301,8 @@ COMPONENTS.push(
   {
     source: "/entity/property",
     entity: S.SCHEMA_FIELD,
-    property: "/entity/property#entity",
-    schema: "/entity/property",
-    key: "entity"
+    property: "/schema/field#parent",
+    schema: "/schema/field",
+    key: "schema"
   },
 );

@@ -168,21 +168,21 @@ class Model {
     this._entities[entity][property].splice(index);
   }
   /* INDEX */
-  nextId(entity, schema, key, id) {
+  nextId(entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
     const components = this._entities[entity][property] || [];
     let i = components.indexOf(id);
-    i++;
-    i %= components.length;
+    i += jump;
+    if (i >= components.length) i = 0;
     return components[i];
   }
 
-  previousId(entity, schema, key, id) {
+  previousId(entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
     const components = this._entities[entity][property] || [];
     let i = components.indexOf(id);
-    i = i + components.length - 1;
-    i %= components.length;
+    i = components.length + i - jump;
+    if (i >= components.length) i = 0;
     return components[i];
   }
 
@@ -220,7 +220,7 @@ class Model {
     this._entities = {
       [S.SCHEMA_FIELD]: {
         [S.SCHEMA_FIELD_PARENT]: ["/origin"],
-        // [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
+        [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
         "/entity/property#entity": [],
       },
     };

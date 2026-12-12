@@ -35,12 +35,10 @@ COMPONENTS.push(
           NavigationQuery.incrementPrimary(m, false);
           break;
         case "/event/user_input/forward":
-          NavigationQuery.incrementSecondary(m, true);
-          NavigationQuery.setPrimary(m, h, r);
+          NavigationQuery.incrementSecondary(m, h, true);
           break;
         case "/event/user_input/back":
-          NavigationQuery.incrementSecondary(m, false);
-          NavigationQuery.setPrimary(m, h, r);
+          NavigationQuery.incrementSecondary(m, h, false);
           break;
         case "/event/user_input/flip":
           NavigationQuery.incrementFace(m, true);

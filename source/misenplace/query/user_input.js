@@ -4,7 +4,7 @@ class UserInputQuery {
       const result = m.ID();
       m.setContent(result, {
         source: "/user_input/data",
-        value: e.key,
+        value: e.key.toLowerCase(),
       });
       m.emit({
         event: "/event/keyboard/down",
@@ -16,7 +16,7 @@ class UserInputQuery {
       m.emit({
         event: "/event/keyboard/up",
         run: m.createRun(),
-        value: e.key,
+        value: e.key.toLowerCase(),
       });
     });
     window.addEventListener("mousemove", (event) => {
@@ -126,6 +126,7 @@ class UserInputQuery {
         return modifier;
     }
     const event = m.accessComponent(m.endpoint, "/move_mapping", "endpoint")[data.value];
+    data.big = state.big;
     return event;
   }
 

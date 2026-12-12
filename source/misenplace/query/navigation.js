@@ -136,13 +136,16 @@ class NavigationQuery {
     m.setReference(state.current, "/face", "current", id, true);
   }
 
-  static incrementSecondary(m, forward) {
+  static incrementSecondary(m, h, forward) {
+    const data = m.accessComponent(h.result, "/message/content", "message") || {};
+    const jump = (data.big) ? 5 : 1;
+
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
     let id = m.accessComponent(state.current, "/secondary", "current").id;
     if (forward) {
-      id = m.nextId(state.current, "/secondary/list", "current", id);
+      id = m.nextId(state.current, "/secondary/list", "current", id, jump);
     } else {
-      id = m.previousId(state.current, "/secondary/list", "current", id);
+      id = m.previousId(state.current, "/secondary/list", "current", id, jump);
     }
     m.setReference(state.current, "/secondary", "current", id, true);
   }
