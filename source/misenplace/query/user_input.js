@@ -5,6 +5,7 @@ class UserInputQuery {
       m.setContent(result, {
         source: "/user_input/data",
         value: e.key.toLowerCase(),
+        raw: e.key,
       });
       m.emit({
         event: "/event/keyboard/down",
@@ -17,6 +18,7 @@ class UserInputQuery {
         event: "/event/keyboard/up",
         run: m.createRun(),
         value: e.key.toLowerCase(),
+        raw: e.key,
       });
     });
     window.addEventListener("mousemove", (event) => {
@@ -160,14 +162,12 @@ class UserInputQuery {
           source: "/user_input/data",
           value: state.buffer,
         });
-        // Crud.createEntity(m, state.buffer);
       } else if (state.buffer) {
         event = "/event/user_input/enter_value";
         m.setContent(r, {
           source: "/user_input/data",
           value: state.buffer,
         });
-        // CrudQuery.updateComponent(m, state.buffer);
       }
       state.buffer = "";
       state.selection = "";
@@ -175,13 +175,12 @@ class UserInputQuery {
       return event;
     }
     if (data.value.length === 1) {
-      state.buffer += data.value;
-      return "/event/user_input/keyboard_input";
+      state.buffer += data.raw;
     }
-    if (data.value === "Backspace") {
+    if (data.value === "backspace") {
       state.buffer = state.buffer.slice(0, -1);
-      return "/event/user_input/keyboard_input";
     }
+    return (field.kind === "/entity") ? "/event/user_input/select_update" : "/event/user_input/input_update";
   }
 
   static bind(m, v) {

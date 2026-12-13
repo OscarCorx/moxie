@@ -88,17 +88,18 @@ class TableQuery {
         label: "BUFFER",
         name: userInput.buffer,
       });
-      for (const archetypeEntityId of m.accessComponentIds(field.archetype, "/archetype/entity", "archetype")) {
-        const archetypeEntity = m.getComponent(archetypeEntityId);
-        const option = m.accessComponent(archetypeEntity.entity, "/present", "entity")
-        if (!option.label.includes(userInput.buffer)) continue;
-        if (!userInput.selection && userInput.buffer === option.label) userInput.selection = option.entity;
+      let count = 0;
+      for (const optionId of m.accessComponentIds(m.endpoint, "/selection/list", "endpoint")) {
+        if (count > 5) break;
+        count++;
+        const option = m.getComponent(optionId);
+        if (!option) continue;
         m.setContent(result, {
           element: option.id,
           source: "/entry",
           parent: "/buffer",
           name: option.name,
-          focus: userInput.selection === option.entity,
+          // focus: userInput.selection === option.entity,
         });
       }
     }

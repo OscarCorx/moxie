@@ -97,6 +97,13 @@ COMPONENTS.push(
           CrudQuery.updateComponent(m, h, r);
           NavigationQuery.incrementPrimary(m, h, r);
           break;
+        case "/event/user_input/input_update":
+          CrudQuery.inputUpdate(m, h, r);
+          break;
+        case "/event/user_input/select_update":
+        CrudQuery.searchSelect(m, h, r);
+          break;
+
       }
       TableQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);

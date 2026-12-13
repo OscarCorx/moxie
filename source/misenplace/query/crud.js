@@ -3,6 +3,22 @@ class CrudQuery {
 
   }
 
+  static searchSelect(m, h, r) {
+    const userInput = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+    const presentIds = m.accessComponentIds("/present", "/present", "schema");
+    m.resetReference(m.endpoint, "/selection/list", "endpoint");
+    for (const id of presentIds) {
+      const present = m.getComponent(id);
+      if (!present.label.includes(userInput.buffer)) continue;
+      m.setReference(m.endpoint, "/selection/list", "endpoint", id);
+    }
+    console.log(userInput.buffer, m.accessComponentIds(m.endpoint, "/selection/list", "endpoint"));
+  }
+
+  static inputUpdate(m, h, r) {
+    console.log("inputUpdate")
+  }
+
   static updateComponent(m, h, r) {
     const data = m.accessComponent(r, "/message/content", "message");
     const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
