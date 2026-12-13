@@ -92,7 +92,7 @@ COMPONENTS.push(
           break;
         case "/event/user_input/create_entity":
           CrudQuery.createEntity(m, h, r);
-          NavigationQuery.incrementPrimary(m, h, r);
+          break;
         case "/event/user_input/enter_value":
           CrudQuery.updateComponent(m, h, r);
           NavigationQuery.incrementPrimary(m, h, r);

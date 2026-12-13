@@ -133,8 +133,10 @@ class UserInputQuery {
   }
 
   static edit(m, h, r) {
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
-    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint", true);
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
+    const property = m.accessComponent(navigation.current, "/face", "current");
+    const component = m.accessComponent(navigation.current, "/secondary", "current");
     const field = m.accessComponent(navigation.current, "/primary", "current");
     const data = m.accessComponent(h.result, "/message/content", "message");
 
@@ -142,22 +144,23 @@ class UserInputQuery {
     let event = modifiers[data.value];
     if (event === "/event/user_input/bind") {
       state.bind = true;
-      state.buffer = "";
       return event;
     }
     if (event === "/event/user_input/mode") {
       state.move = true;
       state.edit = false;
+      m.resetReference(m.endpoint, "/selection/list", "endpoint");
       state.buffer = "";
       state.selection = "";
       return event;
     }
     if (event === "/event/user_input/return") {
-      if (state.selection) {
+      if (state.selection && field.kind === "/entity") {
         event = "/event/user_input/select_entity";
-        // CrudQuery.updateComponent(m, state.selection);
       } else if (state.buffer && field.kind === "/entity") {
         event = "/event/user_input/create_entity";
+        state.move = true;
+        state.edit = false;
         m.setContent(r, {
           source: "/user_input/data",
           value: state.buffer,

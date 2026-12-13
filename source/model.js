@@ -182,8 +182,8 @@ class Model {
     const property = `${schema}#${key}`;
     const components = this._entities[entity][property] || [];
     let i = components.indexOf(id);
-    i = components.length + i - jump;
-    if (i >= components.length) i = 0;
+    i = i - jump;
+    if (i<= 0) i = 0;
     return components[i];
   }
 

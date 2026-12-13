@@ -88,6 +88,10 @@ class NavigationQuery {
       data.value = card.entity;
       return;
     }
+    if (component[field.key] === card.entity) {
+      data.value = card.entity;
+      return;
+    }
     const c = {
       source: "/navigation",
       endpoint: m.endpoint,
