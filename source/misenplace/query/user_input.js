@@ -156,7 +156,7 @@ class UserInputQuery {
       if (state.selection) {
         event = "/event/user_input/select_entity";
         // CrudQuery.updateComponent(m, state.selection);
-      } else if (state.buffer && field.archetype) {
+      } else if (state.buffer && field.kind === "/entity") {
         event = "/event/user_input/create_entity";
         m.setContent(r, {
           source: "/user_input/data",
@@ -169,6 +169,7 @@ class UserInputQuery {
           value: state.buffer,
         });
       }
+      m.resetReference(m.endpoint, "/selection/list", "endpoint");
       state.buffer = "";
       state.selection = "";
 

@@ -133,6 +133,7 @@ class Model {
       this._entities[entity][property] = [];
       const c = {
         id: this.ID(),
+        entity,
         source: "/entity/property",
         property,
         schema,

@@ -28,7 +28,7 @@ class CrudQuery {
   }
 
   static createComponent(m, h, r) {
-    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
     const card = m.accessComponent(navigation.current, "/card", "current");
     const face = m.accessComponent(navigation.current, "/face", "current");
     const field = m.accessComponent(navigation.current, "/primary", "current");
@@ -44,8 +44,7 @@ class CrudQuery {
   }
 
   static createEntity(m, h, r) {
-    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint");
-    const archetypeEntity = m.accessComponent(navigation.current, "/card", "current");
+    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
     const component = m.accessComponent(navigation.current, "/secondary", "current");
     const field = m.accessComponent(navigation.current, "/primary", "current");
     const entity = m.ID();
@@ -55,13 +54,16 @@ class CrudQuery {
       source: "/present",
       label: `/${data.value}_${entity}`,
       name: `NEW: ${data.value}_${entity}`,
-      entity,
+      entity: entity,
     });
     m.setComponent({
-      source: "/archetype/entity",
-      entity,
-      archetype: archetypeEntity.archetype,
+      source: "/entity/property",
+      entity: entity,
+      property: "/entity/property#entity",
+      schema: "/entity/property",
+      key: "entity"
     });
     component[field.key] = entity;
+    m.setReference(entity, component.source, field.key, component.id);
   }
 }
