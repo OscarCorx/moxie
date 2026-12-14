@@ -71,7 +71,7 @@ class TableQuery {
       element: "/hud/h/entry_3",
       source: "/entry",
       parent: "/hud/h",
-      label: fieldPresent.label,
+      label: `[${entityProperty.id}]${fieldPresent.label}`,
       name: fieldPresent.name,
       icon: fieldPresent.icon,
       description: fieldPresent.description,
@@ -96,7 +96,7 @@ class TableQuery {
         if (!option) continue;
         m.setContent(result, {
           element: option.id,
-          source: "/entry",
+          source: "/render/select/button",
           parent: "/buffer",
           name: option.name,
           // focus: userInput.selection === option.entity,

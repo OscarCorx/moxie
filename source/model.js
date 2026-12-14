@@ -123,9 +123,16 @@ class Model {
   setReference(entity, schema, key, id, replace) {
     /* ENSURE ENTITY */
     if (!this._entities[entity]) {
-      this._entities[entity] = {
-        "/entity/property#entity": [],
+      const c = {
+        id: this.ID(),
+        source: "/entity/property",
+        entity: entity,
+        property: "/entity/property#entity",
+        schema: "/entity/property",
+        key: "entity"
       };
+      this._components[c.id] = c;
+      this._entities[entity] = { "/entity/property#entity": [c.id] };
     }
     /* ENSURE PROPERTY */
     const property = `${schema}#${key}`;
@@ -222,7 +229,7 @@ class Model {
       [S.SCHEMA_FIELD]: {
         [S.SCHEMA_FIELD_PARENT]: ["/origin"],
         [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
-        "/entity/property#entity": [],
+        "/entity/property#entity": ["/entity_property"],
       },
     };
     this._components = {
@@ -233,6 +240,14 @@ class Model {
         kind: "/entity",
         key: "parent",
         field: "/field_parent"
+      },
+      "/entity_property": {
+        id: "/entity_property",
+        source: "/entity/property",
+        entity: "/schema/field",
+        property: "/entity/property#entity",
+        schema: "/entity/property",
+        key: "entity",
       },
     };
   }

@@ -71,6 +71,9 @@ class RenderCommand {
   }
 
   static outline(model, c) {
+    const state = model.accessComponent(model.endpoint, "/style", "endpoint");
+    const space = model.getEntity(state.space);
+    const theme = model.getEntity(state.theme);
     switch (c.source) {
       case "/hud":
         this.outlineHud(model, c);
@@ -127,6 +130,9 @@ class RenderCommand {
   }
 
   static detail(model, c) {
+    const state = model.accessComponent(model.endpoint, "/style", "endpoint");
+    const space = model.getEntity(state.space);
+    const theme = model.getEntity(state.theme);
     switch (c.source) {
       case "/absolute":
         this.detailAbsolute(model, c);
@@ -163,6 +169,9 @@ class RenderCommand {
         break;
       case "/button":
         this.detailButton(model, c);
+        break;
+      case "/render/select/button":
+        this.renderSelectButton(space, theme, c);
         break;
       case "/link":
         this.detailLink(model, c);
@@ -507,6 +516,22 @@ class RenderCommand {
   static detailButton(m, c) {
 
   }
+
+  static renderSelectButton(space, theme, c) {
+    let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, style["field_inactive"]);
+    e = this.getElement(`${c.element}/label`, c.element);
+    e.textContent = c.label;
+    e = this.getElement(`${c.element}/name`, c.element);
+    e.textContent = c.name;
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e.textContent = c.icon;
+    e = this.getElement(`${c.element}/description`, c.element);
+    e.textContent = c.description;
+    if (c.action) {
+      e = this.getElement(`${c.element}/action`, c.element);
+      e.textContent = c.action_text;
+    }  }
 
   static outlineLink(m, c) {
     let e = this.getElement(c.element, c.parent);

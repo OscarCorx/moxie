@@ -1,12 +1,9 @@
-20261212
+TODO
 - [ ] Animation
   - [ ] Add tweens
 - [ ] Create components and entities
-  - [ ] Design entity creation workflow
-    - [ ] workout /entity/property to create new component options
-    - [ ] Start loading with procedures remotely
-- [ ] Create /person, /publication, /grant entities
-  - [ ] Discover what it takes to map such a thing
+  - [ ] Start loading with procedures remotely
+
 - [ ] Break down render query into more precise queries
   - [ ] Learn how to break those down
   - [ ] Seperate /outline and /detail
@@ -16,6 +13,17 @@
 - [ ] Create a query to compute missing /present
   - [ ] Create a workflow to allow for quick processing
   - [ ] Use modules to segregate /message from Moxie based entities
+- [ ] Create better UI for creating entities
+  - [ ] Iterate until it feels good
+  - [ ] Create /person, /publication, /grant entities
+    - [ ] Discover what it takes to map such a thing
+  - [ ] Add History to dump updates and put them back into the codebase by hand
+
+20261214
+
+20261212
+- [x] Design entity creation workflow
+  - [x] workout /entity/property to create new component options
 20261211
 - [ ] Create components and entities
   - [x] Add scroll feature to table query
