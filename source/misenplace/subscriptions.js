@@ -14,7 +14,7 @@ COMPONENTS.push(
       StyleQuery.compile(m, h, r);
       UserInputQuery.compile(m, h, r);
       RenderCommand.background(m, h, r);
-      TableQuery.getWorkspace(m, h, r);
+      DashboardQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
@@ -105,7 +105,7 @@ COMPONENTS.push(
           break;
 
       }
-      TableQuery.getWorkspace(m, h, r);
+      DashboardQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
@@ -119,7 +119,7 @@ COMPONENTS.push(
     routine: (m, h, r) => {
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
-      TableQuery.getWorkspace(m, h, r);
+      DashboardQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
@@ -134,7 +134,7 @@ COMPONENTS.push(
       const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
-          TableQuery.getWorkspace(m, h, r);
+          DashboardQuery.getWorkspace(m, h, r);
           RenderCommand.paint(m, h, r);
           return "/event/render/paint";
       }
@@ -150,7 +150,7 @@ COMPONENTS.push(
       CrudQuery.createComponent(m, h, r);
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
-      TableQuery.getWorkspace(m, h, r);
+      DashboardQuery.getWorkspace(m, h, r);
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },

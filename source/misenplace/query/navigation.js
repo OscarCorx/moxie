@@ -119,14 +119,14 @@ class NavigationQuery {
   }
 
   static incrementCard(m, forward) {
-    const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
-    let id = m.accessComponent(state.current, "/card", "current").id;
-    if (forward) {
-      id = m.nextId(state.current, "/card/list", "current", id);
-    } else {
-      id = m.previousId(state.current, "/card/list", "current", id);
-    }
-    m.setReference(state.current, "/card", "current", id, true);
+    // const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
+    // let id = m.accessComponent(state.current, "/card", "current").id;
+    // if (forward) {
+    //   id = m.nextId(state.current, "/card/list", "current", id);
+    // } else {
+    //   id = m.previousId(state.current, "/card/list", "current", id);
+    // }
+    // m.setReference(state.current, "/card", "current", id, true);
   }
 
   static incrementFace(m, forward) {

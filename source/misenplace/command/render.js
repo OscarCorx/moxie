@@ -57,10 +57,6 @@ class RenderCommand {
     Object.assign(e.style, style["background"]);
   }
 
-  static full(m, h, r) {
-    TableQuery.fullRender(m, h, r);
-  }
-
   static paint(m, h, r) {
     const contentIds = m.accessComponentIds(r, "/message/content", "message");
     for (const id of contentIds) {
@@ -88,7 +84,7 @@ class RenderCommand {
         this.outlineBoard(model, c);
         break;
       case "/board/tile":
-        this.outlineAbsolute(model, c);
+        this.outlineBoardTile(model, c);
         break;
       case "/table":
         this.outlineTable(model, c);
@@ -342,14 +338,29 @@ class RenderCommand {
 
   static outlineBoard(m, c) {
     let e = this.getElement(c.element, c.parent);
+
   }
 
   static detailBoard(m, c) {
     let e = this.getElement(c.element, c.parent);
+    e = this.getElement(c.header, c.element);
+    e = this.getElement(c.grid, c.element);
+    this.addStyle(e, {
+      display: "grid",
+      "grid-template-columns": "60px 60px 60px 60px 60px 60px",
+      "grid-template-rows": "60px 60px 60px 60px 60px 60px",
+    });
   }
 
   static outlineBoardTile(m, c) {
     let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, {
+      display: "grid",
+      "grid-row-start": "2",
+      "grid-row-end": "4",
+      "grid-column-start": "1",
+      "grid-column-end": "3",
+    });
   }
 
   static detailBoardTile(m, c) {
@@ -519,11 +530,11 @@ class RenderCommand {
 
   static renderSelectButton(space, theme, c) {
     let e = this.getElement(c.element, c.parent);
-    this.addStyle(e, style["field_inactive"]);
+    this.addStyle(e, theme["field_inactive"]);
     e = this.getElement(`${c.element}/label`, c.element);
     e.textContent = c.label;
     e = this.getElement(`${c.element}/name`, c.element);
-    e.textContent = c.name;
+    e.textContent = `NAME: ${c.name}`;
     e = this.getElement(`${c.element}/icon`, c.element);
     e.textContent = c.icon;
     e = this.getElement(`${c.element}/description`, c.element);

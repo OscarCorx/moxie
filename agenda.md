@@ -1,6 +1,8 @@
 TODO
 - [ ] Animation
   - [ ] Add tweens
+- [ ] Create queries for each face
+  - [ ] Can move away from /entity/property boiler plate by having the front card simple query the property
 - [ ] Create components and entities
   - [ ] Start loading with procedures remotely
 
@@ -20,6 +22,11 @@ TODO
   - [ ] Add History to dump updates and put them back into the codebase by hand
 
 20261214
+- [ ] Break down render query into more precise queries
+  - [ ] Learn how to break those down
+  - [ ] Seperate /outline and /detail
+  - [ ] Build out /form and /dashboard
+- [ ] Add History to dump updates and put them back into the codebase by hand
 
 20261212
 - [x] Design entity creation workflow

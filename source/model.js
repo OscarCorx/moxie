@@ -89,6 +89,12 @@ class Model {
       console.log("MISSING", c.source)
       return;
     }
+    if (schema["/schema/audit"]) {
+      if (!this._entities[c.id]) this._entities[c.id] = [];
+      const id = this.ID();
+      this._components({ sn: c.id }, c, { id: id });
+      this._entities[c.id].push(id);
+    }
     this.setReference(c.source, c.source, "schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
       const f = this.getComponent(fieldId);
