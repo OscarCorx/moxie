@@ -1,8 +1,13 @@
-const ASSETS = [];
-const COMPONENTS = [];
+const COMMON = [];
+const CORE = [];
+const PRIMARY_VIEW = [];
+const ALTERNATE_VIEW = [];
+
+
 const A = {
-  MOXIE: "/application/moxie",
-  MISENPLACE: "/application/misenplace",
+  CORE: "/application/core",
+  PRIMARY_VIEW: "/application/primary_view",
+  ALTERNATE_VIEW: "/application/alternate_view",
 };
 const E = {
   ARCHETYPE: "/archetype",
@@ -35,6 +40,15 @@ class Model {
   ID() { return this._currentId++; }
 
   emit(header) { document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header })); }
+
+  broadcast(endpoint, header) {
+    const detail = [header];
+    const ids = this.accessComponentIds(header.result, "/message/content", "message");
+    for (const id of ids) {
+      detail.push(this.getComponent(id));
+    }
+    document.dispatchEvent(new CustomEvent(endpoint, { detail }));
+  }
 
   setContent(result, c) {
     this.setComponent(c);
@@ -85,15 +99,12 @@ class Model {
       // console.log("MISSING", c.source)
       return;
     }
+    if (this._currentId > 50 && this._currentId < 60) {
+      // console.log("TESTING")
+    }
     if (!schema[S.SCHEMA_FIELD_PARENT]) {
       console.log("MISSING", c.source)
       return;
-    }
-    if (schema["/schema/audit"]) {
-      if (!this._entities[c.id]) this._entities[c.id] = [];
-      const id = this.ID();
-      this._components({ sn: c.id }, c, { id: id });
-      this._entities[c.id].push(id);
     }
     this.setReference(c.source, c.source, "schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
@@ -225,11 +236,13 @@ class Model {
     this.setComponent(a);
   }
 
-  constructor(endpoint) {
+  constructor(endpoint, channel) {
+    console.trace()
     /* Set Endpoint For Emit */
     this.endpoint = endpoint;
+    this.channel = channel;
     /* COMPUTE CURRENT WITH TIMESTAMP */
-    this._currentId = 0;
+    this._currentId = (endpoint === "/endpoint/primary_view") ? 1000000 : 0;
     /* CREATE _components and _entities */
     this._entities = {
       [S.SCHEMA_FIELD]: {

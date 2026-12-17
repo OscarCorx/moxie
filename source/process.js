@@ -2,7 +2,18 @@ class Application {
   start() {
     document.addEventListener(this.model.endpoint, (event) => {
       setTimeout(() => {
-        this.process(event.detail);
+        this.process(this.model.endpoint, event.detail);
+      }, event.detail.timeout || 0);
+    });
+    document.addEventListener(this.model.channel, (event) => {
+      setTimeout(() => {
+        console.log("CHANNEL", this.model.channel, event.detail);
+        const header = event.detail[0];
+        for (const c of event.detail.splice(1)) {
+          this.model.setContent(header.result, c);
+        }
+        header.run = this.model.createRun();
+        this.process(this.model.channel, header);
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
@@ -29,7 +40,7 @@ class Application {
     requestAnimationFrame(() => { this.animate(); });
   }
 
-  process(header) {
+  process(endpoint, header) {
     const procedureRun = this.model.accessComponent(header.run, "/procedure/run", "run");
     // procedureRun.state should hold the current state of the run
     // Each event should trigger a query
@@ -50,12 +61,15 @@ class Application {
     //     queries are executed synchronously
     //
     const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription", "event");
+    if (header.event === "/event/render/query") {
+      console.log("HERE WE GO")
+    }
     for (const subscriptionId of subscriptionIds) {
       const subscription = this.model.getComponent(subscriptionId);
       if (subscription.procedure !== procedureRun.procedure) continue;
 
       const result = this.model.ID();
-      console.log("MESSAGE", subscription.message);
+      console.log("MESSAGE", endpoint, subscription.message);
       const event = subscription.routine(this.model, header, result);
       if (!event) continue;
       console.log("EVENT", event);
@@ -97,9 +111,20 @@ class Application {
     this.model = new Model(endpoint, channel);
   }
 }
-const MISENPLACE = new Application(A.MISENPLACE);
-const MOXIE = new Application(A.MOXIE);
 
-COMPONENTS.forEach((i) => { MISENPLACE.model.setComponent(i); });
-ASSETS.forEach((i) => { MISENPLACE.model.setComponent(i); });
-MISENPLACE.start();
+function starting() {
+  const core = new Application("/endpoint/core", "/channel/core", 1);
+  const primaryView = new Application("/endpoint/primary_view", "/channel/primary_view", 1000000);
+  const secondaryView = new Application("/endpoint/alternate_view", "/channel/alternate_view", 1);
+  const again = new Application("/endpoint/a", "/channel/b", "c");
+
+  COMMON.forEach((i) => {
+    core.model.setComponent({...i});
+    primaryView.model.setComponent({...i});
+    // secondaryView.model.setComponent(i);
+  });
+  CORE.forEach((i) => { core.model.setComponent(i); });
+  PRIMARY_VIEW.forEach((i) => { primaryView.model.setComponent(i); });
+  core.start();
+  primaryView.start();
+}

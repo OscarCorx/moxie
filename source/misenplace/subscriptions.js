@@ -1,4 +1,4 @@
-COMPONENTS.push(
+CORE.push(
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
@@ -7,16 +7,20 @@ COMPONENTS.push(
     message: "/message/initial/build",
     routine: (m, h, r) => {
       NavigationQuery.build(m, h, r);
-      StyleQuery.build(m, h, r);
       UserInputQuery.build(m, h, r);
       UserInputQuery.addEventListeners(m, h, r);
       RenderCommand.build(m, h, r);
-      StyleQuery.compile(m, h, r);
       UserInputQuery.compile(m, h, r);
-      RenderCommand.background(m, h, r);
       DashboardQuery.getWorkspace(m, h, r);
-      RenderCommand.paint(m, h, r);
-      return "/event/render/paint";
+      const header = {
+        id: m.ID(),
+        timestamp: Date.now(),
+        source: "/message/header",
+        event: "/event/render/query",
+        result: r,
+      };
+      m.broadcast("/channel/primary_view", header);
+      return "/event/render/query";
     },
   },
   {
@@ -106,7 +110,6 @@ COMPONENTS.push(
 
       }
       DashboardQuery.getWorkspace(m, h, r);
-      RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -120,7 +123,6 @@ COMPONENTS.push(
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
       DashboardQuery.getWorkspace(m, h, r);
-      RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -135,7 +137,6 @@ COMPONENTS.push(
       switch (event) {
         case "/event/user_input/unbind":
           DashboardQuery.getWorkspace(m, h, r);
-          RenderCommand.paint(m, h, r);
           return "/event/render/paint";
       }
     },
@@ -151,6 +152,30 @@ COMPONENTS.push(
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
       DashboardQuery.getWorkspace(m, h, r);
+      return "/event/render/paint";
+    },
+  },
+);
+PRIMARY_VIEW.push(
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/initial/load",
+    message: "/message/initial/build",
+    routine: (m, h, r) => {
+      StyleQuery.build(m, h, r);
+      StyleQuery.compile(m, h, r);
+      return "/event/style/build";
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
+    event: "/event/render/query",
+    message: "/message/render/pain",
+    routine: (m, h, r) => {
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },

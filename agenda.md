@@ -1,4 +1,18 @@
 TODO
+
+- [ ] Transactions
+  - [ ] Use transaction tx to govern what data is returned
+  - [ ] Each transaction should have a history, current, and original
+    - [ ] Can walk forward / back in history
+    - [ ] Can restore to original
+  - [ ] Transaction granularity should govern snapshots and persistence
+    - [ ] For misenplace
+      - [ ] buffer_tx for user_inputs turning into actual updates
+      - [ ] card_tx for collecting updates around a card (entity)
+        - [ ] Navigation is restricted around the card_tx
+      - [ ] change_tx are changes to the current workspace
+        - [ ] Can collect change_tx as an entity pointing to all the card_tx changes
+    - [ ] Transactions can become memory arenas for management purposes
 - [ ] Animation
   - [ ] Add tweens
 - [ ] Create queries for each face
@@ -21,6 +35,18 @@ TODO
     - [ ] Discover what it takes to map such a thing
   - [ ] Add History to dump updates and put them back into the codebase by hand
 
+20261217
+- [ ] Rename application
+  - [ ] Application can have multiple processes
+- [ ] Create a common process to load the components and send them to the other applications
+  - [ ] Use transactions to handle this
+
+20261216
+- [ ] Create remote data transfer
+  - [ ] Get render in its own application
+20261215
+- [x] Start designing things
+  - [x] Create markdown with the design
 20261214
 - [ ] Break down render query into more precise queries
   - [ ] Learn how to break those down

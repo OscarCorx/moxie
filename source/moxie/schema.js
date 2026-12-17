@@ -1,5 +1,5 @@
 /* SCHEMA */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/schema/field",
     source: "/schema/field",
@@ -38,7 +38,7 @@ COMPONENTS.push(
   },
 );
 /* DISPLAY */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/present",
     source: "/schema/field",
@@ -99,12 +99,8 @@ COMPONENTS.push(
     description: "This is a relation between archetypes and entities",
   },
 );
-/* ARCHETYPE */
-COMPONENTS.push(
-
-);
 /* PROCEDURE SUBSCRIPTION */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/procedure/run",
     source: "/schema/field",
@@ -119,7 +115,7 @@ COMPONENTS.push(
   },
 );
 /* PROCEDURE RUN */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/procedure/subscription",
     source: "/schema/field",
@@ -140,7 +136,7 @@ COMPONENTS.push(
   },
 );
 /* MESSAGE HEADER */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/message/header",
     source: "/schema/field",
@@ -155,7 +151,7 @@ COMPONENTS.push(
   },
 );
 /* ANIMATION */
-COMPONENTS.push(
+COMMON.push(
   {
     parent: "/animation",
     source: "/schema/field",

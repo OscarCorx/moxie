@@ -1,4 +1,4 @@
-COMPONENTS.push(
+CORE.push(
   {
     parent: "/user_input/binding",
     source: "/schema/field",
@@ -120,7 +120,9 @@ COMPONENTS.push(
     source: "/schema/field",
     kind: "/entity",
     key: "style",
-  },
+  }
+);
+PRIMARY_VIEW.push(
   {
     parent: "/display/space",
     source: "/schema/field",
