@@ -6,7 +6,7 @@ class StyleQuery {
       space: "/layout/0",
       display: "/display/0",
     };
-    m.setComponent(c);
+    m.compose(c);
     m.setReference(m.endpoint, "/style", "endpoint", c.id);
   }
 

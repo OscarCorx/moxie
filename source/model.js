@@ -51,7 +51,7 @@ class Model {
   }
 
   setContent(result, c) {
-    this.setComponent(c);
+    this.compose(c);
     this.setReference(result, "/message/content", "message", c.id);
   }
 
@@ -91,7 +91,7 @@ class Model {
     return this._entities[id];
   }
 
-  setComponent(c) {
+  compose(c) {
     if (!c.id) c.id = this.ID();
     this._components[c.id] = c;
     const schema = this._entities[c.source];
@@ -217,12 +217,12 @@ class Model {
       procedure: "/user_interface",
       run: this.ID(),
     };
-    this.setComponent(c);
+    this.compose(c);
     return c.run;
   }
 
   startAnimation(procedure, options) {
-    this.setComponent({
+    this.compose({
       ...options,
       source: "/animation",
       entity: "/animate",
@@ -233,7 +233,7 @@ class Model {
   stopAnimation(a) {
     this.deleteComponent(a);
     a.entity = "/complete_animation";
-    this.setComponent(a);
+    this.compose(a);
   }
 
   constructor(endpoint, channel) {

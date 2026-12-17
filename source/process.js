@@ -1,35 +1,35 @@
-class Application {
+class Process extends Ledger {
   start() {
-    document.addEventListener(this.model.endpoint, (event) => {
+    document.addEventListener(this.endpoint, (event) => {
       setTimeout(() => {
-        this.process(this.model.endpoint, event.detail);
+        this.process(this.endpoint, event.detail);
       }, event.detail.timeout || 0);
     });
-    document.addEventListener(this.model.channel, (event) => {
+    document.addEventListener(this.channel, (event) => {
       setTimeout(() => {
-        console.log("CHANNEL", this.model.channel, event.detail);
+        console.log("CHANNEL", this.channel, event.detail);
         const header = event.detail[0];
         for (const c of event.detail.splice(1)) {
-          this.model.setContent(header.result, c);
+          this.setContent(header.result, c);
         }
-        header.run = this.model.createRun();
-        this.process(this.model.channel, header);
+        header.run = this.createRun();
+        this.process(this.channel, header);
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
       const run = "/initial_load";
-      this.model.setComponent({
+      this.compose({
         source: "/procedure/run",
         procedure: "/user_interface",
         run,
       });
-      const result = this.model.ID();
-      this.model.setContent(result, {
+      const result = this.ID();
+      this.setContent(result, {
         source: "/user_input/data",
         value:"/schema/field",
       });
-      this.model.emit({
-        id: this.model.ID(),
+      this.emit({
+        id: this.ID(),
         timestamp: Date.now(),
         source: "/message/header",
         event: "/event/initial/load",
@@ -41,7 +41,7 @@ class Application {
   }
 
   process(endpoint, header) {
-    const procedureRun = this.model.accessComponent(header.run, "/procedure/run", "run");
+    const procedureRun = this.accessComponent(header.run, "/procedure/run", "run");
     // procedureRun.state should hold the current state of the run
     // Each event should trigger a query
     // Query should be a sequence of queries that build of the result to enhance the ECGraph
@@ -60,44 +60,44 @@ class Application {
     //     routines are executed async
     //     queries are executed synchronously
     //
-    const subscriptionIds = this.model.accessComponentIds(header.event, "/procedure/subscription", "event");
+    const subscriptionIds = this.accessComponentIds(header.event, "/procedure/subscription", "event");
     if (header.event === "/event/render/query") {
       console.log("HERE WE GO")
     }
     for (const subscriptionId of subscriptionIds) {
-      const subscription = this.model.getComponent(subscriptionId);
+      const subscription = this.getComponent(subscriptionId);
       if (subscription.procedure !== procedureRun.procedure) continue;
 
-      const result = this.model.ID();
+      const result = this.ID();
       console.log("MESSAGE", endpoint, subscription.message);
-      const event = subscription.routine(this.model, header, result);
+      const event = subscription.routine(this, header, result);
       if (!event) continue;
       console.log("EVENT", event);
       const h = {
-        id: this.model.ID(),
+        id: this.ID(),
         timestamp: Date.now(),
         source: "/message/header",
         run: subscription.run || header.run,
         event,
         result,
       };
-      this.model.emit(h);
+      this.emit(h);
     }
   }
 
   animate() {
     const events = {};
     const timestamp = Date.now();
-    for (const id of this.model.accessComponentIds("/animate", "/animation", "entity")) {
-      const c = this.model.getComponent(id);
-      const a = this.model.accessComponent(c.procedure, "/procedure/animation", "procedure");
+    for (const id of this.accessComponentIds("/animate", "/animation", "entity")) {
+      const c = this.getComponent(id);
+      const a = this.accessComponent(c.procedure, "/procedure/animation", "procedure");
       if (!a.routine) return;
-      const event = a.routine(this.model, c, timestamp);
+      const event = a.routine(this, c, timestamp);
       if (event) events[event] = c.run;
-      if (c.complete) this.model.stopAnimation(c);
+      if (c.complete) this.stopAnimation(c);
     }
     for (const event of Object.keys(events)) {
-      this.model.emit({
+      this.emit({
         source: "/message/header",
         event: event,
         run: events[event],
@@ -107,24 +107,21 @@ class Application {
     requestAnimationFrame(() => { this.animate(); });
   }
 
-  constructor(endpoint, channel) {
-    this.model = new Model(endpoint, channel);
+  constructor(endpoint, channel, start) {
+    super(endpoint, channel, start);
   }
 }
 
-function starting() {
-  const core = new Application("/endpoint/core", "/channel/core", 1);
-  const primaryView = new Application("/endpoint/primary_view", "/channel/primary_view", 1000000);
-  const secondaryView = new Application("/endpoint/alternate_view", "/channel/alternate_view", 1);
-  const again = new Application("/endpoint/a", "/channel/b", "c");
+const core = new Process("/endpoint/core", "/channel/core");
+const primaryView = new Process("/endpoint/primary_view", "/channel/primary_view", 1);
+const secondaryView = new Process("/endpoint/alternate_view", "/channel/alternate_view", 2);
 
-  COMMON.forEach((i) => {
-    core.model.setComponent({...i});
-    primaryView.model.setComponent({...i});
-    // secondaryView.model.setComponent(i);
-  });
-  CORE.forEach((i) => { core.model.setComponent(i); });
-  PRIMARY_VIEW.forEach((i) => { primaryView.model.setComponent(i); });
-  core.start();
-  primaryView.start();
-}
+COMMON.forEach((i) => {
+  core.compose({...i});
+  primaryView.compose({...i});
+  // secondaryView.compose(i);
+});
+CORE.forEach((i) => { core.compose(i); });
+PRIMARY_VIEW.forEach((i) => { primaryView.compose(i); });
+core.start();
+primaryView.start();

@@ -53,7 +53,7 @@ class UserInputQuery {
       big: false,
       buffer: "",
     };
-    m.setComponent(c);
+    m.compose(c);
     m.setReference(m.endpoint, "/user_input", "endpoint", c.id);
   }
 
@@ -83,13 +83,13 @@ class UserInputQuery {
         d[binding.key] = binding.action;
       }
     }
-    m.setComponent(a);
+    m.compose(a);
     m.setReference(m.endpoint, "/action_mapping", "endpoint", a.id);
-    m.setComponent(b);
+    m.compose(b);
     m.setReference(m.endpoint, "/bind_mapping", "endpoint", b.id);
-    m.setComponent(c);
+    m.compose(c);
     m.setReference(m.endpoint, "/move_mapping", "endpoint", c.id);
-    m.setComponent(d);
+    m.compose(d);
     m.setReference(m.endpoint, "/modifier_mapping", "endpoint", d.id);
   }
 

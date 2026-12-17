@@ -5,7 +5,7 @@ class NavigationQuery {
       endpoint: m.endpoint,
       current: m.ID(),
     };
-    m.setComponent(c);
+    m.compose(c);
     m.setReference(m.endpoint, "/navigation", "endpoint", c.id, true);
 
     this.setCards(m, h, r);
@@ -20,7 +20,7 @@ class NavigationQuery {
       source: "/temp/card",
       entity: data.value,
     };
-    m.setComponent(c);
+    m.compose(c);
     const state = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
     m.setReference(state.current, "/card", "current", c.id, true);
   }
@@ -97,7 +97,7 @@ class NavigationQuery {
       endpoint: m.endpoint,
       current: m.ID(),
     };
-    m.setComponent(c);
+    m.compose(c);
     m.setReference(m.endpoint, "/navigation", "endpoint", c.id);
     data.value = component[field.key];
   }

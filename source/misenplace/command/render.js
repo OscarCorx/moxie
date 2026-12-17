@@ -15,7 +15,7 @@ class RenderCommand {
   }
 
   static build(m, h) {
-    m.setComponent({
+    m.compose({
       id: "/absolute/workspace",
       source: "/view/absolute",
       handle: false,
@@ -25,7 +25,7 @@ class RenderCommand {
       height: 99,
       width: 99,
     });
-    m.setComponent({
+    m.compose({
       id: "/absolute/primary",
       source: "/view/absolute",
       handle: true,
@@ -33,7 +33,7 @@ class RenderCommand {
       x: 100,
       y: 100,
     });
-    m.setComponent({
+    m.compose({
       id: "/absolute/secondary",
       source: "/view/absolute",
       handle: true,
@@ -318,7 +318,7 @@ class RenderCommand {
           procedure: "/user_interace",
           run: m.element(),
         };
-        m.setComponent(p);
+        m.compose(p);
         m.emit({
           event: "/event/mouse/down",
           run: m.createRun(),
@@ -586,7 +586,7 @@ class RenderCommand {
         procedure: "/user_interace",
         run: m.element(),
       };
-      m.setComponent(p);
+      m.compose(p);
       m.emit({
         event: c.action,
         run: m.createRun(),

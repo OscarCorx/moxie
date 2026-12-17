@@ -1,10 +1,7 @@
-class Ledger {
+class Ledger  extends Model{
   //ININE ALL this. METHOD REFERENCES
-  id() { return this._currentId++; }
 
-  emit(header) { document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header })); }
-
-  access(transaction, entity, schema, key) {
+  accessChange(transaction, entity, schema, key) {
     const e = this._entities[entity] || {};
     let ids = e[`${transaction}${schema}#${key}`];
     if (ids) {
@@ -17,7 +14,7 @@ class Ledger {
     return this._components[id];
   }
 
-  accessEnd(transaction, entity, schema, key) {
+  accessChangeEnd(transaction, entity, schema, key) {
     const e = this._entities[entity] || {};
     let ids = e[`${transaction}${schema}#${key}`];
     if (ids) {
@@ -30,7 +27,7 @@ class Ledger {
     return this._components[id];
   }
 
-  accessIds(transaction, entity, schema, key) {
+  accessChangeIds(transaction, entity, schema, key) {
     const e = this._entities[entity];
     if (!e) return [];
     const transactionIds = this._entities[`${transaction}${schema}#${key}`][property] || [];
@@ -39,7 +36,7 @@ class Ledger {
     return ids;
   }
 
-  accessIdWindow(transaction, entity, schema, key, id, size) {
+  accessChangeIdWindow(transaction, entity, schema, key, id, size) {
     const e = this._entities[entity];
     if (!e) return [];
     const transactionIds = this._entities[`${transaction}${schema}#${key}`][property] || [];
@@ -51,7 +48,7 @@ class Ledger {
     return ids.slice(page * size, size + page * size);
   }
 
-  incrementAccess(transaction, entity, schema, key, id, jump = 1) {
+  incrementChange(transaction, entity, schema, key, id, jump = 1) {
     const e = this._entities[entity];
     if (!e) return [];
     const transactionIds = this._entities[`${transaction}${schema}#${key}`][property] || [];
@@ -63,7 +60,7 @@ class Ledger {
     return ids[i];
   }
 
-  decrementAccess(transaction, entity, schema, key, id, jump = 1) {
+  decrementChange(transaction, entity, schema, key, id, jump = 1) {
     const e = this._entities[entity];
     if (!e) return [];
     const transactionIds = this._entities[`${transaction}${schema}#${key}`][property] || [];
@@ -75,11 +72,11 @@ class Ledger {
     return ids[i];
   }
 
-  getComponent(transaction, id) {
+  getChange(transaction, id) {
     return this._components[`${transaction}#${id}`] || this._components[`${this.endpoint}#${id}`];
   }
 
-  changeComponent(transaction, change) {
+  change(transaction, change) {
     const schema = this._entities[change.source];
     if (!change.transaction) {
       console.log("MISSING TRANSACTION", change);
@@ -112,7 +109,7 @@ class Ledger {
     return c;
   }
 
-  setReference(transaction, entity, schema, key, id, replace) {
+  setChange(transaction, entity, schema, key, id, replace) {
     /* ENSURE ENTITY */
     if (!this._entities[entity]) {
       const c = {
@@ -149,7 +146,7 @@ class Ledger {
     this._entities[entity][property].push(id);
   }
 
-  resetReference(transaction, entity, schema, key) {
+  resetChange(transaction, entity, schema, key) {
     const property = `${schema}#${key}`;
     if (!this._entities[entity]) {
       this._entities[entity] = {
@@ -182,36 +179,7 @@ class Ledger {
 
   audit(id) { }
 
-  constructor(endpoint) {
-    /* Set Endpoint For Emit */
-    this.endpoint = endpoint;
-    /* COMPUTE CURRENT WITH TIMESTAMP */
-    this._currentId = 0;
-    /* CREATE _components and _entities */
-    this._entities = {
-      "/schema/field": {
-        ["/schema/field#parent"]: ["/origin"],
-        ["/schema/field#schema"]: ["/origin"],
-        "/entity/property#entity": ["/entity_property"],
-      },
-    };
-    this._components = {
-      "/origin": {
-        id: "/origin",
-        parent: "/schema/field",
-        source: "/schema/field",
-        kind: "/entity",
-        key: "parent",
-        field: "/field_parent"
-      },
-      "/entity_property": {
-        id: "/entity_property",
-        source: "/entity/property",
-        entity: "/schema/field",
-        property: "/entity/property#entity",
-        schema: "/entity/property",
-        key: "entity",
-      },
-    };
+  constructor(endpoint, channel, start) {
+    super(endpoint, channel, start);
   }
 }
