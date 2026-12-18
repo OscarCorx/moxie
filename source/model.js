@@ -236,13 +236,12 @@ class Model {
     this.compose(a);
   }
 
-  constructor(endpoint, channel) {
-    console.trace()
+  constructor(endpoint, channel, start = 0) {
     /* Set Endpoint For Emit */
     this.endpoint = endpoint;
     this.channel = channel;
     /* COMPUTE CURRENT WITH TIMESTAMP */
-    this._currentId = (endpoint === "/endpoint/primary_view") ? 1000000 : 0;
+    this._currentId = start * 1000000;
     /* CREATE _components and _entities */
     this._entities = {
       [S.SCHEMA_FIELD]: {

@@ -73,7 +73,7 @@ TODO
 
 20261207
 - [ ] Create existing schema using tool
-  - [x] Convert routines to only return a single event
+  - [x] Convert methods to only return a single event
   - [x] Develop enter / exit nagivation
   - [x] Create system for sending data to different processes
   - [x] Create seperate process
@@ -107,7 +107,7 @@ TODO
   - [ ] Add Form / Dashboard for default view
 - [ ] Add index feature to archetype
 - [ ] Things to add
-  - [ ] Automatically add updates to the routine message
+  - [ ] Automatically add updates to the method message
     - [ ] Include a component to say the message is now an event
     - [ ] Used for tests
   - [ ] Add model defaults
@@ -116,7 +116,7 @@ TODO
     - [ ] Move /schema/field to an entity
     - [ ] Create all /schema and /schema/field values
   - [ ] Add /state to procedure for readability
-    - [ ] Each routine is a sync execution of actions (query/command)
+    - [ ] Each method is a sync execution of actions (query/command)
 - [ ] Expand Views to be more dynamic
 - [ ] Create Animation Editor
   - [ ] Integrate animations, procedures, and jobs

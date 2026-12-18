@@ -167,9 +167,11 @@ class Ledger  extends Model{
     this._entities[entity][property].splice(index);
   }
 
+  transact() { }
+
   revert(transaction) { }
 
-  resolve(transaction) {}
+  resolve(transaction) { }
 
   undo(transaction, jump) { }
 
@@ -178,6 +180,8 @@ class Ledger  extends Model{
   rollforward(transaction, jump) { }
 
   audit(id) { }
+
+  push(id) { }
 
   constructor(endpoint, channel, start) {
     super(endpoint, channel, start);

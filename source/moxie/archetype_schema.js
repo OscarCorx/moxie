@@ -196,7 +196,7 @@ COMMON.push(
     entity: "/procedure/subscription",
     name: "Procedure Subscription",
     label: "procedure_subscription",
-    description: "What routine to run in reaction to an event.",
+    description: "What method to run in reaction to an event.",
     icon: "[PS]",
   },
   {

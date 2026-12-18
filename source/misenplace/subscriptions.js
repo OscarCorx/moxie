@@ -5,7 +5,7 @@ CORE.push(
     system: "/user_input",
     event: "/event/initial/load",
     message: "/message/initial/build",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       NavigationQuery.build(m, h, r);
       UserInputQuery.build(m, h, r);
       UserInputQuery.addEventListeners(m, h, r);
@@ -29,7 +29,7 @@ CORE.push(
     system: "/user_input",
     event: "/event/keyboard/down",
     message: "/message/user_input/key_down",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       const event = UserInputQuery.keyDown(m, h, r);
       switch (event) {
         case "/event/user_input/next":
@@ -119,7 +119,7 @@ CORE.push(
     system: "/navigation",
     event: "/event/view/entry_select",
     message: "/message/user_input/click_entry",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
       DashboardQuery.getWorkspace(m, h, r);
@@ -132,7 +132,7 @@ CORE.push(
     system: "/user_input",
     event: "/event/keyboard/up",
     message: "/message/user_input/key_up",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
@@ -147,7 +147,7 @@ CORE.push(
     system: "/user_input",
     event: "/event/user_input/create_component",
     message: "/message/user_input/key_up",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       CrudQuery.createComponent(m, h, r);
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
@@ -163,7 +163,7 @@ PRIMARY_VIEW.push(
     system: "/user_input",
     event: "/event/initial/load",
     message: "/message/initial/build",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       StyleQuery.build(m, h, r);
       StyleQuery.compile(m, h, r);
       return "/event/style/build";
@@ -175,7 +175,7 @@ PRIMARY_VIEW.push(
     system: "/user_input",
     event: "/event/render/query",
     message: "/message/render/pain",
-    routine: (m, h, r) => {
+    method: (m, h, r) => {
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
