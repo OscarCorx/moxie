@@ -25,7 +25,7 @@ class LedgerExpectation {
     outputs.push(this.compareObject(output, {}));
     output = m.accessChangeIds(transaction, entity_0, source, key);
     outputs.push(this.compareArray(output, []));
-    output = m.accessChangeIdWindow(transaction, entity_0, source, key, "FAKE ID");
+    output = m.accessChangeIdWindow(transaction, entity_0, source, key, "FAKE ID", 10);
     outputs.push(this.compareArray(output, []));
     output = m.incrementChange(transaction, entity_0, source, key, "FAKE ID");
     outputs.push(this.compareObject(output, {}));
@@ -59,7 +59,7 @@ class LedgerExpectation {
     outputs.push(this.compareObject(output, component));
     output = m.accessChangeIds(transaction, entity_0, source, "entity_0");
     outputs.push(this.compareArray(output, [component.id]));
-    output = m.accessChangeIdWindow(transaction, entity_0, source, "entity_0", component.id);
+    output = m.accessChangeIdWindow(transaction, entity_0, source, "entity_0", component.id, 10);
     outputs.push(this.compareArray(output, [component.id]));
     output = m.incrementChange(transaction, entity_0, source, "entity_0", component.id);
     outputs.push(this.compareObject(output, component));
