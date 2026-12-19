@@ -69,4 +69,8 @@ class LedgerExpectation {
     outputs.push(this.compareObject(output, component));
     console.log("ACCESS SHOULD STORE 1 CHANGE", outputs.every((i) => i === true));
   }
+
+  static testMultipleChange(m) {
+
+  }
 }

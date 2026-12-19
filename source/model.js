@@ -256,14 +256,17 @@ class Model {
     this.compose(a);
   }
 
-  constructor(endpoint, channel, start = 0) {
+  constructor(keyword, start = 0) {
     /* Set Endpoint For Emit */
-    this.endpoint = endpoint;
-    this.channel = channel;
+    this.keyword = keyword;
+    this.transaction = `/transaction${keyword}`;
+    this.endpoint = `/endpoint${keyword}`;
+    this.channel = `/channel${keyword}`;
     /* COMPUTE CURRENT WITH TIMESTAMP */
     this._currentId = start * 1000000;
     /* CREATE _components and _entities */
     this._entities = {
+      [this.transaction]: {},
       [S.SCHEMA_FIELD]: {
         [S.SCHEMA_FIELD_PARENT]: ["/origin"],
         [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
@@ -271,6 +274,7 @@ class Model {
       },
     };
     this._components = {
+      [this.transaction]: {},
       "/origin": {
         id: "/origin",
         parent: S.SCHEMA_FIELD,

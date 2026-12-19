@@ -94,15 +94,14 @@ class Process extends Ledger {
     requestAnimationFrame(() => { this.animate(); });
   }
 
-  constructor(endpoint, channel, start) {
-    super(endpoint, channel, start);
+  constructor(keyword, start) {
+    super(keyword, start);
   }
 }
-const TESTING = new Process("/endpoint/alternate_view", "/channel/alternate_view", 2);
 function starting() {
-  const core = new Process("/endpoint/core", "/channel/core");
-  const primaryView = new Process("/endpoint/primary_view", "/channel/primary_view", 1);
-  const secondaryView = new Process("/endpoint/alternate_view", "/channel/alternate_view", 2);
+  const core = new Process("/core", 0);
+  const primaryView = new Process("/primary_view", 1);
+  const secondaryView = new Process("/alternate_view", 2);
 
   COMMON.forEach((i) => {
     core.compose({...i});
