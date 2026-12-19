@@ -28,10 +28,12 @@ class LedgerExpectation {
     output = m.accessChangeIdWindow(transaction, entity_0, source, key, "FAKE ID", 10);
     outputs.push(this.compareArray(output, []));
     output = m.incrementChange(transaction, entity_0, source, key, "FAKE ID");
-    outputs.push(this.compareObject(output, {}));
+    outputs.push(output === undefined);
     output = m.decrementChange(transaction, entity_0, source, key, "FAKE ID");
-    outputs.push(this.compareObject(output, {}));
+    outputs.push(output === undefined);
     output = m.accessChange(transaction, entity_0, source, key, "FAKE ID");
+    outputs.push(this.compareObject(output, {}));
+    output = m.accessChange(transaction, entity_0, source, key, undefined);
     outputs.push(this.compareObject(output, {}));
     console.log("ACCESS SHOULD BE NO-OP FOR EMPTY DATA", outputs.every((i) => i === true));
   }
@@ -62,9 +64,9 @@ class LedgerExpectation {
     output = m.accessChangeIdWindow(transaction, entity_0, source, "entity_0", component.id, 10);
     outputs.push(this.compareArray(output, [component.id]));
     output = m.incrementChange(transaction, entity_0, source, "entity_0", component.id);
-    outputs.push(this.compareObject(output, component));
+    outputs.push(component.id === output);
     output = m.decrementChange(transaction, entity_0, source, "entity_0", component.id);
-    outputs.push(this.compareObject(output, component));
+    outputs.push(component.id === output);
     output = m.accessChange(transaction, entity_0, source, "entity_0", component.id);
     outputs.push(this.compareObject(output, component));
     console.log("ACCESS SHOULD STORE 1 CHANGE", outputs.every((i) => i === true));

@@ -51,9 +51,6 @@ class Process extends Ledger {
   process(endpoint, header) {
     const procedureRun = this.accessComponent(header.run, "/procedure/run", "run");
     const subscription = this.accessComponent(header.event, "/procedure/subscription", "event");
-    if (header.event === "/event/render/query") {
-      console.log("HERE WE GO")
-    }
     if (!subscription || subscription.procedure !== procedureRun.procedure) return;
 
     const result = this.ID();
