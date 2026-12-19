@@ -35,7 +35,7 @@ class NavigationQuery {
     for (const faceId of faceIds) {
       m.setReference(state.current, "/face/list", "current", faceId);
     }
-    if (data.value && m.getComponent(data.value)) {
+    if (data.value && m.accessComponent_(state.current, "/face", "current", data.value)) {
       m.setReference(state.current, "/face", "current", data.value);
     } else {
       m.setReference(state.current, "/face", "current", faceIds[0], true);
@@ -53,7 +53,7 @@ class NavigationQuery {
     for (const secondaryId of secondaryIds) {
       m.setReference(state.current, "/secondary/list", "current", secondaryId);
     }
-    if (data.value && m.getComponent(data.value)) {
+    if (data.value && m.accessComponent_(state.current, "/secondary", "current", data.value)) {
       m.setReference(state.current, "/secondary", "current", data.value, true);
     } else {
       m.setReference(state.current, "/secondary", "current", secondaryIds[0], true);
@@ -70,7 +70,7 @@ class NavigationQuery {
     for (const primaryId of primaryIds) {
       m.setReference(state.current, "/primary/list", "current", primaryId);
     }
-    if (data.value && m.getComponent(data.value)) {
+    if (data.value && m.accessComponent_(state.current, "/primary", "current", data.value)) {
       m.setReference(state.current, "/primary", "current", data.value);
     } else {
       m.setReference(state.current, "/primary", "current", primaryIds[0], true);
@@ -106,7 +106,7 @@ class NavigationQuery {
     const data = m.accessComponent(h.result, "/message/content", "message") || {};
 
     const stateIds = m.accessComponentIds(m.endpoint, "/navigation", "endpoint");
-    let state = m.getComponent(stateIds[stateIds.length - 1]);
+    let state = m.accessComponent_(m.endpoint, "/navigation", "endpoint", stateIds[stateIds.length - 1]);
     if (stateIds < 2) {
       const card = m.accessComponent(state.current, "/card", "current");
       data.value = card.entity;

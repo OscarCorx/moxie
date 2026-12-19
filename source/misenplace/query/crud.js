@@ -8,7 +8,7 @@ class CrudQuery {
     const presentIds = m.accessComponentIds("/present", "/present", "schema");
     m.resetReference(m.endpoint, "/selection/list", "endpoint");
     for (const id of presentIds) {
-      const present = m.getComponent(id);
+      const present = m.accessComponent_(m.endpoint, "/selection/list", "endpoint", id);
       if (!present.label.includes(userInput.buffer)) continue;
       m.setReference(m.endpoint, "/selection/list", "endpoint", id);
     }

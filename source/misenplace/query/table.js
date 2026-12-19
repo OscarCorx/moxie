@@ -19,7 +19,7 @@ class TableQuery {
     let fieldIds = m.accessComponentIds(entityProperty.schema, "/schema/field", "parent");
     if (fieldIds.length === 0) fieldIds = m.accessComponentIds(component.source, "/schema/field", "parent");
     const userInput = m.accessComponent(m.endpoint, "/user_input", "endpoint");
-    const c = m.getComponent("/absolute/workspace");
+    const c = m.accessComponent_(component.source, "/schema/field", "parent", "/absolute/workspace");
     if (!c.active) return;
 
     m.setContent(result, {
@@ -92,7 +92,7 @@ class TableQuery {
       for (const optionId of m.accessComponentIds(m.endpoint, "/selection/list", "endpoint")) {
         if (count > 5) break;
         count++;
-        const option = m.getComponent(optionId);
+        const option = m.accessComponent_(m.endpoint, "/selection/list", "endpoint", optionId);
         if (!option) continue;
         m.setContent(result, {
           element: option.id,
@@ -104,7 +104,7 @@ class TableQuery {
       }
     }
     for (const fieldId of fieldIds) {
-      const schemaField = m.getComponent(fieldId);
+      const schemaField = m.accessComponent_(entityProperty.schema, "/schema/field", "parent", fieldId);
       const field = m.accessComponent(schemaField.field, "/present", "entity") || {};
       m.setContent(result, {
         element: `/hud/table/field/${fieldId}`,
@@ -115,7 +115,7 @@ class TableQuery {
     }
     for (const r in componentIds) {
       const _componentId = componentIds[r];
-      const _component = m.getComponent(_componentId);
+      const _component = m.accessComponent_(archetypeEntity.entity, entityProperty.schema, entityProperty.key, _componentId);
       m.setContent(result, {
         element: `/hud/table/row/${r}`,
         source: "/table/row",
@@ -124,7 +124,7 @@ class TableQuery {
       });
       for (const c in fieldIds) {
         const _fieldId = fieldIds[c];
-        const _field = m.getComponent(_fieldId)
+        const _field = m.accessComponent_(entityProperty.schema, "/schema/field", "parent", _fieldId)
         let content = _component[_field.key]
 
         if (_field.kind === "/entity") {

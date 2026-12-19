@@ -73,7 +73,7 @@ class UserInputQuery {
 
     const bindingIds = m.accessComponentIds("/user_input", "/user_input/binding", "entity");
     for (const bindingId of bindingIds) {
-      const binding = m.getComponent(bindingId);
+      const binding = m.accessComponent_("/user_input", "/user_input/binding", "entity", bindingId);
       a[binding.action] = binding.key;
       if (binding.mode === "/move") {
         c[binding.key] = binding.action;

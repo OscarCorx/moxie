@@ -3,6 +3,18 @@ CORE.push(
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/user_input",
+    event: "/event/initial/test",
+    message: "/message/initial/test",
+    method: (m, h, r) => {
+      LedgerExpectation.testEmptyTransaction(m);
+      LedgerExpectation.testSingleChange(m);
+      return "/event/initial/tested";
+    },
+  },
+  {
+    source: "/procedure/subscription",
+    procedure: "/user_interface",
+    system: "/user_input",
     event: "/event/initial/load",
     message: "/message/initial/build",
     method: (m, h, r) => {

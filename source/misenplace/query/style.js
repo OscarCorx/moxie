@@ -15,14 +15,14 @@ class StyleQuery {
     const display = {};
     const properties = m.accessComponentIds(state.display, "/entity/property", "entity");
     for (const id of properties) {
-      const p = m.getComponent(id);
+      const p = m.accessComponent_(state.display, "/entity/property", "entity", id);
       Object.assign(display, m.accessComponent(state.display, p.schema, "display"));
     }
     for (const styleId of [state.theme, state.space]) {
       const style = m.getEntity(styleId);
       const definitionIds = m.accessComponentIds(styleId, "/style/definition", "style");
       for (const definitionId of definitionIds) {
-        const definition = m.getComponent(definitionId);
+        const definition = m.accessComponent_(styleId, "/style/definition", "style", definitionId);
         const s = {};
 
         for (const [k, v] of Object.entries(definition)) {

@@ -45,14 +45,9 @@ class Model {
     const detail = [header];
     const ids = this.accessComponentIds(header.result, "/message/content", "message");
     for (const id of ids) {
-      detail.push(this.getComponent(id));
+      detail.push(this.accessComponent_(header.result, "/message/content", "message", id));
     }
     document.dispatchEvent(new CustomEvent(endpoint, { detail }));
-  }
-
-  setContent(result, c) {
-    this.compose(c);
-    this.setReference(result, "/message/content", "message", c.id);
   }
 
   /* MODEL */
@@ -61,6 +56,22 @@ class Model {
     const property = `${schema}#${key}`;
     const componentIds = e[property] || [];
     const index = (end) ? componentIds.length - 1 : 0;
+    return this._components[componentIds[index]];
+  }
+
+  firstComponent(entity, schema, key) {
+    const e = this._entities[entity] || {};
+    const property = `${schema}#${key}`;
+    const componentIds = e[property] || [];
+    const index = 0;
+    return this._components[componentIds[index]];
+  }
+
+  lastComponent(entity, schema, key) {
+    const e = this._entities[entity] || {};
+    const property = `${schema}#${key}`;
+    const componentIds = e[property] || [];
+    const index = componentIds.length - 1;
     return this._components[componentIds[index]];
   }
 
@@ -78,6 +89,10 @@ class Model {
     if (index === -1) return ids.slice(0, size);
     const page = Math.floor(index / size);
     return ids.slice(page * size, size + page * size);
+  }
+
+  accessComponent_(entity, schema, key, id) {
+    return this._components[id];
   }
 
   getComponent(id) {
@@ -108,7 +123,7 @@ class Model {
     }
     this.setReference(c.source, c.source, "schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
-      const f = this.getComponent(fieldId);
+      const f = this._components[fieldId];
       if (!c[f.key]) continue;
       switch (f.kind) {
         case "/entity":
@@ -209,6 +224,11 @@ class Model {
     i = i - jump;
     if (i<= 0) i = 0;
     return components[i];
+  }
+
+  setContent(result, c) {
+    this.compose(c);
+    this.setReference(result, "/message/content", "message", c.id);
   }
 
   createRun() {

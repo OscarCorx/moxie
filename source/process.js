@@ -36,6 +36,14 @@ class Process extends Ledger {
         result,
         run,
       });
+      this.emit({
+        id: this.ID(),
+        timestamp: Date.now(),
+        source: "/message/header",
+        event: "/event/initial/test",
+        result,
+        run,
+      });
     });
     requestAnimationFrame(() => { this.animate(); });
   }
@@ -68,7 +76,7 @@ class Process extends Ledger {
     const events = {};
     const timestamp = Date.now();
     for (const id of this.accessComponentIds("/animate", "/animation", "entity")) {
-      const c = this.getComponent(id);
+      const c = this.accessComponent_("/animate", "/animation", "entity", id);
       const a = this.accessComponent(c.procedure, "/procedure/animation", "procedure");
       if (!a.method) return;
       const event = a.method(this, c, timestamp);

@@ -43,13 +43,6 @@ class RenderCommand {
     });
   }
 
-  static toggleState(model, header) {
-    let state = model.getComponent("/absolute/primary");
-    state.active = !state.active;
-    state = model.getComponent("/absolute/secondary");
-    state.active = !state.active;
-  }
-
   static background(m, h) {
     const state = m.accessComponent(m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
@@ -60,7 +53,7 @@ class RenderCommand {
   static paint(m, h, r) {
     const contentIds = m.accessComponentIds(h.result, "/message/content", "message");
     for (const id of contentIds) {
-      const c = m.getComponent(id);
+      const c = m.accessComponent_(h.result, "/message/content", "message", id);
       this.outline(m, c);
       this.detail(m, c);
     }
