@@ -52,39 +52,39 @@ class Model {
 
   /* MODEL */
   accessComponent(entity, schema, key, end) {
-    const e = this._entities[entity] || {};
+    const e = this._entities[this.transaction][entity] || {};
     const property = `${schema}#${key}`;
     const componentIds = e[property] || [];
     const index = (end) ? componentIds.length - 1 : 0;
-    return this._components[componentIds[index]];
+    return this._components[this.transaction][componentIds[index]];
   }
 
   firstComponent(entity, schema, key) {
-    const e = this._entities[entity] || {};
+    const e = this._entities[this.transaction][entity] || {};
     const property = `${schema}#${key}`;
     const componentIds = e[property] || [];
     const index = 0;
-    return this._components[componentIds[index]];
+    return this._components[this.transaction][componentIds[index]];
   }
 
   lastComponent(entity, schema, key) {
-    const e = this._entities[entity] || {};
+    const e = this._entities[this.transaction][entity] || {};
     const property = `${schema}#${key}`;
     const componentIds = e[property] || [];
     const index = componentIds.length - 1;
-    return this._components[componentIds[index]];
+    return this._components[this.transaction][componentIds[index]];
   }
 
   accessComponentIds(entity, schema, key) {
-    if (!this._entities[entity]) return [];
+    if (!this._entities[this.transaction][entity]) return [];
     const property = `${schema}#${key}`;
-    return this._entities[entity][property] || [];
+    return this._entities[this.transaction][entity][property] || [];
   }
 
   accessComponentIdWindow(entity, schema, key, id, size) {
-    if (!this._entities[entity]) return [];
+    if (!this._entities[this.transaction][entity]) return [];
     const property = `${schema}#${key}`;
-    const ids = this._entities[entity][property] || [];
+    const ids = this._entities[this.transaction][entity][property] || [];
     const index = ids.indexOf(id);
     if (index === -1) return ids.slice(0, size);
     const page = Math.floor(index / size);
@@ -92,24 +92,24 @@ class Model {
   }
 
   accessComponent_(entity, schema, key, id) {
-    return this._components[id];
+    return this._components[this.transaction][id];
   }
 
   getComponent(id) {
-    return this._components[id];
+    return this._components[this.transaction][id];
   }
 
   getEntity(id) {
-    if (!this._entities[id]) this._entities[id] = {
+    if (!this._entities[this.transaction][id]) this._entities[this.transaction][id] = {
       id: id,
     };
-    return this._entities[id];
+    return this._entities[this.transaction][id];
   }
 
   compose(c) {
     if (!c.id) c.id = this.ID();
-    this._components[c.id] = c;
-    const schema = this._entities[c.source];
+    this._components[this.transaction][c.id] = c;
+    const schema = this._entities[this.transaction][c.source];
     if (!schema) {
       // console.log("MISSING", c.source)
       return;
@@ -123,7 +123,7 @@ class Model {
     }
     this.setReference(c.source, c.source, "schema", c.id);
     for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
-      const f = this._components[fieldId];
+      const f = this._components[this.transaction][fieldId];
       if (!c[f.key]) continue;
       switch (f.kind) {
         case "/entity":
@@ -137,9 +137,9 @@ class Model {
   }
 
   deleteComponent(c) {
-    const schema = this._entities[c.source];
+    const schema = this._entities[this.transaction][c.source];
     for (const id of schema[S.SCHEMA_FIELD_PARENT]) {
-      const f = this._components[id];
+      const f = this._components[this.transaction][id];
       if (!c[f.key]) return;
       switch (f.kind) {
         case "/entity":
@@ -154,7 +154,7 @@ class Model {
 
   setReference(entity, schema, key, id, replace) {
     /* ENSURE ENTITY */
-    if (!this._entities[entity]) {
+    if (!this._entities[this.transaction][entity]) {
       const c = {
         id: this.ID(),
         source: "/entity/property",
@@ -163,13 +163,13 @@ class Model {
         schema: "/entity/property",
         key: "entity"
       };
-      this._components[c.id] = c;
-      this._entities[entity] = { "/entity/property#entity": [c.id] };
+      this._components[this.transaction][c.id] = c;
+      this._entities[this.transaction][entity] = { "/entity/property#entity": [c.id] };
     }
     /* ENSURE PROPERTY */
     const property = `${schema}#${key}`;
-    if (!this._entities[entity][property]) {
-      this._entities[entity][property] = [];
+    if (!this._entities[this.transaction][entity][property]) {
+      this._entities[this.transaction][entity][property] = [];
       const c = {
         id: this.ID(),
         entity,
@@ -178,39 +178,39 @@ class Model {
         schema,
         key,
       };
-      this._components[c.id] = c;
-      this._entities[entity]["/entity/property#entity"].push(c.id);
+      this._components[this.transaction][c.id] = c;
+      this._entities[this.transaction][entity]["/entity/property#entity"].push(c.id);
     }
     if (replace) {
-      this._entities[entity][property] = [id];
+      this._entities[this.transaction][entity][property] = [id];
       return;
     }
-    if (this._entities[entity][property].indexOf(id) !== -1) return;
-    this._entities[entity][property].push(id);
+    if (this._entities[this.transaction][entity][property].indexOf(id) !== -1) return;
+    this._entities[this.transaction][entity][property].push(id);
   }
 
   resetReference(entity, schema, key) {
-    if (!this._entities[entity]) {
-      this._entities[entity] = {
+    if (!this._entities[this.transaction][entity]) {
+      this._entities[this.transaction][entity] = {
         "/entity/property#entity": [],
       };
     }
     const property = `${schema}#${key}`;
-    this._entities[entity][property] = [];
+    this._entities[this.transaction][entity][property] = [];
   }
 
   removeReference(entity, schema, key, id) {
-    if (!this._entities[entity]) return;
+    if (!this._entities[this.transaction][entity]) return;
     const property = `${schema}#${key}`;
-    if (!this._entities[entity][property]) return;
-    const index = this._entities[entity][property].indexOf(id);
-    if (this._entities[entity][property].indexOf(id) === -1) return;
-    this._entities[entity][property].splice(index);
+    if (!this._entities[this.transaction][entity][property]) return;
+    const index = this._entities[this.transaction][entity][property].indexOf(id);
+    if (this._entities[this.transaction][entity][property].indexOf(id) === -1) return;
+    this._entities[this.transaction][entity][property].splice(index);
   }
   /* INDEX */
   nextId(entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
-    const components = this._entities[entity][property] || [];
+    const components = this._entities[this.transaction][entity][property] || [];
     let i = components.indexOf(id);
     i += jump;
     if (i >= components.length) i = 0;
@@ -219,7 +219,7 @@ class Model {
 
   previousId(entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
-    const components = this._entities[entity][property] || [];
+    const components = this._entities[this.transaction][entity][property] || [];
     let i = components.indexOf(id);
     i = i - jump;
     if (i<= 0) i = 0;
@@ -266,7 +266,13 @@ class Model {
     this._currentId = start * 1000000;
     /* CREATE _components and _entities */
     this._entities = {
-      [this.transaction]: {},
+      [this.transaction]: {
+        [S.SCHEMA_FIELD]: {
+          [S.SCHEMA_FIELD_PARENT]: ["/origin"],
+          [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
+          "/entity/property#entity": ["/entity_property"],
+        },
+      },
       [S.SCHEMA_FIELD]: {
         [S.SCHEMA_FIELD_PARENT]: ["/origin"],
         [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
@@ -274,7 +280,24 @@ class Model {
       },
     };
     this._components = {
-      [this.transaction]: {},
+      [this.transaction]: {
+        "/origin": {
+          id: "/origin",
+          parent: S.SCHEMA_FIELD,
+          source: S.SCHEMA_FIELD,
+          kind: "/entity",
+          key: "parent",
+          field: "/field_parent"
+        },
+        "/entity_property": {
+          id: "/entity_property",
+          source: "/entity/property",
+          entity: "/schema/field",
+          property: "/entity/property#entity",
+          schema: "/entity/property",
+          key: "entity",
+        },
+      },
       "/origin": {
         id: "/origin",
         parent: S.SCHEMA_FIELD,

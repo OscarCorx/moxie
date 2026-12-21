@@ -134,7 +134,7 @@ class Ledger  extends Model{
   }
 
   change(change) {
-    const schema = this._entities[change.source];
+    const schema = this._entities[this.transaction][change.source];
     if (!change.transaction) {
       console.log("MISSING TRANSACTION", change);
       return;
@@ -152,20 +152,18 @@ class Ledger  extends Model{
 
     // this.setReference(change.transaction, change.transaction, "/change", "item", id);
     for (const fieldId of schema[`/schema/field#parent`]) {
-      const field = this.accessComponent_(change.source, "/schema/field", "parent", fieldId);
+      const field = this.accessChange(change.transaction, change.source, "/schema/field", "parent", fieldId);
       if (!change[field.key]) continue;
       switch (field.kind) {
         case "/entity":
-          this.setChange(change.transaction, change[field.key], change.source, field.key, change.id);
+          this.setRef(change.transaction, change[field.key], change.source, field.key, change.id);
           break;
       }
     }
   }
 
-  setChange(transaction, entity, schema, key, id, replace) {
-    /* ENSURE ENTITY */
+  setRef(transaction, entity, schema, key, id, replace) {
     if (!this._entities[transaction][entity]) this._entities[transaction][entity] = { };
-    /* ENSURE PROPERTY */
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity][property]) this._entities[transaction][entity][property] = {};
     if (replace) {
@@ -175,7 +173,7 @@ class Ledger  extends Model{
     this._entities[transaction][entity][property][id] = true;
   }
 
-  resetChange(transaction, entity, schema, key) {
+  resetRef(transaction, entity, schema, key) {
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity]) {
       this._entities[transaction][entity] = {
@@ -187,7 +185,7 @@ class Ledger  extends Model{
     this._entities[transaction][entity][property] = [];
   }
 
-  removeReference(transaction, entity, schema, key, id) {
+  removeRef(transaction, entity, schema, key, id) {
     if (!this._entities[transaction][entity]) return;
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity][property]) return;
@@ -197,21 +195,79 @@ class Ledger  extends Model{
   }
 
   transact() {
+    const transaction = this.id();
+    this._components[transaction] = {};
+    this._entities[transaction] = {};
     const id = this.id();
-    this._components[id] = {};
-    this._entities[id] = {};
-    return id;
+    this._components[this.transaction][id] = {
+      id,
+      source: "/transaction/transact",
+      transaction,
+      timestamp: Date.now(),
+    }
+    this._entities[this.transaction][transaction] = {
+      "/transaction/transact": {
+        [id]: true,
+      }
+    };
+    return transaction;
   }
 
-  revert(transaction) { }
+  revert(transaction) {
+    this._components[transaction] = { };
+    this._entities[transaction] = { };
 
-  resolve(transaction) { }
+    if (!this._entities[this.transaction][transaction]["/transaction/action"]) {
+      this._entities[this.transaction][transaction]["/transaction/action"] = {};
+    }
+    const id = this.id();
+    this._entities[this.transaction][transaction]["/transaction/action"][id] = true;
+    this._components[this.transaction][id] = {
+      id,
+      source: "/transaction/revert",
+      transaction,
+      timestamp: Date.now(),
+    }
+  }
 
-  rollforward(jump) { }
+  rollUp(upstream, downstream) {
+    for (const entity of Object.keys(this._entities[upstream])) {
+      if (!this._entities[downstream][entity]) this._entities[downstream][entity] = {};
+      for (const property of Object.keys(this._entities[upstream][entity])) {
+        if (!this._entities[downstream][entity][property]) this._entities[downstream][entity][property] = {};
+        Object.assign(this._entities[upstream][entity][property], this._entities[downstream][entity][property]);
+      }
+    }
+    for (const component of Object.keys(this._components[upstream])) {
+      if (!this._components[downstream][component]) this._components[downstream][component] = {};
+      Object.assign(this._components[upstream][component][property], this._components[downstream][component][property]);
+    }
 
-  snapshot(transaction) {}
+    if (!this._entities[this.transaction][downstream]["/transaction/action"]) {
+      this._entities[this.transaction][downstream]["/transaction/action"] = {};
+    }
+    let id = this.id();
+    this._entities[this.transaction][downstream]["/transaction/action"][id] = true;
+    this._components[this.transaction][id] = {
+      id,
+      source: "/transaction/roll_up",
+      transaction,
+      timestamp: Date.now(),
+    }
+    if (!this._entities[this.transaction][downstream]["/transaction/change"]) {
+      this._entities[this.transaction][downstream]["/transaction/change"] = {};
+    }
+    id = this.id();
+    this._entities[this.transaction][downstream]["/transaction/change"][id] = true;
+    this._components[this.transaction][id] = {
+      id,
+      source: "/transaction/change",
+      transaction,
+      timestamp: Date.now(),
+    }
+  }
 
-  audit(transaction) { }
+  push(transaction, channel) { }
 
   constructor(keyword, start) {
     super(keyword, start);

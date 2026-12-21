@@ -72,7 +72,7 @@ class LedgerExpectation {
     console.log("ACCESS SHOULD STORE 1 CHANGE", outputs.every((i) => i === true));
   }
 
-  static testMultipleChange(m) {
+  static testingRoll() {
 
   }
 }
