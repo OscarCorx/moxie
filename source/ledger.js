@@ -149,20 +149,18 @@ class Ledger  extends Model{
     }
     if (!change.id) change.id = this.id();
     this._components[change.transaction][change.id] = { ...change };
-
-    // this.setReference(change.transaction, change.transaction, "/change", "item", id);
     for (const fieldId of schema[`/schema/field#parent`]) {
       const field = this.accessChange(change.transaction, change.source, "/schema/field", "parent", fieldId);
       if (!change[field.key]) continue;
       switch (field.kind) {
         case "/entity":
-          this.setRef(change.transaction, change[field.key], change.source, field.key, change.id);
+          this.setProperty(change.transaction, change[field.key], change.source, field.key, change.id);
           break;
       }
     }
   }
 
-  setRef(transaction, entity, schema, key, id, replace) {
+  setProperty(transaction, entity, schema, key, id, replace) {
     if (!this._entities[transaction][entity]) this._entities[transaction][entity] = { };
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity][property]) this._entities[transaction][entity][property] = {};
@@ -173,7 +171,7 @@ class Ledger  extends Model{
     this._entities[transaction][entity][property][id] = true;
   }
 
-  resetRef(transaction, entity, schema, key) {
+  resetProperty(transaction, entity, schema, key) {
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity]) {
       this._entities[transaction][entity] = {
@@ -185,7 +183,7 @@ class Ledger  extends Model{
     this._entities[transaction][entity][property] = [];
   }
 
-  removeRef(transaction, entity, schema, key, id) {
+  removeProperty(transaction, entity, schema, key, id) {
     if (!this._entities[transaction][entity]) return;
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity][property]) return;

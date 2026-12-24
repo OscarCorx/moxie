@@ -23,7 +23,7 @@ CORE.push(
       UserInputQuery.addEventListeners(m, h, r);
       RenderCommand.build(m, h, r);
       UserInputQuery.compile(m, h, r);
-      DashboardQuery.getWorkspace(m, h, r);
+      Layout.getWorkspace(m, h, r);
       const header = {
         id: m.ID(),
         timestamp: Date.now(),
@@ -121,7 +121,7 @@ CORE.push(
           break;
 
       }
-      DashboardQuery.getWorkspace(m, h, r);
+      Layout.getWorkspace(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -134,7 +134,7 @@ CORE.push(
     method: (m, h, r) => {
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
-      DashboardQuery.getWorkspace(m, h, r);
+      Layout.getWorkspace(m, h, r);
       return "/event/render/paint";
     },
   },
@@ -148,7 +148,7 @@ CORE.push(
       const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
-          DashboardQuery.getWorkspace(m, h, r);
+          Layout.getWorkspace(m, h, r);
           return "/event/render/paint";
       }
     },
@@ -163,7 +163,7 @@ CORE.push(
       CrudQuery.createComponent(m, h, r);
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
-      DashboardQuery.getWorkspace(m, h, r);
+      Layout.getWorkspace(m, h, r);
       return "/event/render/paint";
     },
   },

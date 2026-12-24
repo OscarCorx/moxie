@@ -41,6 +41,12 @@ class RenderCommand {
       x: 400,
       y: 100,
     });
+    const c = {
+      source: "/render/state",
+      layout: "/table",
+    };
+    m.compose(c);
+    m.setReference(m.endpoint, "/render", "endpoint", c.id);
   }
 
   static background(m, h) {
