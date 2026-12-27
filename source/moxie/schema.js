@@ -1,105 +1,163 @@
-/* SCHEMA */
+/* SCHEMA - FIELD */
 COMMON.push(
+  // {
+  //   source: "/schema/field",
+  //   parent: F.SCHEMA_FIELD,
+  //   kind: "/entity",
+  //   key: "parent",
+  // },
   {
-    parent: "/schema/field",
     source: "/schema/field",
+    parent: "/schema/field",
+    kind: "/string",
+    key: "key",
+    field: "/field_key",
+  },
+  {
+    source: "/schema/field",
+    parent: "/schema/field",
     kind: "/string",
     key: "kind",
+    field: "/field_kind",
   },
   {
-    parent: "/schema/field",
     source: "/schema/field",
-    kind: "/string",
-    key: "key",
-  },
-  {
     parent: "/schema/field",
-    source: "/schema/field",
-    kind: "/string",
-    key: "access",
-  },
-  {
-    parent: "/schema/field",
-    source: "/schema/field",
-    kind: "/sting",
-    key: "name",
-  },
-  {
-    parent: "/schema/field",
-    source: "/schema/field",
-    kind: "/sting",
-    key: "icon",
-  },
-  {
-    parent: "/schema/field",
-    source: "/schema/field",
-    kind: "/sting",
-    key: "description",
+    kind: "/entity",
+    key: "field",
+    field: "/field_field",
   },
 );
-/* DISPLAY */
+/* PRESENT */
 COMMON.push(
   {
-    parent: "/present",
     source: "/schema/field",
+    parent: "/present",
     kind: "/entity",
     key: "entity",
-    title: "Entity"
+    field: "/entity"
   },
   {
-    parent: "/present",
     source: "/schema/field",
+    parent: "/present",
     kind: "/string",
-    key: "key",
-    title: "Key"
+    key: "label",
+    field: "/label",
   },
   {
-    parent: "/present",
     source: "/schema/field",
+    parent: "/present",
     kind: "/sting",
-    key: "title",
-    title: "Title"
+    key: "name",
+    field: "/name",
   },
   {
-    parent: "/present",
     source: "/schema/field",
+    parent: "/present",
     kind: "/sting",
     key: "icon",
-    title: "Icon"
+    field: "/icon",
   },
   {
-    parent: "/present",
     source: "/schema/field",
+    parent: "/present",
     kind: "/sting",
     key: "description",
-    title: "Description"
+    field: "/description",
+  },
+);
+/* COMLPETE PRESENT */
+COMMON.push(
+  {
+    source: "/present",
+    entity: "/field_parent",
+    name: "Parent",
+    label: "field_parent",
+    description: "The description for the presentation.",
+    icon: "[FP]",
+  },
+  {
+    source: "/present",
+    entity: "/field_key",
+    name: "Key",
+    label: "field_key",
+    description: "The description for the presentation.",
+    icon: "[FK]",
+  },
+  {
+    source: "/present",
+    entity: "/field_kind",
+    name: "Kind",
+    label: "field_kind",
+    description: "The description for the presentation.",
+    icon: "[FK]",
+  },
+  {
+    source: "/present",
+    entity: "/field_field",
+    name: "Field",
+    label: "field_field",
+    description: "The description for the presentation.",
+    icon: "[FF]",
+  },
+  {
+    source: "/present",
+    entity: "/schema/field",
+    name: "Schema Field",
+    label: "schema_field",
+    description: "A component for the constituent fields of a schema.",
+    icon: "[SF]"
   },
   {
     source: "/present",
     entity: "/present",
-    title: "Presentation",
-    key: "present",
-    icon: "[L]",
-    description: "This is a presentation",
+    name: "Presentation",
+    label: "present",
+    description: "The data used to present the entity.",
+    icon: "[P]"
   },
   {
     source: "/present",
-    entity: "/archetype/property",
-    title: "Archetype Property",
-    key: "archetype_property",
-    icon: "AP",
-    description: "This is a relation between archetypes and properties",
+    entity: "/entity",
+    name: "Present Entity",
+    label: "present_entity",
+    description: "The entity linked to the presentation.",
+    icon: "[PE]"
   },
   {
     source: "/present",
-    entity: "/archetype/entity",
-    title: "Archetype Entity",
-    key: "archetype_entity",
-    icon: "AP",
-    description: "This is a relation between archetypes and entities",
+    entity: "/label",
+    name: "Present Label",
+    label: "present_label",
+    description: "The label for the presentation.",
+    icon: "[PL]"
+  },
+  {
+    source: "/present",
+    entity: "/name",
+    name: "Present Name",
+    label: "present_name",
+    description: "The name for the presentation.",
+    icon: "[PN]"
+  },
+  {
+    source: "/present",
+    entity: "/icon",
+    name: "Present Icon",
+    label: "present_icon",
+    description: "The icon for the presentation.",
+    icon: "[PI]"
+  },
+  {
+    source: "/present",
+    entity: "/description",
+    name: "Present Description",
+    label: "present_description",
+    description: "The description for the presentation.",
+    icon: "[PD]",
   },
 );
-/* PROCEDURE SUBSCRIPTION */
+/* PROCEDURE */
 COMMON.push(
   {
     parent: "/procedure/run",
@@ -113,9 +171,14 @@ COMMON.push(
     kind: "/entity",
     key: "procedure",
   },
-);
-/* PROCEDURE RUN */
-COMMON.push(
+  {
+    source: "/present",
+    entity: "/procedure/run",
+    name: "Procedure Run",
+    label: "procedure_run",
+    description: "A particular instance of a procedure.",
+    icon: "[PR]",
+  },
   {
     parent: "/procedure/subscription",
     source: "/schema/field",
@@ -126,17 +189,16 @@ COMMON.push(
     parent: "/procedure/subscription",
     source: "/schema/field",
     kind: "/entity",
-    key: "state",
-  },
-  {
-    parent: "/procedure/subscription",
-    source: "/schema/field",
-    kind: "/entity",
     key: "event",
   },
-);
-/* MESSAGE HEADER */
-COMMON.push(
+  {
+    source: "/present",
+    entity: "/procedure/subscription",
+    name: "Procedure Subscription",
+    label: "procedure_subscription",
+    description: "What method to run in reaction to an event.",
+    icon: "[PS]",
+  },
   {
     parent: "/message/header",
     source: "/schema/field",
@@ -149,9 +211,14 @@ COMMON.push(
     kind: "/string",
     key: "event",
   },
-);
-/* ANIMATION */
-COMMON.push(
+  {
+    source: "/present",
+    entity: "/message/header",
+    name: "Message Header",
+    label: "message_header",
+    description: "The context for a given message.",
+    icon: "[PS]",
+  },
   {
     parent: "/animation",
     source: "/schema/field",
@@ -165,9 +232,77 @@ COMMON.push(
     key: "procedure",
   },
   {
+    source: "/present",
+    entity: "/animation",
+    name: "Animation",
+    label: "animation",
+    description: "An animation connected to the process' /animate node.",
+    icon: "[Ani]",
+  },
+  {
     parent: "/procedure/animation",
     source: "/schema/field",
     kind: "/entity",
     key: "procedure",
+  },
+  {
+    source: "/present",
+    entity: "/procedure/animation",
+    name: "Procedure Animation",
+    label: "procedure_animation",
+    description: "Configuration for an animation instance.  Connects to the procedural definition of an animation.",
+    icon: "[PA]",
+  },
+  {
+    source: "/schema/field",
+    parent: "/entity/property",
+    kind: "/entity",
+    key: "entity",
+    field: "/entity/property/entity",
+  },
+  {
+    source: "/schema/field",
+    parent: "/entity/property",
+    kind: "/string",
+    key: "property",
+    field: "/entity/property/property",
+  },
+  {
+    source: "/present",
+    entity: "/entity/property/entity",
+    name: "Entity",
+    label: "entity_property",
+    description: "The entity linked to a property.",
+    icon: "[EP]",
+  },
+  {
+    source: "/present",
+    entity: "/entity/property",
+    name: "Entity - Property",
+    label: "entity_property",
+    description: "The link between an entity and the properties.",
+    icon: "[EP]",
+  },
+  {
+    source: "/present",
+    entity: "/entity/property/property",
+    name: "Property",
+    label: "entity_property_property",
+    description: "The property linked to the entity.",
+    icon: "[EP]",
+  },
+  {
+    source: "/entity/property",
+    entity: "/schema/field",
+    property: "/schema/field#parent",
+    schema: "/schema/field",
+    key: "parent"
+  },
+  {
+    source: "/entity/property",
+    entity: "/schema/field",
+    property: "/schema/field#parent",
+    schema: "/schema/field",
+    key: "schema"
   },
 );

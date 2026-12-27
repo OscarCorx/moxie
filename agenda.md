@@ -1,18 +1,13 @@
 TODO
 
-- [ ] Transactions
-  - [ ] Use transaction tx to govern what data is returned
-  - [ ] Each transaction should have a history, current, and original
-    - [ ] Can walk forward / back in history
-    - [ ] Can restore to original
-  - [ ] Transaction granularity should govern snapshots and persistence
-    - [ ] For misenplace
-      - [ ] buffer_tx for user_inputs turning into actual updates
-      - [ ] card_tx for collecting updates around a card (entity)
-        - [ ] Navigation is restricted around the card_tx
-      - [ ] change_tx are changes to the current workspace
-        - [ ] Can collect change_tx as an entity pointing to all the card_tx changes
-    - [ ] Transactions can become memory arenas for management purposes
+- [ ] Workflow
+  - [ ] Core module handles loading and updating data
+    - [ ] Should mimic nugget
+    - [ ] Operations module should handle schema / procedure updates
+      - [ ] Compile routines and deploy new schema
+    - [ ] Use procedural branching to run tests for CRUD operations
+  - [ ] View module should handle user input and rendering
+    - [ ] Use transactions to differentiate between primary and alternate view
 - [ ] Animation
   - [ ] Add tweens
 - [ ] Create queries for each face

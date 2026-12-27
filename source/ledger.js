@@ -267,6 +267,18 @@ class Ledger  extends Model{
 
   push(transaction, channel) { }
 
+  runProcedure(procedure) {
+    const c = {
+      source: "/procedure/run",
+      procedure: "/user_interface",
+      transaction: this.transact(),
+      run: this.ID(),
+    };
+    this.compose(c);
+
+    return c.run;
+  }
+
   constructor(keyword, start) {
     super(keyword, start);
   }

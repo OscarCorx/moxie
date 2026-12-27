@@ -21,10 +21,10 @@ CORE.push(
     field: "/entity_0_field",
   },
   {
-    source: S.SCHEMA_FIELD,
-    parent: S.PRESENT,
+    source: "/schema/field",
+    parent: "/present",
     kind: "/sting",
     key: "icon",
-    field: F.ICON,
+    field: "/icon",
   },
 );

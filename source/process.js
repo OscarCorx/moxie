@@ -17,7 +17,7 @@ class Process extends Ledger {
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
-      const run = "/initial_load";
+      const run = this.createRun();
       this.compose({
         source: "/procedure/run",
         procedure: "/user_interface",

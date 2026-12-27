@@ -1,40 +1,4 @@
-const COMMON = [];
-const CORE = [];
-const PRIMARY_VIEW = [];
-const ALTERNATE_VIEW = [];
-
-
-const A = {
-  CORE: "/application/core",
-  PRIMARY_VIEW: "/application/primary_view",
-  ALTERNATE_VIEW: "/application/alternate_view",
-};
-const E = {
-  ARCHETYPE: "/archetype",
-  ARCHETYPE_SCHEMA: "/archtype/schema",
-  ARCHETYPE_FIELD: "/archetype/field",
-  ARCHETYPE_PROCEDURE: "/archetype/procedure",
-  ARCHETYPE_MESSAGE: "/archetype/message",
-};
-const S = {
-  PRESENT: "/present",
-  PRESENT_ENTITY: "/present#entity",
-  SCHEMA_FIELD: "/schema/field",
-  SCHEMA_FIELD_PARENT: "/schema/field#parent",
-  SCHEMA_FIELD_SCHEMA: "/schema/field#schema",
-  ARCHETYPE_ENTITY: "/archetype/entity",
-  ARCHETYPE_PROPERTY: "/archetype/property"
-};
-const F = {
-  PARENT: "/parent",
-  KIND: "/kind",
-  KEY: "/key",
-  ENTITY: "/entity",
-  LABEL: "/label",
-  NAME: "/name",
-  DESCRIPTION: "/description",
-  ICON: "/icon",
-};
+const COMPONENTS = [];
 
 class Model {
   ID() { return this._currentId++; }
@@ -117,12 +81,12 @@ class Model {
     if (this._currentId > 50 && this._currentId < 60) {
       // console.log("TESTING")
     }
-    if (!schema[S.SCHEMA_FIELD_PARENT]) {
+    if (!schema["/schema/field#parent"]) {
       console.log("MISSING", c.source)
       return;
     }
     this.setReference(c.source, c.source, "schema", c.id);
-    for (const fieldId of schema[S.SCHEMA_FIELD_PARENT]) {
+    for (const fieldId of schema["/schema/field#parent"]) {
       const f = this._components[this.transaction][fieldId];
       if (!c[f.key]) continue;
       switch (f.kind) {
@@ -138,7 +102,7 @@ class Model {
 
   deleteComponent(c) {
     const schema = this._entities[this.transaction][c.source];
-    for (const id of schema[S.SCHEMA_FIELD_PARENT]) {
+    for (const id of schema["/schema/field#parent"]) {
       const f = this._components[this.transaction][id];
       if (!c[f.key]) return;
       switch (f.kind) {
@@ -267,15 +231,15 @@ class Model {
     /* CREATE _components and _entities */
     this._entities = {
       [this.transaction]: {
-        [S.SCHEMA_FIELD]: {
-          [S.SCHEMA_FIELD_PARENT]: ["/origin"],
-          [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
+        "/schema/field": {
+          "/schema/field#parent": ["/origin"],
+          "/schema/field#schema": ["/origin"],
           "/entity/property#entity": ["/entity_property"],
         },
       },
-      [S.SCHEMA_FIELD]: {
-        [S.SCHEMA_FIELD_PARENT]: ["/origin"],
-        [S.SCHEMA_FIELD_SCHEMA]: ["/origin"],
+      "/schema/field": {
+        "/schema/field#parent": ["/origin"],
+        "/schema/field#schema": ["/origin"],
         "/entity/property#entity": ["/entity_property"],
       },
     };
@@ -283,8 +247,8 @@ class Model {
       [this.transaction]: {
         "/origin": {
           id: "/origin",
-          parent: S.SCHEMA_FIELD,
-          source: S.SCHEMA_FIELD,
+          parent: "/schema/field",
+          source: "/scema/field",
           kind: "/entity",
           key: "parent",
           field: "/field_parent"
@@ -300,8 +264,8 @@ class Model {
       },
       "/origin": {
         id: "/origin",
-        parent: S.SCHEMA_FIELD,
-        source: S.SCHEMA_FIELD,
+        source: "/scema/field",
+        source: "/scema/field",
         kind: "/entity",
         key: "parent",
         field: "/field_parent"

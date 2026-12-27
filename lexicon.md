@@ -29,7 +29,17 @@ Expectation
 Hypothesis
 Concolusion
 Criteria (DESIGN)
+- Prescription
+  - Request
+  - Response
 - Assumption (GIVEN)
 - Proposal (WHEN)
 - Assertion (THEM)
 Statement (SPECIFICATION)
+
+Expectation
+- (n) Assumption
+  - Other Expectations
+- (n) Prescription
+- (1) Proposal
+- (1) Assertion
