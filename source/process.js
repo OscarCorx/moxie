@@ -96,17 +96,10 @@ class Process extends Ledger {
   }
 }
 function starting() {
-  const core = new Process("/core", 0);
-  const primaryView = new Process("/primary_view", 1);
-  const secondaryView = new Process("/alternate_view", 2);
+  const core = new Process("/core", 1);
 
-  COMMON.forEach((i) => {
+  COMPONENTS.forEach((i) => {
     core.compose({...i});
-    primaryView.compose({...i});
-    // secondaryView.compose(i);
   });
-  CORE.forEach((i) => { core.compose(i); });
-  PRIMARY_VIEW.forEach((i) => { primaryView.compose(i); });
   core.start();
-  primaryView.start();
 }

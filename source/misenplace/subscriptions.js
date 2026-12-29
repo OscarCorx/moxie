@@ -1,16 +1,4 @@
-CORE.push(
-  {
-    source: "/procedure/subscription",
-    procedure: "/user_interface",
-    system: "/user_input",
-    event: "/event/initial/test",
-    message: "/message/initial/test",
-    method: (m, h, r) => {
-      LedgerExpectation.testEmptyTransaction(m);
-      LedgerExpectation.testSingleChange(m);
-      return "/event/initial/tested";
-    },
-  },
+COMPONENTS.push(
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
@@ -22,6 +10,8 @@ CORE.push(
       UserInputQuery.build(m, h, r);
       UserInputQuery.addEventListeners(m, h, r);
       RenderCommand.build(m, h, r);
+      StyleQuery.build(m, h, r);
+      StyleQuery.compile(m, h, r);
       UserInputQuery.compile(m, h, r);
       Layout.getWorkspace(m, h, r);
       const header = {
@@ -122,7 +112,7 @@ CORE.push(
 
       }
       Layout.getWorkspace(m, h, r);
-      return "/event/render/paint";
+      return "/event/render/query";
     },
   },
   {
@@ -135,7 +125,7 @@ CORE.push(
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
       Layout.getWorkspace(m, h, r);
-      return "/event/render/paint";
+      return "/event/render/query";
     },
   },
   {
@@ -149,7 +139,7 @@ CORE.push(
       switch (event) {
         case "/event/user_input/unbind":
           Layout.getWorkspace(m, h, r);
-          return "/event/render/paint";
+          return "/event/render/query";
       }
     },
   },
@@ -164,29 +154,17 @@ CORE.push(
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
       Layout.getWorkspace(m, h, r);
-      return "/event/render/paint";
+      return "/event/render/query";
     },
   },
 );
-PRIMARY_VIEW.push(
-  {
-    source: "/procedure/subscription",
-    procedure: "/user_interface",
-    system: "/user_input",
-    event: "/event/initial/load",
-    message: "/message/initial/build",
-    method: (m, h, r) => {
-      StyleQuery.build(m, h, r);
-      StyleQuery.compile(m, h, r);
-      return "/event/style/build";
-    },
-  },
+COMPONENTS.push(
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/user_input",
     event: "/event/render/query",
-    message: "/message/render/pain",
+    message: "/message/render/paint",
     method: (m, h, r) => {
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";

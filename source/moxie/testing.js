@@ -1,4 +1,4 @@
-CORE.push(
+COMPONENTS.push(
   {
     source: "/schema/field",
     parent: "/testing_schema",

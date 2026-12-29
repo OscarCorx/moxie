@@ -1,5 +1,5 @@
 /* SCHEMA - FIELD */
-COMMON.push(
+COMPONENTS.push(
   // {
   //   source: "/schema/field",
   //   parent: F.SCHEMA_FIELD,
@@ -29,7 +29,7 @@ COMMON.push(
   },
 );
 /* PRESENT */
-COMMON.push(
+COMPONENTS.push(
   {
     source: "/schema/field",
     parent: "/present",
@@ -67,7 +67,7 @@ COMMON.push(
   },
 );
 /* COMLPETE PRESENT */
-COMMON.push(
+COMPONENTS.push(
   {
     source: "/present",
     entity: "/field_parent",
@@ -158,7 +158,7 @@ COMMON.push(
   },
 );
 /* PROCEDURE */
-COMMON.push(
+COMPONENTS.push(
   {
     parent: "/procedure/run",
     source: "/schema/field",
