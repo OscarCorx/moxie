@@ -1,5 +1,5 @@
 class Ledger  extends Model{
-  id() { return this._currentId++; }
+  id() { return String(this._currentId++); }
 
   firstChange(transaction, entity, schema, key) {
     let e = this._entities[transaction][entity] || {};
@@ -42,7 +42,7 @@ class Ledger  extends Model{
       const component = this._components[this.transaction][idList[i]] || {};
       return component;
     }
-    return [];
+    return {};
   }
 
   accessChangeIds(transaction, entity, schema, key) {
@@ -57,7 +57,7 @@ class Ledger  extends Model{
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (!ids[k]) continue;
-      activeKeys.push(Number(k));
+      activeKeys.push(k);
     }
     return activeKeys;
   }
@@ -76,7 +76,7 @@ class Ledger  extends Model{
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (!ids[k]) continue;
-      activeKeys.push(Number(k));
+      activeKeys.push(k);
       if (k === id) index = count;
       count++;
     }
@@ -98,7 +98,7 @@ class Ledger  extends Model{
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (!ids[k]) continue;
-      activeKeys.push(Number(k));
+      activeKeys.push(k);
       if (k === id) index = count;
       count++;
     }
@@ -120,7 +120,7 @@ class Ledger  extends Model{
     for (let i = 0; i < keys.length; i++) {
       const k = keys[i];
       if (!ids[k]) continue;
-      activeKeys.push(Number(k));
+      activeKeys.push(k);
       if (k === id) index = count;
       count++;
     }
@@ -139,7 +139,7 @@ class Ledger  extends Model{
     this._components[transaction][record.id] = { ...record };
     const schema = this._entities[this.transaction][record.source];
     if (!schema) {
-      console.log("MISSING SCHEMA", record);
+      // console.log("MISSING SCHEMA", record);
       return;
     }
     if (record.source === "/procedure/subscription") {
@@ -213,14 +213,12 @@ class Ledger  extends Model{
     if (!this._entities[transaction][entity]) return;
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity][property]) return;
-    const index = this._entities[transaction][entity][property].indexOf(id);
-    if (this._entities[transaction][entity][property].indexOf(id) === -1) return;
-    this._entities[transaction][entity][property].splice(index);
+    this._entities[transaction][entity][property][id] = false;
   }
 
-  nextId(entity, schema, key, id, jump = 1) {
+  nextId(transaction, entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
-    const components = this._entities[this.transaction][entity][property];
+    const components = this._entities[transaction][entity][property];
     const ids = Object.keys(components);
     let i = ids.indexOf(id);
     i += jump;
@@ -228,9 +226,9 @@ class Ledger  extends Model{
     return ids[i];
   }
 
-  previousId(entity, schema, key, id, jump = 1) {
+  previousId(transaction, entity, schema, key, id, jump = 1) {
     const property = `${schema}#${key}`;
-    const components = this._entities[this.transaction][entity][property];
+    const components = this._entities[transaction][entity][property];
     const ids = Object.keys(components);
     let i = ids.indexOf(id);
     i = i - jump;

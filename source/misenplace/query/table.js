@@ -4,7 +4,7 @@ class TableQuery {
   }
 
   static getWorkspace(m, h, result) {
-    const state = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const state = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
 
     const archetypeEntity = m.firstChange(m.transaction, state.current, "/card", "current");
     const entityPresent = m.firstChange(m.transaction, archetypeEntity.entity, "/present", "entity") || {};
@@ -138,7 +138,7 @@ class TableQuery {
           content: content,
           component: _component.id,
           field: _fieldId,
-          focus: _componentId == component.id && _fieldId === field.id,
+          focus: String(_componentId) == component.id && _fieldId === field.id,
         });
       }
     }

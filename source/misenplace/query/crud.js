@@ -21,14 +21,14 @@ class CrudQuery {
 
   static updateComponent(m, h, r) {
     const data = m.firstChange(m.transaction, r, "/message/content", "message");
-    const navigation = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const navigation = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     const component = m.firstChange(m.transaction, navigation.current, "/secondary", "current");
     const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
     component[field.key] = data.value;
   }
 
   static createComponent(m, h, r) {
-    const navigation = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const navigation = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     const card = m.firstChange(m.transaction, navigation.current, "/card", "current");
     const face = m.firstChange(m.transaction, navigation.current, "/face", "current");
     const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
@@ -44,7 +44,7 @@ class CrudQuery {
   }
 
   static createEntity(m, h, r) {
-    const navigation = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const navigation = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     const component = m.firstChange(m.transaction, navigation.current, "/secondary", "current");
     const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
     const entity = m.ID();
