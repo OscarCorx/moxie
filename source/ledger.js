@@ -133,39 +133,66 @@ class Ledger  extends Model{
     return (component.inactive) ? {} : component;
   }
 
-  change(change) {
-    const schema = this._entities[this.transaction][change.source];
-    if (!change.transaction) {
-      console.log("MISSING TRANSACTION", change);
+  change(transaction, record) {
+    if (!record.id) record.id = this.id();
+    record.transaction = transaction;
+    this._components[transaction][record.id] = { ...record };
+    const schema = this._entities[this.transaction][record.source];
+    if (!schema) {
+      console.log("MISSING SCHEMA", record);
       return;
     }
-    if (!schema) {
-      console.log("MISSING SCHEMA", change);
-      return;
+    if (record.source === "/procedure/subscription") {
+      console.log("HERE")
     }
     if (!schema["/schema/field#parent"]) {
-      console.log("MISSING FIELDS", change)
+      console.log("MISSING FIELDS", record)
       return;
     }
-    if (!change.id) change.id = this.id();
-    this._components[change.transaction][change.id] = { ...change };
-    for (const fieldId of schema[`/schema/field#parent`]) {
-      const field = this.accessChange(change.transaction, change.source, "/schema/field", "parent", fieldId);
-      if (!change[field.key]) continue;
+    this.setProperty(transaction, record.source, record.source, "schema", record.id);
+    const keys = Object.keys(schema[`/schema/field#parent`]);
+    for (const fieldId of keys) {
+      const field = this.accessChange(transaction, record.source, "/schema/field", "parent", fieldId);
+      if (!record[field.key]) continue;
       switch (field.kind) {
         case "/entity":
-          this.setProperty(change.transaction, change[field.key], change.source, field.key, change.id);
+          this.setProperty(transaction, record[field.key], record.source, field.key, record.id);
           break;
       }
     }
   }
 
   setProperty(transaction, entity, schema, key, id, replace) {
-    if (!this._entities[transaction][entity]) this._entities[transaction][entity] = { };
+    if (!this._entities[transaction][entity]) {
+      this._entities[transaction][entity] = {};
+      const c = {
+        id: this.ID(),
+        source: "/entity/property",
+        entity: entity,
+        property: "/entity/property#entity",
+        schema: "/entity/property",
+        key: "entity"
+      };
+      this._components[transaction][c.id] = c;
+      this._entities[transaction][entity] = { "/entity/property#entity": { [c.id]: true } };
+    }
     const property = `${schema}#${key}`;
-    if (!this._entities[transaction][entity][property]) this._entities[transaction][entity][property] = {};
+    if (!this._entities[transaction][entity][property]) {
+      this._entities[transaction][entity][property] = {};
+
+      const c = {
+        id: this.ID(),
+        entity,
+        source: "/entity/property",
+        property,
+        schema,
+        key,
+      };
+      this._components[transaction][c.id] = c;
+      this._entities[transaction][entity]["/entity/property#entity"][c.id] = true;
+    }
     if (replace) {
-      this._entities[transaction][entity][property] = { id: true };
+      this._entities[transaction][entity][property] = { [id]: true };
       return;
     }
     this._entities[transaction][entity][property][id] = true;
@@ -175,12 +202,11 @@ class Ledger  extends Model{
     const property = `${schema}#${key}`;
     if (!this._entities[transaction][entity]) {
       this._entities[transaction][entity] = {
-        "/entity/property#entity": [],
-        [property]: [],
+        [property]: {},
       };
       return;
     }
-    this._entities[transaction][entity][property] = [];
+    this._entities[transaction][entity][property] = {};
   }
 
   removeProperty(transaction, entity, schema, key, id) {
@@ -190,6 +216,26 @@ class Ledger  extends Model{
     const index = this._entities[transaction][entity][property].indexOf(id);
     if (this._entities[transaction][entity][property].indexOf(id) === -1) return;
     this._entities[transaction][entity][property].splice(index);
+  }
+
+  nextId(entity, schema, key, id, jump = 1) {
+    const property = `${schema}#${key}`;
+    const components = this._entities[this.transaction][entity][property];
+    const ids = Object.keys(components);
+    let i = ids.indexOf(id);
+    i += jump;
+    if (i >= ids.length) i = 0;
+    return ids[i];
+  }
+
+  previousId(entity, schema, key, id, jump = 1) {
+    const property = `${schema}#${key}`;
+    const components = this._entities[this.transaction][entity][property];
+    const ids = Object.keys(components);
+    let i = ids.indexOf(id);
+    i = i - jump;
+    if (i<= 0) i = 0;
+    return ids[i];
   }
 
   transact() {
@@ -268,15 +314,20 @@ class Ledger  extends Model{
   push(transaction, channel) { }
 
   runProcedure(procedure) {
+    const id = this.transact();
     const c = {
       source: "/procedure/run",
       procedure: "/user_interface",
-      transaction: this.transact(),
       run: this.ID(),
     };
-    this.compose(c);
+    this.change(this.transaction, c);
 
     return c.run;
+  }
+
+  setContent(result, c) {
+    this.change(this.transaction, c);
+    this.setProperty(this.transaction, result, "/message/content", "message", c.id);
   }
 
   constructor(keyword, start) {

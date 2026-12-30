@@ -18,7 +18,7 @@ class Process extends Ledger {
     });
     window.addEventListener("load", () => {
       const run = this.createRun();
-      this.compose({
+      this.change(this.transaction, {
         source: "/procedure/run",
         procedure: "/user_interface",
         run,
@@ -49,8 +49,8 @@ class Process extends Ledger {
   }
 
   process(endpoint, header) {
-    const procedureRun = this.accessComponent(header.run, "/procedure/run", "run");
-    const subscription = this.accessComponent(header.event, "/procedure/subscription", "event");
+    const procedureRun = this.firstChange(this.transaction, header.run, "/procedure/run", "run");
+    const subscription = this.firstChange(this.transaction, header.event, "/procedure/subscription", "event");
     if (!subscription || subscription.procedure !== procedureRun.procedure) return;
 
     const result = this.ID();
@@ -74,7 +74,7 @@ class Process extends Ledger {
     const timestamp = Date.now();
     for (const id of this.accessComponentIds("/animate", "/animation", "entity")) {
       const c = this.accessComponent_("/animate", "/animation", "entity", id);
-      const a = this.accessComponent(c.procedure, "/procedure/animation", "procedure");
+      const a = this.firstChange(this.transaction, c.procedure, "/procedure/animation", "procedure");
       if (!a.method) return;
       const event = a.method(this, c, timestamp);
       if (event) events[event] = c.run;
@@ -99,7 +99,7 @@ function starting() {
   const core = new Process("/core", 1);
 
   COMPONENTS.forEach((i) => {
-    core.compose({...i});
+    core.change(core.transaction, {...i});
   });
   core.start();
 }

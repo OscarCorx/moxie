@@ -14,14 +14,7 @@ COMPONENTS.push(
       StyleQuery.compile(m, h, r);
       UserInputQuery.compile(m, h, r);
       Layout.getWorkspace(m, h, r);
-      const header = {
-        id: m.ID(),
-        timestamp: Date.now(),
-        source: "/message/header",
-        event: "/event/render/query",
-        result: r,
-      };
-      m.broadcast("/channel/primary_view", header);
+      RenderCommand.background(m, h);
       return "/event/render/query";
     },
   },

@@ -6,23 +6,23 @@ class StyleQuery {
       space: "/layout/0",
       display: "/display/0",
     };
-    m.compose(c);
-    m.setReference(m.endpoint, "/style", "endpoint", c.id);
+    m.change(m.transaction, c);
+    m.setProperty(m.transaction, m.endpoint, "/style", "endpoint", c.id);
   }
 
   static compile(m, h) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const display = {};
-    const properties = m.accessComponentIds(state.display, "/entity/property", "entity");
+    const properties = m.accessChangeIds(m.transaction, state.display, "/entity/property", "entity");
     for (const id of properties) {
-      const p = m.accessComponent_(state.display, "/entity/property", "entity", id);
-      Object.assign(display, m.accessComponent(state.display, p.schema, "display"));
+      const p = m.accessChange(m.transaction, state.display, "/entity/property", "entity", id);
+      Object.assign(display, m.firstChange(m.transaction, state.display, p.schema, "display"));
     }
     for (const styleId of [state.theme, state.space]) {
       const style = m.getEntity(styleId);
-      const definitionIds = m.accessComponentIds(styleId, "/style/definition", "style");
+      const definitionIds = m.accessChangeIds(m.transaction, styleId, "/style/definition", "style");
       for (const definitionId of definitionIds) {
-        const definition = m.accessComponent_(styleId, "/style/definition", "style", definitionId);
+        const definition = m.accessChange(m.transaction, styleId, "/style/definition", "style", definitionId);
         const s = {};
 
         for (const [k, v] of Object.entries(definition)) {

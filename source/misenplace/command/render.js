@@ -15,7 +15,7 @@ class RenderCommand {
   }
 
   static build(m, h) {
-    m.compose({
+    m.change(m.transaction, {
       id: "/absolute/workspace",
       source: "/view/absolute",
       handle: false,
@@ -25,7 +25,7 @@ class RenderCommand {
       height: 99,
       width: 99,
     });
-    m.compose({
+    m.change(m.transaction, {
       id: "/absolute/primary",
       source: "/view/absolute",
       handle: true,
@@ -33,7 +33,7 @@ class RenderCommand {
       x: 100,
       y: 100,
     });
-    m.compose({
+    m.change(m.transaction, {
       id: "/absolute/secondary",
       source: "/view/absolute",
       handle: true,
@@ -45,137 +45,137 @@ class RenderCommand {
       source: "/render/state",
       layout: "/table",
     };
-    m.compose(c);
-    m.setReference(m.endpoint, "/render", "endpoint", c.id);
+    m.change(m.transaction, c);
+    m.setProperty(m.transaction, m.endpoint, "/render", "endpoint", c.id);
   }
 
   static background(m, h) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = document.getElementsByTagName("body")[0];
     Object.assign(e.style, style["background"]);
   }
 
   static paint(m, h, r) {
-    const contentIds = m.accessComponentIds(h.result, "/message/content", "message");
+    const contentIds = m.accessChangeIds(m.transaction, h.result, "/message/content", "message");
     for (const id of contentIds) {
-      const c = m.accessComponent_(h.result, "/message/content", "message", id);
+      const c = m.accessChange(m.transaction, h.result, "/message/content", "message", id);
       this.outline(m, c);
       this.detail(m, c);
     }
   }
 
-  static outline(model, c) {
-    const state = model.accessComponent(model.endpoint, "/style", "endpoint");
-    const space = model.getEntity(state.space);
-    const theme = model.getEntity(state.theme);
+  static outline(m, c) {
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
+    const space = m.getEntity(state.space);
+    const theme = m.getEntity(state.theme);
     switch (c.source) {
       case "/hud":
-        this.outlineHud(model, c);
+        this.outlineHud(m, c);
         break;
       case "/absolute":
-        this.outlineAbsolute(model, c);
+        this.outlineAbsolute(m, c);
         break;
       case "/move/absolute":
-        this.moveAbsolute(model, c);
+        this.moveAbsolute(m, c);
         break;
       case "/board":
-        this.outlineBoard(model, c);
+        this.outlineBoard(m, c);
         break;
       case "/board/tile":
-        this.outlineBoardTile(model, c);
+        this.outlineBoardTile(m, c);
         break;
       case "/table":
-        this.outlineTable(model, c);
+        this.outlineTable(m, c);
         break;
       case "/table/field":
-        this.outlineTableField(model, c);
+        this.outlineTableField(m, c);
         break;
       case "/table/row":
-        this.outlineTableRow(model, c);
+        this.outlineTableRow(m, c);
         break;
       case "/table/cell":
-        this.outlineTableCell(model, c);
+        this.outlineTableCell(m, c);
         break;
       case "/entry":
-        this.outlineEntry(model, c);
+        this.outlineEntry(m, c);
         break;
       case "/chip":
-        this.outlineChip(model, c);
+        this.outlineChip(m, c);
         break;
       case "/toggle":
-        this.outlineToggle(model, c);
+        this.outlineToggle(m, c);
         break;
       case "/text":
-        this.outlineText(model, c);
+        this.outlineText(m, c);
         break;
       case "/button":
-        this.outlineButton(model, c);
+        this.outlineButton(m, c);
         break;
       case "/link":
-        this.outlineLink(model, c);
+        this.outlineLink(m, c);
         break;
       case "/field":
-        this.outlineField(model, c);
+        this.outlineField(m, c);
         break;
       case "/tab":
-        this.outlineTab(model, c);
+        this.outlineTab(m, c);
         break;
     }
   }
 
-  static detail(model, c) {
-    const state = model.accessComponent(model.endpoint, "/style", "endpoint");
-    const space = model.getEntity(state.space);
-    const theme = model.getEntity(state.theme);
+  static detail(m, c) {
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
+    const space = m.getEntity(state.space);
+    const theme = m.getEntity(state.theme);
     switch (c.source) {
       case "/absolute":
-        this.detailAbsolute(model, c);
+        this.detailAbsolute(m, c);
         break;
       case "/board":
-        this.detailBoard(model, c);
+        this.detailBoard(m, c);
         break;
       case "/board/tile":
-        this.detailBoardTile(model, c);
+        this.detailBoardTile(m, c);
         break;
       case "/table":
-        this.detailTable(model, c);
+        this.detailTable(m, c);
         break;
       case "/table/field":
-        this.detailTableField(model, c);
+        this.detailTableField(m, c);
         break;
       case "/table/row":
-        this.detailTableRow(model, c);
+        this.detailTableRow(m, c);
         break;
       case "/table/cell":
-        this.detailTableCell(model, c);
+        this.detailTableCell(m, c);
         break;
       case "/entry":
-        this.detailEntry(model, c);
+        this.detailEntry(m, c);
         break;
       case "/chip":
-        this.detailChip(model, c);
+        this.detailChip(m, c);
         break;
       case "/toggle":
-        this.detailToggle(model, c);
+        this.detailToggle(m, c);
         break;
       case "/text":
-        this.detailText(model, c);
+        this.detailText(m, c);
         break;
       case "/button":
-        this.detailButton(model, c);
+        this.detailButton(m, c);
         break;
       case "/render/select/button":
         this.renderSelectButton(space, theme, c);
         break;
       case "/link":
-        this.detailLink(model, c);
+        this.detailLink(m, c);
         break;
       case "/field":
-        this.detailField(model, c);
+        this.detailField(m, c);
         break;
       case "/tab":
-        this.detailTab(model, c);
+        this.detailTab(m, c);
         break;
     }
   }
@@ -190,7 +190,7 @@ class RenderCommand {
   }
 
   static outlineHud(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
 
     let e = this.getElement("/hud/container", "/app");
@@ -317,7 +317,7 @@ class RenderCommand {
           procedure: "/user_interace",
           run: m.element(),
         };
-        m.compose(p);
+        m.change(m.transaction, p);
         m.emit({
           event: "/event/mouse/down",
           run: m.createRun(),
@@ -330,7 +330,7 @@ class RenderCommand {
   }
 
   static detailAbsolute(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
   }
@@ -400,7 +400,7 @@ class RenderCommand {
   }
 
   static detailTableRow(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element);
     if (c.row % 2) {
@@ -416,7 +416,7 @@ class RenderCommand {
   }
 
   static detailTableField(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     e.textContent = c.content;
@@ -439,7 +439,7 @@ class RenderCommand {
   }
 
   static detailTableCell(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     if (c.focus) {
@@ -474,7 +474,7 @@ class RenderCommand {
   }
 
   static detailEntry(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["field_inactive"]);
@@ -562,14 +562,14 @@ class RenderCommand {
   }
 
   static outlineTab(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     this.addStyle(e, style["space_tab"]);
   }
 
   static detailTab(m, c) {
-    const state = m.accessComponent(m.endpoint, "/style", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
     const style = m.getEntity(state.theme);
     let e = this.getElement(c.element, c.parent);
     if (c.active === "inactive") {
@@ -585,7 +585,7 @@ class RenderCommand {
         procedure: "/user_interace",
         run: m.element(),
       };
-      m.compose(p);
+      m.change(m.transaction, p);
       m.emit({
         event: c.action,
         run: m.createRun(),

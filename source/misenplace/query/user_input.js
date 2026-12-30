@@ -23,7 +23,7 @@ class UserInputQuery {
     });
     window.addEventListener("mousemove", (event) => {
       event.preventDefault();
-      const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+      const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
       if (!state.mouse_target) return;
       m.emit({
         event: "/event/mouse/move",
@@ -33,7 +33,7 @@ class UserInputQuery {
       });
     });
     window.addEventListener("mouseup", (event) => {
-      const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+      const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
       if (!state.mouse_target) return;
       m.emit({
         event: "/event/mouse/up",
@@ -53,8 +53,8 @@ class UserInputQuery {
       big: false,
       buffer: "",
     };
-    m.compose(c);
-    m.setReference(m.endpoint, "/user_input", "endpoint", c.id);
+    m.change(m.transaction, c);
+    m.setProperty(m.transaction, m.endpoint, "/user_input", "endpoint", c.id);
   }
 
   static compile(m, h, r) {
@@ -71,9 +71,9 @@ class UserInputQuery {
       source: "/modifier_mapping",
     }
 
-    const bindingIds = m.accessComponentIds("/user_input", "/user_input/binding", "entity");
+    const bindingIds = m.accessChangeIds(m.transaction, "/user_input", "/user_input/binding", "entity");
     for (const bindingId of bindingIds) {
-      const binding = m.accessComponent_("/user_input", "/user_input/binding", "entity", bindingId);
+      const binding = m.accessChange(m.transaction, "/user_input", "/user_input/binding", "entity", bindingId);
       a[binding.action] = binding.key;
       if (binding.mode === "/move") {
         c[binding.key] = binding.action;
@@ -83,20 +83,20 @@ class UserInputQuery {
         d[binding.key] = binding.action;
       }
     }
-    m.compose(a);
-    m.setReference(m.endpoint, "/action_mapping", "endpoint", a.id);
-    m.compose(b);
-    m.setReference(m.endpoint, "/bind_mapping", "endpoint", b.id);
-    m.compose(c);
-    m.setReference(m.endpoint, "/move_mapping", "endpoint", c.id);
-    m.compose(d);
-    m.setReference(m.endpoint, "/modifier_mapping", "endpoint", d.id);
+    m.change(m.transaction, a);
+    m.setProperty(m.transaction, m.endpoint, "/action_mapping", "endpoint", a.id);
+    m.change(m.transaction, b);
+    m.setProperty(m.transaction, m.endpoint, "/bind_mapping", "endpoint", b.id);
+    m.change(m.transaction, c);
+    m.setProperty(m.transaction, m.endpoint, "/move_mapping", "endpoint", c.id);
+    m.change(m.transaction, d);
+    m.setProperty(m.transaction, m.endpoint, "/modifier_mapping", "endpoint", d.id);
   }
 
   static keyDown(m, h, r) {
     let event;
 
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
     if (state.bind) {
       event = this.bind(m, h, r);
     } else if (state.move) {
@@ -109,10 +109,10 @@ class UserInputQuery {
   }
 
   static move(m, h, r) {
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
-    const data = m.accessComponent(h.result, "/message/content", "message");
+    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
+    const data = m.firstChange(m.transaction, h.result, "/message/content", "message");
 
-    const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping", "endpoint");
+    const modifiers = m.firstChange(m.transaction, m.endpoint, "/modifier_mapping", "endpoint");
     const modifier = modifiers[data.value];
     switch (modifier) {
       case "/event/user_input/bind":
@@ -127,20 +127,20 @@ class UserInputQuery {
         state.big = true;
         return modifier;
     }
-    const event = m.accessComponent(m.endpoint, "/move_mapping", "endpoint")[data.value];
+    const event = m.firstChange(m.transaction, m.endpoint, "/move_mapping", "endpoint")[data.value];
     data.big = state.big;
     return event;
   }
 
   static edit(m, h, r) {
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint", true);
-    const navigation = m.accessComponent(m.endpoint, "/navigation", "endpoint", true);
-    const property = m.accessComponent(navigation.current, "/face", "current");
-    const component = m.accessComponent(navigation.current, "/secondary", "current");
-    const field = m.accessComponent(navigation.current, "/primary", "current");
-    const data = m.accessComponent(h.result, "/message/content", "message");
+    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint", true);
+    const navigation = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const property = m.firstChange(m.transaction, navigation.current, "/face", "current");
+    const component = m.firstChange(m.transaction, navigation.current, "/secondary", "current");
+    const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
+    const data = m.firstChange(m.transaction, h.result, "/message/content", "message");
 
-    const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping", "endpoint");
+    const modifiers = m.firstChange(m.transaction, m.endpoint, "/modifier_mapping", "endpoint");
     let event = modifiers[data.value];
     if (event === "/event/user_input/bind") {
       state.bind = true;
@@ -149,7 +149,7 @@ class UserInputQuery {
     if (event === "/event/user_input/mode") {
       state.move = true;
       state.edit = false;
-      m.resetReference(m.endpoint, "/selection/list", "endpoint");
+      m.setProperty(m.transaction, m.endpoint, "/selection/list", "endpoint");
       state.buffer = "";
       state.selection = "";
       return event;
@@ -172,7 +172,7 @@ class UserInputQuery {
           value: state.buffer,
         });
       }
-      m.resetReference(m.endpoint, "/selection/list", "endpoint");
+      m.setProperty(m.transaction, m.endpoint, "/selection/list", "endpoint");
       state.buffer = "";
       state.selection = "";
 
@@ -188,13 +188,13 @@ class UserInputQuery {
   }
 
   static bind(m, v) {
-    const bindings = m.accessComponent(m.endpoint, "/bind_mapping", "endpoint");
+    const bindings = m.firstChange(m.transaction, m.endpoint, "/bind_mapping", "endpoint");
     return bindings[v];
   }
 
   static keyUp(m, h, r) {
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
-    const modifiers = m.accessComponent(m.endpoint, "/modifier_mapping", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
+    const modifiers = m.firstChange(m.transaction, m.endpoint, "/modifier_mapping", "endpoint");
     const event = modifiers[h.value];
     if (event === "/event/user_input/big") {
       state.big = false;
@@ -218,7 +218,7 @@ class UserInputQuery {
   }
 
   static clickEntry(m, h, r) {
-    const state = m.accessComponent(m.endpoint, "/user_input", "endpoint");
+    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint");
     state.move = false;
     state.edit = true;
   }

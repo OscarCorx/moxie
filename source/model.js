@@ -1,7 +1,7 @@
 const COMPONENTS = [];
 
 class Model {
-  ID() { return this._currentId++; }
+  ID() { return String(this._currentId++); }
 
   emit(header) { document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header })); }
 
@@ -172,28 +172,7 @@ class Model {
     this._entities[this.transaction][entity][property].splice(index);
   }
   /* INDEX */
-  nextId(entity, schema, key, id, jump = 1) {
-    const property = `${schema}#${key}`;
-    const components = this._entities[this.transaction][entity][property] || [];
-    let i = components.indexOf(id);
-    i += jump;
-    if (i >= components.length) i = 0;
-    return components[i];
-  }
 
-  previousId(entity, schema, key, id, jump = 1) {
-    const property = `${schema}#${key}`;
-    const components = this._entities[this.transaction][entity][property] || [];
-    let i = components.indexOf(id);
-    i = i - jump;
-    if (i<= 0) i = 0;
-    return components[i];
-  }
-
-  setContent(result, c) {
-    this.compose(c);
-    this.setReference(result, "/message/content", "message", c.id);
-  }
 
   createRun() {
     const c = {
@@ -201,12 +180,12 @@ class Model {
       procedure: "/user_interface",
       run: this.ID(),
     };
-    this.compose(c);
+    this.change(this.transaction, c);
     return c.run;
   }
 
   startAnimation(procedure, options) {
-    this.compose({
+    this.change(this.transaction, {
       ...options,
       source: "/animation",
       entity: "/animate",
@@ -217,7 +196,7 @@ class Model {
   stopAnimation(a) {
     this.deleteComponent(a);
     a.entity = "/complete_animation";
-    this.compose(a);
+    this.change(this.transaction, a);
   }
 
   constructor(keyword, start = 0) {
@@ -232,15 +211,15 @@ class Model {
     this._entities = {
       [this.transaction]: {
         "/schema/field": {
-          "/schema/field#parent": ["/origin"],
-          "/schema/field#schema": ["/origin"],
-          "/entity/property#entity": ["/entity_property"],
+          "/schema/field#parent": { "/origin": true },
+          "/schema/field#schema": { "/origin": true },
+          "/entity/property#entity": { "/entity_property": true },
         },
       },
       "/schema/field": {
-        "/schema/field#parent": ["/origin"],
-        "/schema/field#schema": ["/origin"],
-        "/entity/property#entity": ["/entity_property"],
+        "/schema/field#parent": { "/origin": true },
+        "/schema/field#schema": { "/origin": true },
+        "/entity/property#entity": { "/entity_property": true },
       },
     };
     this._components = {
