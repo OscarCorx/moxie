@@ -92,7 +92,7 @@ class TableQuery {
       for (const optionId of m.accessChangeIds(m.transaction, m.endpoint, "/selection/list", "endpoint")) {
         if (count > 5) break;
         count++;
-        const option = m.firstChange(m.transaction, m.endpoint, "/selection/list", "endpoint", optionId);
+        const option = m.accessChange(m.transaction, m.endpoint, "/selection/list", "endpoint", optionId);
         if (!option) continue;
         m.setContent(result, {
           element: option.id,
@@ -104,7 +104,7 @@ class TableQuery {
       }
     }
     for (const fieldId of fieldIds) {
-      const schemaField = m.firstChange(m.transaction, entityProperty.schema, "/schema/field", "parent", fieldId);
+      const schemaField = m.accessChange(m.transaction, entityProperty.schema, "/schema/field", "parent", fieldId);
       const field = m.firstChange(m.transaction, schemaField.field, "/present", "entity") || {};
       m.setContent(result, {
         element: `/hud/table/field/${fieldId}`,
@@ -115,7 +115,7 @@ class TableQuery {
     }
     for (const r in componentIds) {
       const _componentId = componentIds[r];
-      const _component = m.firstChange(m.transaction, archetypeEntity.entity, entityProperty.schema, entityProperty.key, _componentId);
+      const _component = m.accessChange(m.transaction, archetypeEntity.entity, entityProperty.schema, entityProperty.key, _componentId);
       m.setContent(result, {
         element: `/hud/table/row/${r}`,
         source: "/table/row",
@@ -124,7 +124,7 @@ class TableQuery {
       });
       for (const c in fieldIds) {
         const _fieldId = fieldIds[c];
-        const _field = m.firstChange(m.transaction, entityProperty.schema, "/schema/field", "parent", _fieldId)
+        const _field = m.accessChange(m.transaction, entityProperty.schema, "/schema/field", "parent", _fieldId)
         let content = _component[_field.key]
 
         if (_field.kind === "/entity") {
