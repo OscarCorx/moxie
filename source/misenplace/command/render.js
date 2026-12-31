@@ -320,7 +320,7 @@ class RenderCommand {
         m.change(m.transaction, p);
         m.emit({
           event: "/event/mouse/down",
-          run: m.createRun(),
+          run: m.runProcedure(),
           element: c.element,
           x: event.clientX,
           y: event.clientY,
@@ -431,7 +431,7 @@ class RenderCommand {
     e.addEventListener("click", (e) => {
       m.emit({
         event: "/event/view/entry_select",
-        run: m.createRun(),
+        run: m.runProcedure(),
         component: c.component,
         field: c.field,
       });
@@ -465,7 +465,7 @@ class RenderCommand {
       e.addEventListener("click", () => {
         m.emit({
           event: c.action,
-          run: m.createRun(),
+          run: m.runProcedure(),
           component: c.component,
           field: c.field,
         });
@@ -588,7 +588,7 @@ class RenderCommand {
       m.change(m.transaction, p);
       m.emit({
         event: c.action,
-        run: m.createRun(),
+        run: m.runProcedure(),
         value: c.action_value,
       });
     });

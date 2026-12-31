@@ -47,7 +47,7 @@ class CrudQuery {
     const navigation = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     const component = m.firstChange(m.transaction, navigation.current, "/secondary", "current");
     const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
-    const entity = m.ID();
+    const entity = m.id();
 
     const data = m.firstChange(m.transaction, r, "/message/content", "message");
     m.change(m.transaction, {

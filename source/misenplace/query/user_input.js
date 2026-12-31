@@ -1,7 +1,7 @@
 class UserInputQuery {
   static addEventListeners(m, h, r) {
     window.addEventListener("keydown", (e) => {
-      const result = m.ID();
+      const result = m.id();
       m.setContent(result, {
         source: "/user_input/data",
         value: e.key.toLowerCase(),
@@ -9,14 +9,14 @@ class UserInputQuery {
       });
       m.emit({
         event: "/event/keyboard/down",
-        run: m.createRun(),
+        run: m.runProcedure("/user_interface"),
         result,
       });
     });
     window.addEventListener("keyup", (e) => {
       m.emit({
         event: "/event/keyboard/up",
-        run: m.createRun(),
+        run: m.runProcedure("/user_interface"),
         value: e.key.toLowerCase(),
         raw: e.key,
       });
@@ -27,7 +27,7 @@ class UserInputQuery {
       if (!state.mouse_target) return;
       m.emit({
         event: "/event/mouse/move",
-        run: m.createRun(),
+        run: m.runProcedure("/user_interface"),
         x: event.clientX,
         y: event.clientY,
       });
@@ -37,7 +37,7 @@ class UserInputQuery {
       if (!state.mouse_target) return;
       m.emit({
         event: "/event/mouse/up",
-        run: m.createRun(),
+        run: m.runProcedure("/user_interface"),
         x: event.clientX,
         y: event.clientY,
       });

@@ -12,24 +12,24 @@ class Process extends Ledger {
         for (const c of event.detail.splice(1)) {
           this.setContent(header.result, c);
         }
-        header.run = this.createRun();
+        header.run = this.runProcedure("/user_interface");
         this.process(this.channel, header);
       }, event.detail.timeout || 0);
     });
     window.addEventListener("load", () => {
-      const run = this.createRun();
+      const run = this.runProcedure("/user_interface");
       this.change(this.transaction, {
         source: "/procedure/run",
         procedure: "/user_interface",
         run,
       });
-      const result = this.ID();
+      const result = this.id();
       this.setContent(result, {
         source: "/user_input/data",
         value:"/schema/field",
       });
       this.emit({
-        id: this.ID(),
+        id: this.id(),
         timestamp: Date.now(),
         source: "/message/header",
         event: "/event/initial/load",
@@ -37,7 +37,7 @@ class Process extends Ledger {
         run,
       });
       this.emit({
-        id: this.ID(),
+        id: this.id(),
         timestamp: Date.now(),
         source: "/message/header",
         event: "/event/initial/test",
@@ -53,13 +53,13 @@ class Process extends Ledger {
     const subscription = this.firstChange(this.transaction, header.event, "/procedure/subscription", "event");
     if (!subscription || subscription.procedure !== procedureRun.procedure) return;
 
-    const result = this.ID();
+    const result = this.id();
     console.log("MESSAGE", endpoint, subscription.message);
     const event = subscription.method(this, header, result);
     if (!event) return;
     console.log("EVENT", event);
     const h = {
-      id: this.ID(),
+      id: this.id(),
       timestamp: Date.now(),
       source: "/message/header",
       run: subscription.run || header.run,
@@ -72,22 +72,22 @@ class Process extends Ledger {
   animate() {
     const events = {};
     const timestamp = Date.now();
-    for (const id of this.accessComponentIds("/animate", "/animation", "entity")) {
-      const c = this.accessComponent_("/animate", "/animation", "entity", id);
-      const a = this.firstChange(this.transaction, c.procedure, "/procedure/animation", "procedure");
-      if (!a.method) return;
-      const event = a.method(this, c, timestamp);
-      if (event) events[event] = c.run;
-      if (c.complete) this.stopAnimation(c);
-    }
-    for (const event of Object.keys(events)) {
-      this.emit({
-        source: "/message/header",
-        event: event,
-        run: events[event],
-        timestamp: Date.now(),
-      })
-    }
+    // for (const id of this.accessComponentIds("/animate", "/animation", "entity")) {
+    //   const c = this.accessComponent_("/animate", "/animation", "entity", id);
+    //   const a = this.firstChange(this.transaction, c.procedure, "/procedure/animation", "procedure");
+    //   if (!a.method) return;
+    //   const event = a.method(this, c, timestamp);
+    //   if (event) events[event] = c.run;
+    //   if (c.complete) this.stopAnimation(c);
+    // }
+    // for (const event of Object.keys(events)) {
+    //   this.emit({
+    //     source: "/message/header",
+    //     event: event,
+    //     run: events[event],
+    //     timestamp: Date.now(),
+    //   })
+    // }
     requestAnimationFrame(() => { this.animate(); });
   }
 

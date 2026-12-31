@@ -3,7 +3,7 @@ class NavigationQuery {
     const c = {
       source: "/navigation",
       endpoint: m.endpoint,
-      current: m.ID(),
+      current: m.id(),
     };
     m.change(m.transaction, c);
     m.setProperty(m.transaction, m.endpoint, "/navigation", "endpoint", c.id, true);
@@ -95,7 +95,7 @@ class NavigationQuery {
     const c = {
       source: "/navigation",
       endpoint: m.endpoint,
-      current: m.ID(),
+      current: m.id(),
     };
     m.change(m.transaction, c);
     m.setProperty(m.transaction, m.endpoint, "/navigation", "endpoint", c.id);

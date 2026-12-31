@@ -1,6 +1,17 @@
 class Ledger  extends Model{
   id() { return String(this._currentId++); }
 
+  emit(header) { document.dispatchEvent(new CustomEvent(this.endpoint, { detail: header })); }
+
+  getEntity(id) {
+    if (!this._entities[this.transaction][id]) {
+      this._entities[this.transaction][id] = {
+        id: id,
+      };
+    }
+    return this._entities[this.transaction][id];
+  }
+
   firstChange(transaction, entity, schema, key) {
     let e = this._entities[transaction][entity] || {};
     let ids = e[`${schema}#${key}`] || {};
@@ -135,7 +146,6 @@ class Ledger  extends Model{
 
   change(transaction, record) {
     if (!record.id) record.id = this.id();
-    record.transaction = transaction;
     this._components[transaction][record.id] = { ...record };
     const schema = this._entities[this.transaction][record.source];
     if (!schema) {
@@ -166,7 +176,7 @@ class Ledger  extends Model{
     if (!this._entities[transaction][entity]) {
       this._entities[transaction][entity] = {};
       const c = {
-        id: this.ID(),
+        id: this.id(),
         source: "/entity/property",
         entity: entity,
         property: "/entity/property#entity",
@@ -181,7 +191,7 @@ class Ledger  extends Model{
       this._entities[transaction][entity][property] = {};
 
       const c = {
-        id: this.ID(),
+        id: this.id(),
         entity,
         source: "/entity/property",
         property,
@@ -312,14 +322,12 @@ class Ledger  extends Model{
   push(transaction, channel) { }
 
   runProcedure(procedure) {
-    const id = this.transact();
     const c = {
       source: "/procedure/run",
       procedure: "/user_interface",
-      run: this.ID(),
+      run: this.id(),
     };
     this.change(this.transaction, c);
-
     return c.run;
   }
 

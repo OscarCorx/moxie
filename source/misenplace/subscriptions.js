@@ -26,6 +26,7 @@ COMPONENTS.push(
     message: "/message/user_input/key_down",
     method: (m, h, r) => {
       const event = UserInputQuery.keyDown(m, h, r);
+      console.log("EVENT", event)
       switch (event) {
         case "/event/user_input/next":
           NavigationQuery.incrementPrimary(m, true);
