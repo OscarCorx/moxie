@@ -133,8 +133,8 @@ class UserInputQuery {
   }
 
   static edit(m, h, r) {
-    const state = m.firstChange(m.transaction, m.endpoint, "/user_input", "endpoint", true);
-    const navigation = m.firstChange(m.transaction, m.endpoint, "/navigation", "endpoint", true);
+    const state = m.lastChange(m.transaction, m.endpoint, "/user_input", "endpoint");
+    const navigation = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     const property = m.firstChange(m.transaction, navigation.current, "/face", "current");
     const component = m.firstChange(m.transaction, navigation.current, "/secondary", "current");
     const field = m.firstChange(m.transaction, navigation.current, "/primary", "current");
