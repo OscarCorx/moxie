@@ -131,12 +131,12 @@ class NavigationQuery {
   }
 
   static incrementFace(m, forward) {
-    const state = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
-    let id = m.firstChange(m.transaction, state.current, "/face", "current").id;
+    const state = m.lastChange("", m.endpoint, "/navigation", "endpoint");
+    let id = m.firstChange("", state.current, "/face", "current").id;
     if (forward) {
-      id = m.nextId(m.transaction, state.current, "/face/list", "current", id);
+      id = m.incrementChange(m.transaction, state.current, "/face/list", "current", id);
     } else {
-      id = m.previousId(m.transaction, state.current, "/face/list", "current", id);
+      id = m.decrementChange(m.transaction, state.current, "/face/list", "current", id);
     }
     m.setProperty(m.transaction, state.current, "/face", "current", id, true);
   }
@@ -148,9 +148,9 @@ class NavigationQuery {
     const state = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     let id = m.firstChange(m.transaction, state.current, "/secondary", "current").id;
     if (forward) {
-      id = m.nextId(m.transaction, state.current, "/secondary/list", "current", id, jump);
+      id = m.incrementChange(m.transaction, state.current, "/secondary/list", "current", id, jump);
     } else {
-      id = m.previousId(m.transaction, state.current, "/secondary/list", "current", id, jump);
+      id = m.decrementChange(m.transaction, state.current, "/secondary/list", "current", id, jump);
     }
     m.setProperty(m.transaction, state.current, "/secondary", "current", id, true);
   }
@@ -159,9 +159,9 @@ class NavigationQuery {
     const state = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
     let id = m.firstChange(m.transaction, state.current, "/primary", "current").id;
     if (forward) {
-      id = m.nextId(m.transaction, state.current, "/primary/list", "current", id);
+      id = m.incrementChange(m.transaction, state.current, "/primary/list", "current", id);
     } else {
-      id = m.previousId(m.transaction, state.current, "/primary/list", "current", id);
+      id = m.decrementChange(m.transaction, state.current, "/primary/list", "current", id);
     }
     m.setProperty(m.transaction, state.current, "/primary", "current", id, true);
   }

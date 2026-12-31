@@ -55,7 +55,7 @@ class Process extends Ledger {
 
     const result = this.id();
     console.log("MESSAGE", endpoint, subscription.message);
-    const event = subscription.method(this, header, result);
+    const event = subscription.method(this, subscription, header, result);
     if (!event) return;
     console.log("EVENT", event);
     const h = {

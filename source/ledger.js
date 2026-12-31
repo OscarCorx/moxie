@@ -13,45 +13,51 @@ class Ledger  extends Model{
   }
 
   firstChange(transaction, entity, schema, key) {
-    let e = this._entities[transaction][entity] || {};
-    let ids = e[`${schema}#${key}`] || {};
-    let idList = Object.keys(ids);
-    for (let i = 0; i < idList.length; i++) {
-      if (!ids[idList[i]]) continue;
-      const component = this._components[transaction][idList[i]] || {};
-      if (component.inactive) continue;
-      return component;
+    let tx = this._entities[transaction];
+    if (tx) {
+      const e = tx[entity] || {};
+      const ids = e[`${schema}#${key}`] || {};
+      const idList = Object.keys(ids);
+      for (let i = 0; i < idList.length; i++) {
+        if (!ids[idList[i]]) continue;
+        const component = this._components[transaction][idList[i]] || {};
+        if (component.inactive) continue;
+        return component;
+      }
+    } else {
+      const e = this._entities[this.transaction][entity] || {};
+      const ids = e[`${schema}#${key}`] || {};
+      const idList = Object.keys(ids);
+      for (let i = 0; i < idList.length; i++) {
+        if (!ids[idList[i]]) continue;
+        const component = this._components[this.transaction][idList[i]] || {};
+        return component;
+      }
     }
-
-    e = this._entities[this.transaction][entity] || {};
-    ids = e[`${schema}#${key}`] || {};
-    idList = Object.keys(ids);
-    for (let i = 0; i < idList.length; i++) {
-      if (!ids[idList[i]]) continue;
-      const component = this._components[this.transaction][idList[i]] || {};
-      return component;
-    }
-    return [];
+    return {};
   }
 
   lastChange(transaction, entity, schema, key) {
-    let e = this._entities[transaction][entity] || {};
-    let ids = e[`${schema}#${key}`] || {};
-    let idList = Object.keys(ids);
-    for (let i = idList.length - 1; i >= 0; i--) {
-      if (!ids[idList[i]]) continue;
-      const component = this._components[transaction][idList[i]] || {};
-      if (component.inactive) continue;
-      return component;
-    }
-
-    e = this._entities[this.transaction][entity] || {};
-    ids = e[`${schema}#${key}`] || {};
-    idList = Object.keys(ids);
-    for (let i = idList.length - 1; i >= 0; i--) {
-      if (!ids[idList[i]]) continue;
-      const component = this._components[this.transaction][idList[i]] || {};
-      return component;
+    let tx = this._entities[transaction];
+    if (tx) {
+      const e = tx[entity] || {};
+      const ids = e[`${schema}#${key}`] || {};
+      const idList = Object.keys(ids);
+      for (let i = idList.length - 1; i >= 0; i--) {
+        if (!ids[idList[i]]) continue;
+        const component = this._components[transaction][idList[i]] || {};
+        if (component.inactive) continue;
+        return component;
+      }
+    } else {
+      const e = this._entities[this.transaction][entity] || {};
+      const ids = e[`${schema}#${key}`] || {};
+      const idList = Object.keys(ids);
+      for (let i = idList.length - 1; i >= 0; i--) {
+        if (!ids[idList[i]]) continue;
+        const component = this._components[this.transaction][idList[i]] || {};
+        return component;
+      }
     }
     return {};
   }
@@ -59,7 +65,7 @@ class Ledger  extends Model{
   accessChangeIds(transaction, entity, schema, key) {
     const activeKeys = [];
 
-    let e = this._entities[this.transaction][entity] || {};
+    let e = this._entities[transaction][entity] || {};
     const ids = e[`${schema}#${key}`] || {};
     e = this._entities[transaction][entity] || {};
     const txIds = e[`${schema}#${key}`] || {};
@@ -76,7 +82,7 @@ class Ledger  extends Model{
   accessChangeIdWindow(transaction, entity, schema, key, id, size) {
     const activeKeys = [];
 
-    let e = this._entities[this.transaction][entity] || {};
+    let e = this._entities[transaction][entity] || {};
     const ids = e[`${schema}#${key}`] || {};
     e = this._entities[transaction][entity] || {};
     const txIds = e[`${schema}#${key}`] || {};
@@ -98,7 +104,7 @@ class Ledger  extends Model{
   incrementChange(transaction, entity, schema, key, id, jump = 1) {
     const activeKeys = [];
 
-    let e = this._entities[this.transaction][entity] || {};
+    let e = this._entities[transaction][entity] || {};
     const ids = e[`${schema}#${key}`] || {};
     e = this._entities[transaction][entity] || {};
     const txIds = e[`${schema}#${key}`] || {};
@@ -120,7 +126,7 @@ class Ledger  extends Model{
   decrementChange(transaction, entity, schema, key, id, jump = 1) {
     const activeKeys = [];
 
-    let e = this._entities[this.transaction][entity] || {};
+    let e = this._entities[transaction][entity] || {};
     const ids = e[`${schema}#${key}`] || {};
     e = this._entities[transaction][entity] || {};
     const txIds = e[`${schema}#${key}`] || {};
@@ -140,14 +146,14 @@ class Ledger  extends Model{
   }
 
   accessChange(transaction, entity, schema, key, id) {
-    const component = this._components[transaction][id] || this._components[this.transaction][id] || {};
+    const component = this._components[transaction][id] || this._components[transaction][id] || {};
     return (component.inactive) ? {} : component;
   }
 
   change(transaction, record) {
     if (!record.id) record.id = this.id();
     this._components[transaction][record.id] = { ...record };
-    const schema = this._entities[this.transaction][record.source];
+    const schema = this._entities[transaction][record.source];
     if (!schema) {
       // console.log("MISSING SCHEMA", record);
       return;
@@ -226,38 +232,18 @@ class Ledger  extends Model{
     this._entities[transaction][entity][property][id] = false;
   }
 
-  nextId(transaction, entity, schema, key, id, jump = 1) {
-    const property = `${schema}#${key}`;
-    const components = this._entities[transaction][entity][property];
-    const ids = Object.keys(components);
-    let i = ids.indexOf(id);
-    i += jump;
-    if (i >= ids.length) i = 0;
-    return ids[i];
-  }
-
-  previousId(transaction, entity, schema, key, id, jump = 1) {
-    const property = `${schema}#${key}`;
-    const components = this._entities[transaction][entity][property];
-    const ids = Object.keys(components);
-    let i = ids.indexOf(id);
-    i = i - jump;
-    if (i<= 0) i = 0;
-    return ids[i];
-  }
-
   transact() {
     const transaction = this.id();
     this._components[transaction] = {};
     this._entities[transaction] = {};
     const id = this.id();
-    this._components[this.transaction][id] = {
+    this._components[transaction][id] = {
       id,
       source: "/transaction/transact",
       transaction,
       timestamp: Date.now(),
     }
-    this._entities[this.transaction][transaction] = {
+    this._entities[transaction][transaction] = {
       "/transaction/transact": {
         [id]: true,
       }
@@ -269,12 +255,12 @@ class Ledger  extends Model{
     this._components[transaction] = { };
     this._entities[transaction] = { };
 
-    if (!this._entities[this.transaction][transaction]["/transaction/action"]) {
-      this._entities[this.transaction][transaction]["/transaction/action"] = {};
+    if (!this._entities[transaction][transaction]["/transaction/action"]) {
+      this._entities[transaction][transaction]["/transaction/action"] = {};
     }
     const id = this.id();
-    this._entities[this.transaction][transaction]["/transaction/action"][id] = true;
-    this._components[this.transaction][id] = {
+    this._entities[transaction][transaction]["/transaction/action"][id] = true;
+    this._components[transaction][id] = {
       id,
       source: "/transaction/revert",
       transaction,
@@ -295,23 +281,23 @@ class Ledger  extends Model{
       Object.assign(this._components[upstream][component][property], this._components[downstream][component][property]);
     }
 
-    if (!this._entities[this.transaction][downstream]["/transaction/action"]) {
-      this._entities[this.transaction][downstream]["/transaction/action"] = {};
+    if (!this._entities[transaction][downstream]["/transaction/action"]) {
+      this._entities[transaction][downstream]["/transaction/action"] = {};
     }
     let id = this.id();
-    this._entities[this.transaction][downstream]["/transaction/action"][id] = true;
-    this._components[this.transaction][id] = {
+    this._entities[transaction][downstream]["/transaction/action"][id] = true;
+    this._components[transaction][id] = {
       id,
       source: "/transaction/roll_up",
       transaction,
       timestamp: Date.now(),
     }
-    if (!this._entities[this.transaction][downstream]["/transaction/change"]) {
-      this._entities[this.transaction][downstream]["/transaction/change"] = {};
+    if (!this._entities[transaction][downstream]["/transaction/change"]) {
+      this._entities[transaction][downstream]["/transaction/change"] = {};
     }
     id = this.id();
-    this._entities[this.transaction][downstream]["/transaction/change"][id] = true;
-    this._components[this.transaction][id] = {
+    this._entities[transaction][downstream]["/transaction/change"][id] = true;
+    this._components[transaction][id] = {
       id,
       source: "/transaction/change",
       transaction,

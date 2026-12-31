@@ -5,7 +5,7 @@ COMPONENTS.push(
     system: "/user_input",
     event: "/event/initial/load",
     message: "/message/initial/build",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       NavigationQuery.build(m, h, r);
       UserInputQuery.build(m, h, r);
       UserInputQuery.addEventListeners(m, h, r);
@@ -24,7 +24,7 @@ COMPONENTS.push(
     system: "/user_input",
     event: "/event/keyboard/down",
     message: "/message/user_input/key_down",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       const event = UserInputQuery.keyDown(m, h, r);
       console.log("EVENT", event)
       switch (event) {
@@ -115,7 +115,7 @@ COMPONENTS.push(
     system: "/navigation",
     event: "/event/view/entry_select",
     message: "/message/user_input/click_entry",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       UserInputQuery.clickEntry(m, h);
       NavigationQuery.selectPrimary(m, h);
       Layout.getWorkspace(m, h, r);
@@ -128,7 +128,7 @@ COMPONENTS.push(
     system: "/user_input",
     event: "/event/keyboard/up",
     message: "/message/user_input/key_up",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       const event = UserInputQuery.keyUp(m, h, r);
       switch (event) {
         case "/event/user_input/unbind":
@@ -143,7 +143,7 @@ COMPONENTS.push(
     system: "/user_input",
     event: "/event/user_input/create_component",
     message: "/message/user_input/key_up",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       CrudQuery.createComponent(m, h, r);
       NavigationQuery.setFaces(m, h, r);
       NavigationQuery.setSecondary(m, h, r);
@@ -151,15 +151,13 @@ COMPONENTS.push(
       return "/event/render/query";
     },
   },
-);
-COMPONENTS.push(
   {
     source: "/procedure/subscription",
     procedure: "/user_interface",
     system: "/user_input",
     event: "/event/render/query",
     message: "/message/render/paint",
-    method: (m, h, r) => {
+    method: (m, c, h, r) => {
       RenderCommand.paint(m, h, r);
       return "/event/render/paint";
     },
