@@ -7,6 +7,7 @@ COMPONENTS.push(
   //   key: "parent",
   // },
   {
+    id: ID.SF_SCHMEA_FIELD_KEY,
     source: "/schema/field",
     parent: "/schema/field",
     kind: "/string",
@@ -14,6 +15,7 @@ COMPONENTS.push(
     field: "/field_key",
   },
   {
+    id: ID.SF_SCHMEA_FIELD_KIND,
     source: "/schema/field",
     parent: "/schema/field",
     kind: "/string",
@@ -21,6 +23,7 @@ COMPONENTS.push(
     field: "/field_kind",
   },
   {
+    id: ID.SF_SCHMEA_FIELD_FIELD,
     source: "/schema/field",
     parent: "/schema/field",
     kind: "/entity",
@@ -31,6 +34,7 @@ COMPONENTS.push(
 /* PRESENT */
 COMPONENTS.push(
   {
+    id: ID.SF_PRESENT_ENTITY,
     source: "/schema/field",
     parent: "/present",
     kind: "/entity",
@@ -38,6 +42,7 @@ COMPONENTS.push(
     field: "/entity"
   },
   {
+    id: ID.SF_PRESENT_LABEL,
     source: "/schema/field",
     parent: "/present",
     kind: "/string",
@@ -45,6 +50,7 @@ COMPONENTS.push(
     field: "/label",
   },
   {
+    id: ID.SF_PRESENT_NAME,
     source: "/schema/field",
     parent: "/present",
     kind: "/sting",
@@ -52,6 +58,7 @@ COMPONENTS.push(
     field: "/name",
   },
   {
+    id: ID.SF_PRESENT_ICON,
     source: "/schema/field",
     parent: "/present",
     kind: "/sting",
@@ -59,6 +66,7 @@ COMPONENTS.push(
     field: "/icon",
   },
   {
+    id: ID.SF_PRESENT_DESCRIPTION,
     source: "/schema/field",
     parent: "/present",
     kind: "/sting",
@@ -69,6 +77,7 @@ COMPONENTS.push(
 /* COMLPETE PRESENT */
 COMPONENTS.push(
   {
+    id: ID.P_SCHEMA_FIELD_PARENT,
     source: "/present",
     entity: "/field_parent",
     name: "Parent",
@@ -77,6 +86,7 @@ COMPONENTS.push(
     icon: "[FP]",
   },
   {
+    id: ID.P_SCHEMA_FIELD_KEY,
     source: "/present",
     entity: "/field_key",
     name: "Key",
@@ -85,6 +95,7 @@ COMPONENTS.push(
     icon: "[FK]",
   },
   {
+    id: ID.P_SCHEMA_FIELD_KIND,
     source: "/present",
     entity: "/field_kind",
     name: "Kind",
@@ -93,6 +104,7 @@ COMPONENTS.push(
     icon: "[FK]",
   },
   {
+    id: ID.P_SCHEMA_FIELD_FIELD,
     source: "/present",
     entity: "/field_field",
     name: "Field",
@@ -117,6 +129,7 @@ COMPONENTS.push(
     icon: "[P]"
   },
   {
+    id: ID.SC_PRESENT_ENTITY,
     source: "/present",
     entity: "/entity",
     name: "Present Entity",
@@ -125,6 +138,7 @@ COMPONENTS.push(
     icon: "[PE]"
   },
   {
+    id: ID.SC_PRESENT_LABEL,
     source: "/present",
     entity: "/label",
     name: "Present Label",
@@ -133,6 +147,7 @@ COMPONENTS.push(
     icon: "[PL]"
   },
   {
+    id: ID.SC_PRESENT_NAME,
     source: "/present",
     entity: "/name",
     name: "Present Name",
@@ -141,6 +156,7 @@ COMPONENTS.push(
     icon: "[PN]"
   },
   {
+    id: ID.SC_PRESENT_ICON,
     source: "/present",
     entity: "/icon",
     name: "Present Icon",
@@ -149,6 +165,7 @@ COMPONENTS.push(
     icon: "[PI]"
   },
   {
+    id: ID.SC_PRESENT_DESCRIPTION,
     source: "/present",
     entity: "/description",
     name: "Present Description",

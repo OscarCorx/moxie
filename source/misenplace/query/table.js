@@ -24,8 +24,8 @@ class TableQuery {
 
     m.setContent(result, {
       source: "/hud",
-      component_count: Object.keys(m._components).length,
-      entity_count: Object.keys(m._entities).length,
+      component_count: Object.keys(m._components[m.transaction]).length,
+      entity_count: Object.keys(m._entities[m.transaction]).length,
     });
     m.setContent(result, {
       element: "/hud",

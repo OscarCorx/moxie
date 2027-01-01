@@ -43,7 +43,7 @@ class RenderCommand {
     });
     const c = {
       source: "/render/state",
-      layout: "/table",
+      layout: "/schema_field",
     };
     m.change(m.transaction, c);
     m.setProperty(m.transaction, m.endpoint, "/render", "endpoint", c.id);
@@ -337,7 +337,12 @@ class RenderCommand {
 
   static outlineBoard(m, c) {
     let e = this.getElement(c.element, c.parent);
-
+    e = this.getElement(c.header, c.element);
+    e = this.getElement(c.grid, c.element);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "column",
+    });
   }
 
   static detailBoard(m, c) {
@@ -345,25 +350,74 @@ class RenderCommand {
     e = this.getElement(c.header, c.element);
     e = this.getElement(c.grid, c.element);
     this.addStyle(e, {
-      display: "grid",
-      "grid-template-columns": "60px 60px 60px 60px 60px 60px",
-      "grid-template-rows": "60px 60px 60px 60px 60px 60px",
+      display: "flex",
+      "flex-direction": "column",
     });
+    // this.addStyle(e, {
+    //   display: "grid",
+    //   "grid-template-columns": "60px 60px 60px 60px 60px 60px",
+    //   "grid-template-rows": "60px 60px 60px 60px 60px 60px",
+    // });
   }
 
   static outlineBoardTile(m, c) {
-    let e = this.getElement(c.element, c.parent);
+    let e = this.getElement(c.row, c.parent);
     this.addStyle(e, {
-      display: "grid",
-      "grid-row-start": "2",
-      "grid-row-end": "4",
-      "grid-column-start": "1",
-      "grid-column-end": "3",
+      display: "flex",
+      "flex-direction": "row",
+    })
+    e = this.getElement(c.element, c.row);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "column",
+      width: c.width,
+      height: c.height,
     });
+    e = this.getElement(`${c.element}/label`, c.element);
+    e = this.getElement(`${c.element}/name`, c.element);
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e = this.getElement(`${c.element}/description`, c.element);
+    if (c.action) {
+      e = this.getElement(`${c.element}/action`, c.element);
+      e.addEventListener("click", () => {
+        m.emit({
+          event: c.action,
+          run: m.runProcedure(),
+          component: c.component,
+          field: c.field,
+        });
+      });
+    }
+    // this.addStyle(e, {
+    //   display: "grid",
+    //   "grid-row-start": "2",
+    //   "grid-row-end": "4",
+    //   "grid-column-start": "1",
+    //   "grid-column-end": "3",
+    // });
   }
 
   static detailBoardTile(m, c) {
-    let e = this.getElement(c.element, c.parent);
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
+    let e = this.getElement(c.element, c.row);
+    this.addStyle(e, style["field_inactive"]);
+    e = this.getElement(`${c.element}/label`, c.element);
+    e.textContent = c.label;
+    e = this.getElement(`${c.element}/name`, c.element);
+    e.textContent = c.name;
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e.textContent = c.icon;
+    e = this.getElement(`${c.element}/description`, c.element);
+    e.textContent = c.description;
+    if (c.action) {
+      e = this.getElement(`${c.element}/action`, c.element);
+      e.textContent = c.action_text;
+    }
+    if (c.focus) {
+      e = this.getElement(`${c.element}/focus`, c.element);
+      e.textContent = "FOCUS";
+    }
   }
 
   static outlineTable(m, c) {

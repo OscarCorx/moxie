@@ -1,5 +1,27 @@
 const COMPONENTS = [];
 
+const ID = {
+  SF_SCHMEA_FIELD_PARENT: "0",
+  EP_SCHEMA_FIELD_ENTITY_PROPERTY: "1",
+  SF_SCHMEA_FIELD_KEY: "2",
+  SF_SCHMEA_FIELD_KIND: "3",
+  SF_SCHMEA_FIELD_FIELD: "4",
+  SF_PRESENT_ENTITY: "5",
+  SF_PRESENT_LABEL: "6",
+  SF_PRESENT_NAME: "7",
+  SF_PRESENT_ICON: "8",
+  SF_PRESENT_DESCRIPTION: "9",
+  P_SCHEMA_FIELD_PARENT: "10",
+  P_SCHEMA_FIELD_KIND: "11",
+  P_SCHEMA_FIELD_KEY: "12",
+  P_SCHEMA_FIELD_FIELD: "13",
+  SC_PRESENT_ENTITY: "14",
+  SC_PRESENT_LABEL: "15",
+  SC_PRESENT_NAME: "16",
+  SC_PRESENT_ICON: "17",
+  SC_PRESENT_DESCRIPTION: "18",
+};
+
 class Model {
   startAnimation(procedure, options) {
     this.change(this.transaction, {
@@ -39,7 +61,7 @@ class Model {
         "/origin": {
           id: "/origin",
           parent: "/schema/field",
-          source: "/scema/field",
+          source: "/schema/field",
           kind: "/entity",
           key: "parent",
           field: "/field_parent"
