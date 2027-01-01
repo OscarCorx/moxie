@@ -1,17 +1,11 @@
 class Layout {
   static getWorkspace(m, h, r) {
     const state = m.lastChange(m.transaction, m.endpoint, "/navigation", "endpoint");
-    const component = m.firstChange(m.transaction, state.current, "/secondary", "current");
-    switch (component.source) {
-      case "/schema/field":
-        SchemaFieldQuery.getWorkspace(m, h, r);
-        break;
-      case "/dashboard":
-        DashboardQuery.getWorkspace(m, h, r);
-        break;
-      default:
-        TableQuery.getWorkspace(m, h, r);
-        break;
+    const face = m.firstChange(m.transaction, state.current, "/face", "current");
+    if (face.schema === "/schema/field" && face.key === "schema") {
+      SchemaFieldQuery.getWorkspace(m, h, r);
+    } else {
+      TableQuery.getWorkspace(m, h, r);
     }
   }
 }

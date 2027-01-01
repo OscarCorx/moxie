@@ -29,10 +29,10 @@ COMPONENTS.push(
       console.log("EVENT", event)
       switch (event) {
         case "/event/user_input/next":
-          NavigationQuery.incrementPrimary(m, true);
+          NavigationQuery.incrementPrimary(m, h, true);
           break;
         case "/event/user_input/previous":
-          NavigationQuery.incrementPrimary(m, false);
+          NavigationQuery.incrementPrimary(m, h, false);
           break;
         case "/event/user_input/forward":
           NavigationQuery.incrementSecondary(m, h, true);
@@ -41,23 +41,23 @@ COMPONENTS.push(
           NavigationQuery.incrementSecondary(m, h, false);
           break;
         case "/event/user_input/flip":
-          NavigationQuery.incrementFace(m, true);
+          NavigationQuery.incrementFace(m, h, true);
           NavigationQuery.setSecondary(m, h, r);
           NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/reverse":
-          NavigationQuery.incrementFace(m, false);
+          NavigationQuery.incrementFace(m, h, false);
           NavigationQuery.setSecondary(m, h, r);
           NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/draw":
-          NavigationQuery.incrementCard(m, true);
+          NavigationQuery.incrementCard(m, h, true);
           NavigationQuery.setFaces(m, h, r);
           NavigationQuery.setSecondary(m, h, r);
           NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/replace":
-          NavigationQuery.incrementCard(m, false);
+          NavigationQuery.incrementCard(m, h, false);
           NavigationQuery.setFaces(m, h, r);
           NavigationQuery.setSecondary(m, h, r);
           NavigationQuery.setPrimary(m, h, r);
@@ -77,25 +77,25 @@ COMPONENTS.push(
           NavigationQuery.setPrimary(m, h, r);
           break;
         case "/event/user_input/return":
-          NavigationQuery.incrementPrimary(m, true);
+          NavigationQuery.incrementPrimary(m, h, true);
           break;
         case "/event/user_input/select":
           CrudQuery.select(m, h, r);
           break;
         case "/event/user_input/flush_buffer":
           CrudQuery.updateComponent(m, h, r);
-          NavigationQuery.incrementPrimary(m, true);
+          NavigationQuery.incrementPrimary(m, h, true);
           break;
         case "/event/user_input/select_entity":
           CrudQuery.updateComponent(m, h, r);
-          NavigationQuery.incrementPrimary(m, h, r);
+          NavigationQuery.incrementPrimary(m, h, h, r);
           break;
         case "/event/user_input/create_entity":
           CrudQuery.createEntity(m, h, r);
           break;
         case "/event/user_input/enter_value":
           CrudQuery.updateComponent(m, h, r);
-          NavigationQuery.incrementPrimary(m, h, r);
+          NavigationQuery.incrementPrimary(m, h, h, r);
           break;
         case "/event/user_input/input_update":
           CrudQuery.inputUpdate(m, h, r);

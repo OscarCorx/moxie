@@ -56,35 +56,49 @@ class SchemaFieldQuery {
       width: "20vw",
     });
     m.setContent(r, {
-      element: "/hud/h/grid",
+      element: "/board",
       source: "/board",
       parent: "/hud/card",
-      grid: "/grid",
       header: "/board/header",
     });
     const parent = m.accessChange(m.transaction, "/field_parent", "/present", "parent", ID.P_SCHEMA_FIELD_PARENT);
     const kind = m.accessChange(m.transaction, "/field_kind", "/present", "parent", ID.P_SCHEMA_FIELD_KIND);
     const key = m.accessChange(m.transaction, "/field_key", "/present", "parent", ID.P_SCHEMA_FIELD_KEY);
     const entity = m.accessChange(m.transaction, "/field_parent", "/present", "parent", ID.SC_PRESENT_ENTITY);
+    const label = m.accessChange(m.transaction, "/field_kind", "/present", "parent", ID.SC_PRESENT_LABEL);
+    const name = m.accessChange(m.transaction, "/field_key", "/present", "parent", ID.SC_PRESENT_NAME);
+    const icon = m.accessChange(m.transaction, "/field_field", "/present", "parent", ID.SC_PRESENT_ICON);
+    const description = m.accessChange(m.transaction, "/field_field", "/present", "parent", ID.SC_PRESENT_DESCRIPTION);
     m.setContent(r, {
-      element: "/hud/h/parent",
+      element: "/board/field_entity",
+      source: "/entry",
+      parent: "/board",
+      row: "/board/header",
+      label: entity.label,
+      name: entity.name,
+      icon: entity.icon,
+      description: fieldPresent.entity,
+      height: "20vh",
+      width: "20vw",
+    });
+    m.setContent(r, {
+      element: "/board/parent",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/schema_field",
+      parent: "/board",
+      row: "/board/0",
       label: parent.label,
       name: parent.name,
       icon: parent.icon,
       description: schemaField.parent,
-      action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
-      focus: primary.field === parent.entity,
+      focus: primary.id === parent.id,
     });
     m.setContent(r, {
-      element: "/hud/h/key",
+      element: "/board/key",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/schema_field",
+      parent: "/board",
+      row: "/board/0",
       label: key.label,
       name: key.name,
       icon: key.icon,
@@ -92,13 +106,13 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
-      focus: primary.field === key.entity,
+      focus: primary.id === key.id,
     });
     m.setContent(r, {
-      element: "/hud/h/kind",
+      element: "/board/kind",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/schema_field",
+      parent: "/board",
+      row: "/board/0",
       label: kind.label,
       name: kind.name,
       icon: kind.icon,
@@ -106,30 +120,13 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
-      focus: primary.field === kind.entity,
+      focus: primary.id === kind.id,
     });
     m.setContent(r, {
-      element: "/hud/h/entity",
+      element: "/board/label",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/schema_field",
-      label: entity.label,
-      name: entity.name,
-      icon: entity.icon,
-      description: fieldPresent.entity,
-      action: "/event/user_input/create_component",
-      height: "20vh",
-      width: "20vw",
-    });
-    const label = m.accessChange(m.transaction, "/field_kind", "/present", "parent", ID.SC_PRESENT_LABEL);
-    const name = m.accessChange(m.transaction, "/field_key", "/present", "parent", ID.SC_PRESENT_NAME);
-    const icon = m.accessChange(m.transaction, "/field_field", "/present", "parent", ID.SC_PRESENT_ICON);
-    const description = m.accessChange(m.transaction, "/field_field", "/present", "parent", ID.SC_PRESENT_DESCRIPTION);
-    m.setContent(r, {
-      element: "/hud/h/label",
-      source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/field_present",
+      parent: "/board",
+      row: "/board/1",
       label: label.label,
       name: label.name,
       icon: label.icon,
@@ -137,12 +134,13 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
+      focus: primary.id === label.id,
     });
     m.setContent(r, {
-      element: "/hud/h/name",
+      element: "/board/name",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/field_present",
+      parent: "/board",
+      row: "/board/1",
       label: name.label,
       name: name.name,
       icon: name.icon,
@@ -150,12 +148,13 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
+      focus: primary.id === name.id,
     });
     m.setContent(r, {
-      element: "/hud/h/icon",
+      element: "/board/icon",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/field_present",
+      parent: "/board",
+      row: "/board/1",
       label: icon.label,
       name: icon.name,
       icon: icon.icon,
@@ -163,12 +162,13 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
+      focus: primary.id === icon.id,
     });
     m.setContent(r, {
-      element: "/hud/h/description",
+      element: "/board/description",
       source: "/board/tile",
-      parent: "/grid",
-      row: "/hud/grid/field_present_description",
+      parent: "/board",
+      row: "/board/2",
       label: description.label,
       name: description.name,
       icon: description.icon,
@@ -176,6 +176,7 @@ class SchemaFieldQuery {
       action: "/event/user_input/create_component",
       height: "20vh",
       width: "20vw",
+      focus: primary.id === description.id,
     });
   }
 }
