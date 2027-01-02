@@ -11,6 +11,7 @@ class SchemaFieldNavigation {
     m.setProperty(m.transaction, state.current, "/primary/list", "current", ID.SC_PRESENT_NAME);
     m.setProperty(m.transaction, state.current, "/primary/list", "current", ID.SC_PRESENT_ICON);
     m.setProperty(m.transaction, state.current, "/primary/list", "current", ID.SC_PRESENT_DESCRIPTION);
+
     m.setProperty(m.transaction, state.current, "/primary", "current", ID.P_SCHEMA_FIELD_PARENT, true);
 
   }

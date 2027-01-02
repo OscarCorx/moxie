@@ -37,7 +37,6 @@ class TableQuery {
       element: "/hud/table",
       source: "/table",
       parent: "/hud/card",
-      header: "/hud/h",
       body: "/hud/body",
       table: "/hud/table_body",
       fields: "/hud/table/fields",
@@ -70,7 +69,7 @@ class TableQuery {
     m.setContent(result, {
       element: "/hud/h/entry_3",
       source: "/entry",
-      parent: "/hud/h",
+      parent: "/hud/header",
       label: `[${entityProperty.id}]${fieldPresent.label}`,
       name: fieldPresent.name,
       icon: fieldPresent.icon,
@@ -79,30 +78,30 @@ class TableQuery {
       width: "50vw",
     });
 
-    if (userInput.edit) {
-      userInput.selection = "";
-      m.setContent(result, {
-        element: "/buffer",
-        source: "/entry",
-        parent: "/hud/h",
-        label: "BUFFER",
-        name: userInput.buffer,
-      });
-      let count = 0;
-      for (const optionId of m.accessChangeIds(m.transaction, m.endpoint, "/selection/list", "endpoint")) {
-        if (count > 5) break;
-        count++;
-        const option = m.accessChange(m.transaction, m.endpoint, "/selection/list", "endpoint", optionId);
-        if (!option) continue;
-        m.setContent(result, {
-          element: option.id,
-          source: "/render/select/button",
-          parent: "/buffer",
-          name: option.name,
-          // focus: userInput.selection === option.entity,
-        });
-      }
-    }
+    // if (userInput.edit) {
+    //   userInput.selection = "";
+    //   m.setContent(result, {
+    //     element: "/buffer",
+    //     source: "/entry",
+    //     parent: "/hud/h",
+    //     label: "BUFFER",
+    //     name: userInput.buffer,
+    //   });
+    //   let count = 0;
+    //   for (const optionId of m.accessChangeIds(m.transaction, m.endpoint, "/selection/list", "endpoint")) {
+    //     if (count > 5) break;
+    //     count++;
+    //     const option = m.accessChange(m.transaction, m.endpoint, "/selection/list", "endpoint", optionId);
+    //     if (!option) continue;
+    //     m.setContent(result, {
+    //       element: option.id,
+    //       source: "/render/select/button",
+    //       parent: "/buffer",
+    //       name: option.name,
+    //       // focus: userInput.selection === option.entity,
+    //     });
+    //   }
+    // }
     for (const fieldId of fieldIds) {
       const schemaField = m.accessChange(m.transaction, entityProperty.schema, "/schema/field", "parent", fieldId);
       const field = m.firstChange(m.transaction, schemaField.field, "/present", "entity") || {};

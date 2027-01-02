@@ -82,6 +82,9 @@ class RenderCommand {
       case "/board":
         this.outlineBoard(m, c);
         break;
+      case "/board/row":
+        this.outlineBoardRow(m, c);
+        break;
       case "/board/tile":
         this.outlineBoardTile(m, c);
         break;
@@ -99,6 +102,12 @@ class RenderCommand {
         break;
       case "/entry":
         this.outlineEntry(m, c);
+        break;
+      case "/buffer/entry":
+        this.outlineBufferEntry(m, c);
+        break;
+      case "/input/entry":
+        this.outlineInputEntry(m, c);
         break;
       case "/chip":
         this.outlineChip(m, c);
@@ -152,6 +161,12 @@ class RenderCommand {
         break;
       case "/entry":
         this.detailEntry(m, c);
+        break;
+      case "/buffer/entry":
+        this.detailBufferEntry(m, c);
+        break;
+      case "/input/entry":
+        this.detailInputentry(m, c);
         break;
       case "/chip":
         this.detailChip(m, c);
@@ -259,13 +274,6 @@ class RenderCommand {
     this.addStyle(e, {
       flex: 1,
     });
-    // e.textContent = "NAVIGATION"
-    // e = this.getElement("/hud/action", "/hud/gutter");
-    // this.addStyle(e, {
-    //   height: "10vh",
-    //   "border-top": "1px solid black",
-    // });
-    // e.textContent = "ACTION"
     e = this.getElement("/hud/workspace", "/hud/space");
     this.addStyle(e, {
       padding: "10px",
@@ -280,15 +288,15 @@ class RenderCommand {
       left: "0px",
       top: "0px",
       flex: 1,
+      display: "flex",
+      "flex-direction": "column"
     });
     this.addStyle(e, style["background"]);
-    // e = this.getElement("/hud/auxiliary", "/hud/workspace");
-    // this.addStyle(e, {
-    //   height: "10vh",
-    //   padding: "5px",
-    //   "border-top": "1px solid black",
-    // });
-    // e.textContent = "AUXILIARY";
+    e = this.getElement("/hud/header", "/hud/card");
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "row"
+    });
   }
 
   static outlineAbsolute(m, c) {
@@ -352,13 +360,16 @@ class RenderCommand {
 
   }
 
-  static outlineBoardTile(m, c) {
-    let e = this.getElement(c.row, c.parent);
+  static outlineBoardRow(m, c) {
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
       display: "flex",
       "flex-direction": "row",
     })
-    e = this.getElement(c.element, c.row);
+  }
+
+  static outlineBoardTile(m, c) {
+    let e = this.getElement(c.element, c.parent);
     this.addStyle(e, {
       display: "flex",
       "flex-direction": "column",
@@ -400,11 +411,6 @@ class RenderCommand {
       display: "flex",
       "flex-direction": "column",
       height: "100%"
-    });
-    e = this.getElement(c.header, c.element);
-    this.addStyle(e, {
-      display: "flex",
-      "flex-direction": "row",
     });
     e = this.getElement(c.body, c.element);
     this.addStyle(e, {
@@ -518,6 +524,95 @@ class RenderCommand {
       e = this.getElement(`${c.element}/action`, c.element);
       e.textContent = c.action_text;
     }
+  }
+
+  static outlineBufferEntry(m, c) {
+    let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "column",
+      width: c.width,
+      height: c.height,
+    });
+    e = this.getElement(`${c.element}/label`, c.element);
+    e = this.getElement(`${c.element}/name`, c.element);
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e = this.getElement(`${c.element}/description`, c.element);
+    if (c.action) {
+      e = this.getElement(`${c.element}/action`, c.element);
+      e.addEventListener("click", () => {
+        m.emit({
+          event: c.action,
+          run: m.runProcedure(),
+          component: c.component,
+          field: c.field,
+        });
+      });
+    }
+  }
+
+  static detailBufferEntry(m, c) {
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
+    let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, style["field_inactive"]);
+    e = this.getElement(`${c.element}/label`, c.element);
+    e.textContent = c.label;
+    e = this.getElement(`${c.element}/name`, c.element);
+    e.textContent = c.name;
+    e = this.getElement(`${c.element}/icon`, c.element);
+    e.textContent = c.icon;
+    e = this.getElement(`${c.element}/description`, c.element);
+    e.textContent = c.description;
+    if (c.action) {
+      e = this.getElement(`${c.element}/action`, c.element);
+      e.textContent = c.action_text;
+    }
+  }
+
+  static outlineInputEntry(m, c) {
+    let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "column",
+      width: c.width,
+      height: c.height,
+    });
+    const title = `${c.element}/title`;
+    e = this.getElement(title, c.element);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "row",
+    });
+    e = this.getElement(`${c.element}/icon`, title);
+    e = this.getElement(`${c.element}/name`, title);
+
+    const content = `${c.element}/content`;
+    e = this.getElement(content, c.element);
+    this.addStyle(e, {
+      display: "flex",
+      "flex-direction": "row",
+      "justify-content": "center",
+    });
+    e = this.getElement(`${c.element}/value`, content);
+  }
+
+  static detailInputentry(m, c) {
+    const state = m.firstChange(m.transaction, m.endpoint, "/style", "endpoint");
+    const style = m.getEntity(state.theme);
+    let e = this.getElement(c.element, c.parent);
+    this.addStyle(e, style["field_inactive"]);
+    e = this.getElement(`${c.element}/icon`);
+    e.textContent = c.icon;
+    e = this.getElement(`${c.element}/name`);
+    e.textContent = c.name;
+    e = this.getElement(`${c.element}/value`);
+    if (c.focus) {
+      this.addStyle(e, style["focus"]);
+    } else {
+      this.addStyle(e, style["background"]);
+    }
+    e.textContent = c.value;
   }
 
   static outlineChip(m, c) {
